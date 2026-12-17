@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: EUPL-1.2
+
+# Python bytecode, build output and the working-document cache (build/cache/)
+__pycache__/
+build/
+dist/
+
+# Virtual environment (uv.lock is committed)
+.venv/
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Generated outputs, rebuilt by make targets (the fixture manifest lock stays committed)
+reports/
+fixtures/generated/
+
+# Model files, when AI4E_MODELS points here; pinned in models.lock (committed)
+models/
+
+# Documents: no real PDFs in the repository, only the synthetic reference cases
+*.pdf
+!fixtures/reference/*.pdf
+
+# Local environment
+.env
