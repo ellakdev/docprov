@@ -41,6 +41,7 @@ dev = [
     "ruff>=0.14",
     "types-pyyaml",
     "types-jsonschema",
+    "cryptography>=44",
 ]
 
 [build-system]
@@ -66,13 +67,16 @@ target-version = "py315"
 src = ["src", "tests", "tools"]
 extend-exclude = ["fixtures/generated"]
 
+[tool.ruff.format]
+exclude = ["fixtures/generator/**"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S"]
 ignore = ["S101", "S603", "S607", "S311", "B905"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S"]
-"fixtures/**" = ["S", "E501", "B"]
+"fixtures/**" = ["S", "E501", "B", "E702", "E731", "UP", "I"]
 
 [tool.mypy]
 python_version = "3.15"

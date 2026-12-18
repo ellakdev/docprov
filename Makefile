@@ -14,7 +14,7 @@ FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
 PYTEST_ARGS ?=
 
-.PHONY: help sync lint format typecheck test licences commits check fixtures demo build sbom
+.PHONY: help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom
 
 help:
 	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom"
@@ -44,10 +44,23 @@ licences: ## no AGPL, non-commercial or unknown licence in the installed environ
 commits: ## one-line Conventional Commits; DCO sign-off is a warning unless DCO_STRICT=1
 	$(PY) tools/check_commits.py --repo . $(if $(COMMIT_BASE),--range $(COMMIT_BASE)..HEAD)
 
-check: lint typecheck licences commits test
+check: lint typecheck licences commits no-real-data test
 
-fixtures:
-	@echo "fixtures: the synthetic document generator is not available yet" >&2; exit 1
+FIXTURES_ABS = $(abspath $(FIXTURES_OUT))
+
+fixtures: ## build the synthetic set into FIXTURES_OUT, verify boxes and identifiers, check sources and lock
+	cd fixtures/generator && $(PY) -m ai4e_fixtures.build --out $(FIXTURES_ABS)
+	cd fixtures/generator && $(PY) -m ai4e_fixtures.verify --out $(FIXTURES_ABS)
+	$(PY) tools/check_sources.py $(FIXTURES_ABS)
+	$(PY) tools/fixtures_lock.py $(FIXTURES_ABS) --check
+
+fixtures-lock: ## rebuild the set and rewrite fixtures/manifest.lock.json (review the diff)
+	cd fixtures/generator && $(PY) -m ai4e_fixtures.build --out $(FIXTURES_ABS)
+	cd fixtures/generator && $(PY) -m ai4e_fixtures.verify --out $(FIXTURES_ABS)
+	$(PY) tools/fixtures_lock.py $(FIXTURES_ABS) --write
+
+no-real-data: ## search tracked files for forbidden real identifiers (hashes only)
+	$(PY) tools/check_no_real_data.py
 
 demo:
 	@echo "demo: the reference cases are not available yet" >&2; exit 1
