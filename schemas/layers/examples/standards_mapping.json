@@ -1,0 +1,37 @@
+{
+ "document_type": {
+  "status": "pending",
+  "reason": "OOTS evidence type version not fixed"
+ },
+ "elements": [
+  {
+   "element_ref": "f-tax-id",
+   "name": "tax_id",
+   "standard_mapping": {
+    "status": "mapped",
+    "mappings": [
+     {
+      "vocabulary": "SEMIC Core Business Vocabulary",
+      "vocabulary_version": "2.2.0",
+      "term_uri": "http://www.w3.org/ns/legal#legalIdentifier",
+      "match_type": "closeMatch",
+      "mapping_ref": "map:tax_clearance_certificate:tax_id"
+     }
+    ]
+   }
+  },
+  {
+   "element_ref": "f-issuing-authority",
+   "name": "issuing_authority",
+   "standard_mapping": {
+    "status": "no_match",
+    "reason": "No Core Vocabulary term for the issuing tax office"
+   }
+  }
+ ],
+ "meta": {
+  "stage": "mapping",
+  "component": "mapping-table",
+  "version": "0.2.0"
+ }
+}

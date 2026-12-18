@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:ai4evidence:schema:rules:0.1.0",
+ "title": "Business rules for the rules stage",
+ "description": "A rules file (config/rules.yaml) or the inline `rules:` list of config/stages/rules.yaml. The check types are a closed set.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["rules"],
+ "properties": {
+  "version": {"type": "string"},
+  "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}}
+ },
+ "$defs": {
+  "message": {
+   "type": "object", "additionalProperties": false, "required": ["el", "en"],
+   "properties": {"el": {"type": "string", "minLength": 1, "maxLength": 500}, "en": {"type": "string", "minLength": 1, "maxLength": 500}}
+  },
+  "rule": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["rule_id", "version", "kind", "applies_to", "inputs", "check", "severity"],
+   "properties": {
+    "rule_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]*$"},
+    "version": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["validity", "completeness", "consistency"]},
+    "applies_to": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "minItems": 1},
+    "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1,
+               "description": "Field names; `*required` means every required field of the type's template"},
+    "check": {"$ref": "#/$defs/check"},
+    "severity": {"enum": ["error", "warning"]},
+    "message": {"$ref": "#/$defs/message"}
+   }
+  },
+  "check": {
+   "type": "object",
+   "required": ["type"],
+   "oneOf": [
+    {"properties": {"type": {"const": "required"}}, "additionalProperties": false},
+    {"properties": {"type": {"const": "pattern"}, "regex": {"type": "string", "minLength": 1}}, "required": ["regex"], "additionalProperties": false},
+    {"properties": {"type": {"const": "check_digit"}, "scheme": {"enum": ["AFM", "AMKA", "IBAN"]}}, "required": ["scheme"], "additionalProperties": false},
+    {"properties": {"type": {"const": "date_order"}, "strict": {"type": "boolean"}}, "additionalProperties": false},
+    {"properties": {"type": {"const": "date_within"}, "min_days": {"type": ["integer", "null"]}, "max_days": {"type": ["integer", "null"]}},
+     "additionalProperties": false},
+    {"properties": {"type": {"const": "equals"}, "value": {"type": ["string", "number", "boolean"]}}, "additionalProperties": false}
+   ]
+  }
+ }
+}

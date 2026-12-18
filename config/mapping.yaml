@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Vocabulary mapping table: document type, field name or entity type → vocabulary term with a SKOS match type.
+# Who made each mapping, when and why: config/mapping.sssom.tsv (rows joined by `mapping_ref`).
+# Every status except `mapped` carries a reason.
+version: 0.1.0
+document_types:
+  default: {status: pending, reason: OOTS evidence types are not fixed yet; the document type is mapped when they are.}
+fields:
+  tax_id:
+    status: mapped
+    mappings:
+      - {vocabulary: semic-core-business, term_uri: "http://www.w3.org/ns/legal#legalIdentifier",
+         match_type: closeMatch, mapping_ref: ai4e-map-0001}
+  legal_name:
+    status: mapped
+    mappings:
+      - {vocabulary: semic-core-business, term_uri: "http://www.w3.org/ns/legal#legalName",
+         match_type: exactMatch, mapping_ref: ai4e-map-0002}
+  issue_date: {status: no_match, reason: Core Business has no property for the issue date of a certificate about the business.}
+  valid_until: {status: no_match, reason: Core Business has no property for the validity end of a certificate about the business.}
+  default: {status: pending, reason: No mapping has been reviewed for this field yet.}
+entities:
+  DATE: {status: not_applicable, reason: A date is a value type, not a concept to map.}
+  MONETARY_AMOUNT: {status: not_applicable, reason: An amount is a value type, not a concept to map.}
+  default: {status: pending, reason: Core Person and Core Location versions are not yet verified; entity types are mapped once they are.}

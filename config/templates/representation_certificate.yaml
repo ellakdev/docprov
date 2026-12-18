@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Field template: certificate of representation (πιστοποιητικό εκπροσώπησης). Fields named
+# `representatives[].…` repeat: the n-th occurrence of their label fills representative n.
+document_type: representation_certificate
+version: 0.1.0
+draft: true
+fields:
+  - {name: tax_id, value_type: identifier, required: true, entity: {type: IDENTIFIER, scheme: AFM},
+     labels: [Α.Φ.Μ., Tax ID (AFM)]}
+  - {name: legal_name, value_type: string, required: true, entity: {type: [ORGANIZATION, PERSON]},
+     labels: [Επωνυμία, Name]}
+  - {name: gemi_number, value_type: identifier, required: true, entity: {type: IDENTIFIER, scheme: GEMI},
+     labels: [Αριθμός Γ.Ε.ΜΗ., GEMI no.]}
+  - {name: issue_date, value_type: date, required: true, entity: {type: DATE}, labels: [Ημερομηνία, Date]}
+  - {name: protocol_number, value_type: identifier, required: false,
+     entity: {type: DOCUMENT_NUMBER, scheme: PROTOCOL_NUMBER}, labels: [Αρ. πρωτοκόλλου, Protocol no.]}
+  - {name: issuing_authority, value_type: string, required: false, entity: {type: ORGANIZATION}, near: header}
+  - {name: "representatives[].name", value_type: string, required: true, entity: {type: PERSON},
+     labels: [Ονοματεπώνυμο, Full name]}
+  - {name: "representatives[].role", value_type: string, required: false, labels: [Ιδιότητα, Capacity]}
+  - {name: "representatives[].tax_id", value_type: identifier, required: false,
+     entity: {type: IDENTIFIER, scheme: AFM}, labels: [Α.Φ.Μ. προσώπου, Personal tax ID]}
+  - {name: "representatives[].from", value_type: date, required: false, entity: {type: DATE}, labels: [Από, Since]}

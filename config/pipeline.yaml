@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Sequential arrangement. Each stage runs after the stages in `after`; the orchestrator checks that
+# every stage finds its input layers before processing any document.
+arrangement: sequential
+stages:
+  - {id: intake, after: []}
+  - {id: text, after: [intake]}
+  - {id: classification, after: [text]}
+  - {id: entities, after: [classification]}
+  - {id: fields, after: [entities]}
+  - {id: personal_data, after: [fields]}
+  - {id: rules, after: [personal_data]}
+  - {id: mapping, after: [personal_data]}
+  - {id: assembly, after: [rules, mapping]}

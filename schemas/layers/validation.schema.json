@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai4evidence:schema:layer:validation",
+  "title": "Layer validation (rules stage): rule results",
+  "type": "object",
+  "properties": {
+    "reference_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validation_result"
+      }
+    },
+    "meta": {
+      "$ref": "#/$defs/component_info"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "$defs": {
+    "component_info": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "text",
+            "classification",
+            "entities",
+            "fields",
+            "personal_data",
+            "rules",
+            "mapping",
+            "assembly",
+            "stub"
+          ]
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_revisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "component",
+        "version"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "el": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "el",
+        "en"
+      ]
+    },
+    "validation_result": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "validity",
+            "completeness",
+            "consistency"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive",
+            "not_applicable",
+            "error"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "element_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          }
+        },
+        "message": {
+          "$ref": "#/$defs/message"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "result",
+        "severity",
+        "element_refs"
+      ]
+    }
+  }
+}

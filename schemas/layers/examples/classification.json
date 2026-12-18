@@ -1,0 +1,34 @@
+{
+ "code": "tax_clearance_certificate",
+ "confidence": 0.94,
+ "status": "accepted",
+ "alternatives": [
+  {
+   "code": "social_security_clearance_certificate",
+   "confidence": 0.04
+  }
+ ],
+ "pages": [
+  1
+ ],
+ "provenance": {
+  "stage": "classification",
+  "component": "tfidf-logreg",
+  "regions": [
+   {
+    "page": 1,
+    "bbox": [
+     0,
+     0,
+     595.28,
+     791.89
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "stage": "classification",
+  "component": "tfidf-logreg",
+  "version": "0.2.0"
+ }
+}

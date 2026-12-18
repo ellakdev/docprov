@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: EUPL-1.2
+services:
+  app:
+    build:
+      context: .
+      target: devcontainer
+    environment:
+      IS_SANDBOX: "1"
+    volumes:
+      - .:/usr/src/app
+    command: sleep infinity

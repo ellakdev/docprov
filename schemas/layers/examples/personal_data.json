@@ -1,0 +1,37 @@
+{
+ "marks": [
+  {
+   "element_id": "pd-1",
+   "category": "name",
+   "special_category": false,
+   "targets": [
+    "e-person-1"
+   ],
+   "confidence": 0.9,
+   "status": "accepted",
+   "provenance": {
+    "stage": "personal_data",
+    "component": "recognisers",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       56.7,
+       320.0,
+       297.6,
+       340.0
+      ]
+     }
+    ],
+    "derived_from": [
+     "e-person-1"
+    ]
+   }
+  }
+ ],
+ "meta": {
+  "stage": "personal_data",
+  "component": "recognisers",
+  "version": "0.2.0"
+ }
+}

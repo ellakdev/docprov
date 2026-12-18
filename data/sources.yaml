@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Registry of every source behind the test documents and fixtures.
+# Each label file lists the ids it depends on in "source_ids"; tools/check_sources.py enforces it.
+# No real document, logo, seal or code was copied. Every value in a generated document is invented.
+schema: ai4e-source-registry/0.1
+sources:
+  - id: gen-ai4e-fixtures
+    title: Synthetic document generator (fixtures/generator/ai4e_fixtures)
+    origin: Written for this project
+    date_obtained: "2026-12-17"
+    method: generated
+    licence: EUPL-1.2 (code); CC-BY-4.0 (generated documents and labels)
+    personal_data: none
+    personal_data_note: Fictional people and companies; identifiers have valid or deliberately invalid check digits
+    allowed_uses: [development, testing, evaluation, publication]
+    storage: Code in the repository; output rebuilt by make fixtures into fixtures/generated (not committed)
+    retention: Kept with the repository
+    owner_role: Pipeline maintainer
+  - id: obs-issued-document-layouts
+    title: Label wording and page structure of issued certificates of the five document types (realism layouts)
+    origin: Issued certificates and declarations examined for layout only
+    date_obtained: "2026-12-18"
+    method: private
+    licence: Not applicable; only label wording of official forms and page structure were noted (no copyright on official acts, law 2121/1993 art. 2(5))
+    personal_data: none
+    personal_data_note: No document, image, text or value was copied or stored; every value in the realism layouts is invented
+    allowed_uses: [layout reference, field list, label wording]
+    storage: Not stored; the generator encodes structure only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: pub-aade-a1162-2023
+    title: AADE decision A.1162/2023 on the certificate of tax compliance (field list and validity)
+    origin: Greek Government Gazette, public
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Public legal text (no copyright on official acts, law 2121/1993 art. 2(5))
+    personal_data: none
+    allowed_uses: [layout reference, field list, validity rules]
+    storage: Not stored; cited only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: pub-efka-15435-913-2020
+    title: e-EFKA decision 15435/913/2020 on the certificate of social-security compliance
+    origin: Greek Government Gazette, public
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Public legal text (no copyright on official acts, law 2121/1993 art. 2(5))
+    personal_data: none
+    allowed_uses: [layout reference, field list, validity rules]
+    storage: Not stored; cited only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: pub-gemi-blank-templates
+    title: Blank GEMI general and representation certificate templates (public, ADA BZX6Φ-ΛΛΚ)
+    origin: Public blank templates published online
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Public administrative act (no copyright on official acts, law 2121/1993 art. 2(5))
+    personal_data: none
+    allowed_uses: [layout reference, field list]
+    storage: Not stored; cited only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: pub-law-1599-1986-art8
+    title: Solemn declaration form, article 8 of law 1599/1986, and the public description of the digital version
+    origin: Greek Government Gazette and public service portals
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Public legal text (no copyright on official acts, law 2121/1993 art. 2(5))
+    personal_data: none
+    allowed_uses: [layout reference, field list]
+    storage: Not stored; cited only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: pub-identifier-specs
+    title: Identifier formats and check digits (AFM, AMKA, IBAN ISO 13616, GEMI number) as implemented by python-stdnum
+    origin: Public specifications; python-stdnum (LGPL-2.1-or-later)
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Public specifications
+    personal_data: none
+    allowed_uses: [identifier generation, validation]
+    storage: Not stored; cited only
+    retention: Not applicable
+    owner_role: Pipeline maintainer
+  - id: font-dejavu
+    title: DejaVu fonts used to render the synthetic documents
+    origin: DejaVu Fonts project
+    date_obtained: "2026-12-17"
+    method: downloaded
+    licence: Bitstream-Vera (DejaVu changes are in the public domain)
+    personal_data: none
+    allowed_uses: [rendering test documents, redistribution with the generator]
+    storage: fixtures/generator/ai4e_fixtures/fonts
+    retention: Kept with the repository
+    owner_role: Pipeline maintainer
+  - id: private-realism-set
+    title: Private realism set of real supporting documents (outside the repository)
+    origin: Documents an organisation submitted in its own name, supplied by their owner
+    date_obtained: "2026-12-17"
+    method: private
+    licence: Legal basis - consent of the data owner for internal evaluation only
+    personal_data: "yes"
+    allowed_uses: [local evaluation, reporting of counts and scores only]
+    storage: Outside the repository, read-only, via AI4E_PRIVATE_SET
+    retention: Deleted at the end of the evaluation period
+    owner_role: Data owner and project lead

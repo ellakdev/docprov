@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SHA-256 hashes of real identifiers that must never appear in the repository
+# (names, tax IDs, ID card numbers, phone numbers, e-mail addresses of real people and organisations).
+# Store only hashes, never the identifiers. Normalise before hashing: Unicode NFC, upper case, and remove
+# spaces, dots, dashes and slashes. Example:
+#   python -c "import sys; sys.path.insert(0, 'tools'); import check_no_real_data as c; print(c.digest('...'))"
+sha256: []

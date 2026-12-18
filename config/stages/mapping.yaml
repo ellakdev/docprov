@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Vocabulary mapping stage. Table: config/mapping.yaml; versions: config/vocabularies.yaml.
+stage: mapping
+mapping_file: mapping.yaml
+vocabularies_file: vocabularies.yaml

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Field template: social security clearance certificate (αποδεικτικό ασφαλιστικής ενημερότητας).
+document_type: social_security_clearance_certificate
+version: 0.1.0
+draft: true
+fields:
+  - {name: tax_id, value_type: identifier, required: true, entity: {type: IDENTIFIER, scheme: AFM},
+     labels: [Α.Φ.Μ., Tax ID (AFM)], fallback: entity}
+  - {name: legal_name, value_type: string, required: true, entity: {type: [ORGANIZATION, PERSON]},
+     labels: [Επωνυμία εργοδότη, Employer name]}
+  - {name: issue_date, value_type: date, required: true, entity: {type: DATE},
+     labels: [Ημερομηνία έκδοσης, Date of issue]}
+  - {name: valid_until, value_type: date, required: true, entity: {type: DATE}, labels: [Ισχύει μέχρι, Valid until]}
+  - {name: issuing_authority, value_type: string, required: false, entity: {type: ORGANIZATION}, near: header}
+  - {name: validity_code, value_type: identifier, required: false, labels: [Κωδικός εγκυρότητας, Validity code]}
+  - {name: employer_registry_number, value_type: identifier, required: false,
+     labels: [Α.Μ.Ε., Employer reg. no. (AME)]}
+  - {name: address, value_type: string, required: false, entity: {type: LOCATION}, labels: [Διεύθυνση, Address]}
+  - {name: purpose, value_type: string, required: false, labels: [Αιτιολογία, Purpose]}

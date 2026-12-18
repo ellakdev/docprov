@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# curie_map:
+#   ai4e: "urn:ai4evidence:"
+#   legal: "http://www.w3.org/ns/legal#"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/"
+# mapping_set_id: urn:ai4evidence:mapping:0.1.0
+# mapping_set_version: 0.1.0
+# license: https://creativecommons.org/licenses/by/4.0/
+# object_source_version: SEMIC Core Business Vocabulary 2.2.0
+mapping_id	subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	author_label	mapping_date	comment
+ai4e-map-0001	ai4e:field/tax_id	tax ID (AFM) of the subject	skos:closeMatch	legal:legalIdentifier	legal identifier	semapv:ManualMappingCuration	AI4Evidence maintainers	2026-12-18	AFM is one legal identifier among several; legalIdentifier is an Identifier, not a bare string.
+ai4e-map-0002	ai4e:field/legal_name	registered name of the subject	skos:exactMatch	legal:legalName	legal name	semapv:ManualMappingCuration	AI4Evidence maintainers	2026-12-18	The name printed is the registered legal name.
