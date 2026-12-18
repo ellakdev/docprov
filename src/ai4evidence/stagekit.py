@@ -24,7 +24,7 @@ from typing import Any
 import yaml
 
 from ai4evidence import netguard
-from ai4evidence.logs import log
+from ai4evidence.logs import isolate_output, log
 from ai4evidence.workdoc import WorkingDocument
 
 STAGE_MODULES = {
@@ -125,6 +125,8 @@ def resolve_run(stage: str, module: Any) -> Callable[[Context], dict[str, Any]]:
 
 def main(stage: str, argv: list[str]) -> int:
     netguard.install()
+    if os.environ.get("AI4E_DEBUG") != "1":
+        isolate_output()
     parser = argparse.ArgumentParser(prog=f"ai4evidence stage {stage}", add_help=False)
     parser.add_argument("--input", required=True)
     parser.add_argument("--artifacts", required=True)

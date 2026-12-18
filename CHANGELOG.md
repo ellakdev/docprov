@@ -6,6 +6,8 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 ## [Unreleased]
 
 ### Added
+- Intake and text stages: format detection from the bytes, images wrapped into a PDF, words with boxes
+  from the embedded text or Tesseract OCR per page, and tables from Docling (`make models`).
 - Output schema 0.2.0 (`schemas/ai4evidence-output.schema.0.2.0.json`) and problem report schema 0.1.0
   (`schemas/ai4evidence-problem.schema.0.1.0.json`, RFC 9457), with examples in `schemas/examples/`.
 - Working document, nine layer schemas (`schemas/layers/`) and the stage runner.

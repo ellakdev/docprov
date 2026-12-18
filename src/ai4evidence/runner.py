@@ -50,7 +50,7 @@ def _child_env() -> dict[str, str]:
     env["CUDA_VISIBLE_DEVICES"] = ""
     env.setdefault("HF_HUB_OFFLINE", "1")
     env.setdefault("TRANSFORMERS_OFFLINE", "1")
-    env.setdefault("OMP_NUM_THREADS", "1")
+    env.setdefault("OMP_THREAD_LIMIT", "1")
     return env
 
 

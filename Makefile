@@ -14,7 +14,7 @@ FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
 PYTEST_ARGS ?=
 
-.PHONY: help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom
+.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom
 
 help:
 	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom"
@@ -22,6 +22,9 @@ help:
 sync: ## install the locked environment and the package itself
 	uv sync --frozen
 	env -u UV_NO_EDITABLE uv pip install --no-deps --editable .
+
+models: ## download the model files pinned in models.lock (build time only) and verify their SHA-256
+	$(PY) tools/fetch_models.py
 
 lint: ## ruff and REUSE licence headers
 	$(PY) -m ruff check .

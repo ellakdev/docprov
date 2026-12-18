@@ -7,10 +7,11 @@ an identifier or a code (UUID, stage id, reason code, component name). Anything 
 """
 
 import json
+import os
 import re
 import sys
 import time
-from typing import Any
+from typing import Any, TextIO
 
 SAFE = re.compile(r"^[A-Za-z0-9_.:/+\-]{0,80}$")
 KEYS = {
@@ -39,6 +40,30 @@ KEYS = {
 }
 
 
+_stream: TextIO | None = None
+
+
+def isolate_output() -> None:
+    """Keep only our log lines on stderr.
+
+    Third-party libraries (model loaders, progress bars, warnings, C code) may print anything, including
+    document text in error messages. The original stderr is kept for `log()`; file descriptors 1 and 2
+    and Python's sys.stdout/sys.stderr are pointed at /dev/null.
+    """
+    global _stream
+    if _stream is not None:
+        return
+    sys.stderr.flush()
+    sys.stdout.flush()
+    _stream = os.fdopen(os.dup(2), "w", encoding="utf-8", buffering=1)
+    devnull = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(devnull, 1)
+    os.dup2(devnull, 2)
+    os.close(devnull)
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
+
+
 def _clean(value: Any) -> Any:
     if value is None or isinstance(value, bool | int | float):
         return value
@@ -52,5 +77,6 @@ def log(event: str, **fields: Any) -> None:
     for k, v in fields.items():
         if k in KEYS:
             rec[k] = _clean(v)
-    sys.stderr.write(json.dumps(rec, ensure_ascii=True) + "\n")
-    sys.stderr.flush()
+    out = _stream or sys.stderr
+    out.write(json.dumps(rec, ensure_ascii=True) + "\n")
+    out.flush()
