@@ -1,0 +1,24 @@
+{
+ "reference_date": "2026-12-17",
+ "results": [
+  {
+   "rule_id": "R-AFM-CHECKDIGIT",
+   "rule_version": "1",
+   "kind": "validity",
+   "result": "pass",
+   "severity": "error",
+   "element_refs": [
+    "f-tax-id"
+   ],
+   "message": {
+    "el": "Ο Α.Φ.Μ. έχει σωστό ψηφίο ελέγχου.",
+    "en": "The tax ID has a valid check digit."
+   }
+  }
+ ],
+ "meta": {
+  "stage": "rules",
+  "component": "rules",
+  "version": "0.2.0"
+ }
+}

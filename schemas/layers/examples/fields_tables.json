@@ -1,0 +1,136 @@
+{
+ "document_type": "tax_clearance_certificate",
+ "fields": [
+  {
+   "element_id": "f-tax-id",
+   "name": "tax_id",
+   "value_type": "identifier",
+   "value": "998877666",
+   "normalized_value": "998877666",
+   "required": true,
+   "confidence": 0.99,
+   "status": "accepted",
+   "entity_refs": [
+    "e-afm-1"
+   ],
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       180.0,
+       200.1,
+       232.5,
+       211.0
+      ]
+     }
+    ],
+    "derived_from": [
+     "e-afm-1"
+    ]
+   }
+  },
+  {
+   "element_id": "f-issuing-authority",
+   "name": "issuing_authority",
+   "value_type": "string",
+   "value": null,
+   "required": false,
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "basis": "searched",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       595.28,
+       841.89
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "tables": [
+  {
+   "element_id": "t-1",
+   "row_count": 1,
+   "column_count": 2,
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       56.7,
+       300.0,
+       538.6,
+       320.0
+      ]
+     }
+    ]
+   },
+   "cells": [
+    {
+     "element_id": "t-1-c0-0",
+     "row": 0,
+     "column": 0,
+     "row_span": 1,
+     "column_span": 1,
+     "is_header": true,
+     "text": "Ονοματεπώνυμο",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         56.7,
+         300.0,
+         297.6,
+         320.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "element_id": "t-1-c0-1",
+     "row": 0,
+     "column": 1,
+     "row_span": 1,
+     "column_span": 1,
+     "is_header": true,
+     "text": "Ιδιότητα",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         297.6,
+         300.0,
+         538.6,
+         320.0
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "stage": "fields",
+  "component": "template",
+  "version": "0.2.0"
+ }
+}

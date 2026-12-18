@@ -33,7 +33,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    args, _extra = parser.parse_known_args(argv)
+    args, extra = parser.parse_known_args(argv)
+    if args.command == "stage":
+        from ai4evidence import stagekit
+
+        rest = argv[argv.index(args.stage_id) + 1 :]
+        return stagekit.main(args.stage_id, rest)
     print(f"ai4evidence {args.command}: not implemented", file=sys.stderr)
     return 3
 

@@ -27,6 +27,7 @@ lint: ## ruff and REUSE licence headers
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
 	$(PY) -m reuse lint
+	$(PY) tools/build_schemas.py --check
 
 format:
 	$(PY) -m ruff format .

@@ -1,0 +1,25 @@
+{
+ "document_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+ "digest": {
+  "algorithm": "sha256",
+  "value": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+ },
+ "media_type": "application/pdf",
+ "input_media_type": "application/pdf",
+ "size_bytes": 48211,
+ "encrypted": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "rotation": 0
+  }
+ ],
+ "meta": {
+  "stage": "intake",
+  "component": "intake",
+  "version": "0.2.0"
+ }
+}
