@@ -42,7 +42,15 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         wd = work / "workdoc.json"
-        for prev, stage in (("text", "classification"), ("classification", "entities"), ("entities", "fields")):
+        steps = (
+            ("text", "classification"),
+            ("classification", "entities"),
+            ("entities", "fields"),
+            ("fields", "personal_data"),
+            ("personal_data", "rules"),
+            ("rules", "mapping"),
+        )
+        for prev, stage in steps:
             stages = ["intake", "text"] if prev == "text" else [prev]
             _, _, codes = textcache.run_upto(src, stages, work)
             if any(c != 0 for c in codes.values()):

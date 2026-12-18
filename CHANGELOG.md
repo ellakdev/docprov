@@ -6,6 +6,9 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 ## [Unreleased]
 
 ### Added
+- Personal-data, rules and mapping stages: personal-data marks (`config/personal_data.yaml`), business
+  rules validated against `schemas/rules.schema.json` (`config/rules.yaml`), and vocabulary mapping
+  (`config/mapping.yaml`, `config/mapping.sssom.tsv`, `config/vocabularies.yaml`).
 - Classification, entities and fields stages: document-type classifier (TF-IDF + logistic regression,
   `make train-classifier`), rule-based entity recognisers with check digits, YAML field templates per
   document type (`config/templates/`), thresholds (`config/thresholds.yaml`) and `make eval`.

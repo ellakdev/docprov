@@ -6,6 +6,7 @@ A stage module defines:
     REQUIRES   layers that must be present (and valid) in the working document
     COMPONENT  component name recorded in provenance and in the output
     run(ctx) -> dict   the content written to --output
+    check_config(config, path)   optional: raise ContractError before the working document is read
 
 Exit codes: 0 success; 2 the input breaks the contract; 3 processing error.
 Raise ContractError for 2 and StageFailure for a 3 that still writes an output (e.g. intake failures).
@@ -137,6 +138,10 @@ def main(stage: str, argv: list[str]) -> int:
     doc_id = None
     try:
         module = importlib.import_module(STAGE_MODULES[stage])
+        config, cfg_path = load_config(ns.config)
+        checker = getattr(module, "check_config", None)
+        if checker is not None:  # refuse a bad configuration before the document is read
+            checker(config, cfg_path)
         try:
             wd = WorkingDocument.load(ns.input)
         except OSError, ValueError:
@@ -146,7 +151,6 @@ def main(stage: str, argv: list[str]) -> int:
         artifacts = Path(ns.artifacts)
         if not artifacts.is_dir():
             raise ContractError("ARTIFACTS-MISSING")
-        config, cfg_path = load_config(ns.config)
         check_layers(wd, tuple(getattr(module, "REQUIRES", ())))
         ctx = Context(stage, wd, artifacts, config, cfg_path, Path(ns.output), rest)
         result = resolve_run(stage, module)(ctx)

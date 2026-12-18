@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Personal-data categories and what the personal-data stage marks. Marks reference element IDs; values are never copied.
+version: 0.1.0
+categories:
+  name: {special: false}
+  national_identifier: {special: false}
+  tax_identifier: {special: false}
+  social_security_number: {special: false}
+  contact: {special: false}
+  address: {special: false}
+  financial_account: {special: false}
+  date_of_birth: {special: false}
+  health: {special: true}        # GDPR Art. 9
+# Entities that always belong to a person.
+entities:
+  - {type: PERSON, category: name}
+  - {type: IDENTIFIER, scheme: AMKA, category: social_security_number}
+  - {type: IDENTIFIER, scheme: ADT, category: national_identifier}
+  - {type: IDENTIFIER, scheme: IBAN, category: financial_account}
+# Fields in a person context (declarant, representative): the field and the entities it links are
+# marked. This is how an AFM is recognised as a natural person's.
+person_fields:
+  - {field: '^(declarant\.(first_name|surname|father_name|mother_name)|representatives\[\d+\]\.name)$', category: name}
+  - {field: '^(declarant\.tax_id|representatives\[\d+\]\.tax_id)$', category: tax_identifier}
+  - {field: '^declarant\.amka$', category: social_security_number}
+  - {field: '^declarant\.id_card$', category: national_identifier}
+  - {field: '^declarant\.iban$', category: financial_account}
+  - {field: '^declarant\.birth_date$', category: date_of_birth}
+  - {field: '^declarant\.(address|birth_place)$', category: address}
+  - {field: '^declarant\.email$', category: contact}
+# Free text not covered by an entity or a marked field (Presidio pattern recognisers).
+free_text:
+  - {name: email, category: contact, score: 0.9, regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'}
+  - {name: mobile_gr, category: contact, score: 0.7, regex: '(?<![\d\w])(?:\+30\s?)?69\d{8}(?!\d)'}
+  # landlines only after a phone label: a bare ten-digit number starting with 2 is too often a registry number
+  - {name: phone_gr, category: contact, score: 0.7, regex: '(?i)(?:τηλ[^\s:]*|tel[^\s:]*|phone)\s*:?\s*(?:\+30\s?)?2\d{9}(?!\d)'}
+  # street, number, postcode, town (Greek or Latin capitals), e.g. in a declaration's running text
+  - {name: address_gr, category: address, score: 0.6,
+     regex: '[Α-ΩΆ-ΏA-Z][Α-ΩΆ-ΏA-Z .]{2,40} \d{1,4}[Α-Ωα-ω]?, ?\d{3} ?\d{2},? [Α-ΩΆ-ΏA-Z][Α-ΩΆ-ΏA-Z .]{2,30}'}

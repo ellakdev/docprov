@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Business rules for the rules stage, validated against schemas/rules.schema.json before a run.
+# date_within: the input date minus the reference date, in days, must lie in [min_days, max_days].
+version: 0.1.0
+rules:
+  - rule_id: R-AFM-CHECKDIGIT
+    version: 1.0.0
+    kind: validity
+    applies_to: [tax_clearance_certificate, social_security_clearance_certificate, gemi_general_certificate,
+                 representation_certificate]
+    inputs: [tax_id]
+    check: {type: check_digit, scheme: AFM}
+    severity: error
+    message: {el: Ο Α.Φ.Μ. δεν περνά τον έλεγχο του ψηφίου ελέγχου., en: The tax ID fails its check digit.}
+  - rule_id: R-CERT-VALID-ON-REFDATE
+    version: 1.0.0
+    kind: validity
+    applies_to: [tax_clearance_certificate, social_security_clearance_certificate]
+    inputs: [valid_until]
+    check: {type: date_within, min_days: 0}
+    severity: error
+    message: {el: Το πιστοποιητικό δεν ισχύει κατά την ημερομηνία αναφοράς., en: The certificate is not valid on the reference date.}
+  - rule_id: R-REQUIRED-FIELDS
+    version: 1.0.0
+    kind: completeness
+    applies_to: [tax_clearance_certificate, social_security_clearance_certificate, gemi_general_certificate,
+                 representation_certificate, solemn_declaration]
+    inputs: ["*required"]
+    check: {type: required}
+    severity: error
+    message: {el: Λείπουν υποχρεωτικά πεδία., en: Required fields are missing.}

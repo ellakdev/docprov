@@ -1,3 +1,5 @@
 # SPDX-License-Identifier: CC-BY-4.0
-# Default configuration for the personal-data stage.
+# Personal-data stage. Categories and recognisers: config/personal_data.yaml.
 stage: personal_data
+personal_data_file: personal_data.yaml
+mark_threshold: 0.5   # a mark below this stays a mark, with status below_threshold

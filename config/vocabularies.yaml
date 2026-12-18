@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Vocabularies the mapping stage maps to: version used and licence. Only versions checked against their published
+# release are mapped; the others stay `pending`.
+version: 0.1.0
+vocabularies:
+  semic-core-business:
+    title: SEMIC Core Business Vocabulary
+    version: 2.2.0
+    namespace: http://www.w3.org/ns/legal#
+    source: https://github.com/SEMICeu/Core-Business-Vocabulary
+    licence: CC-BY-4.0
+  semic-core-person:
+    title: SEMIC Core Person Vocabulary
+    version: unverified
+    namespace: http://www.w3.org/ns/person#
+    source: https://github.com/SEMICeu/Core-Person-Vocabulary
+    licence: CC-BY-4.0
+  semic-core-location:
+    title: SEMIC Core Location Vocabulary
+    version: unverified
+    namespace: http://www.w3.org/ns/locn#
+    source: https://github.com/SEMICeu/Core-Location-Vocabulary
+    licence: CC-BY-4.0
+  oots-evidence-types:
+    title: OOTS evidence types
+    version: not fixed
+    licence: unknown
