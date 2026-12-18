@@ -23,3 +23,9 @@ entities:
 fields:
   default: 0.6
   per_field: {}
+tables:
+  default: 0.6
+personal_data:
+  # A mark below its threshold stays a mark, with status below_threshold.
+  default: 0.5
+  per_category: {}

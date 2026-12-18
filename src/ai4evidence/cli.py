@@ -39,8 +39,18 @@ def main(argv: list[str] | None = None) -> int:
 
         rest = argv[argv.index(args.stage_id) + 1 :]
         return stagekit.main(args.stage_id, rest)
-    print(f"ai4evidence {args.command}: not implemented", file=sys.stderr)
-    return 3
+    if extra:
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
+    from ai4evidence import netguard, orchestrator
+
+    netguard.install()
+    return orchestrator.run(
+        args.file,
+        args.out,
+        client_reference=args.client_reference,
+        reference_date=args.reference_date,
+        config=args.config,
+    )
 
 
 if __name__ == "__main__":

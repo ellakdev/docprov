@@ -27,3 +27,8 @@ def errors(path: Path, instance: Any) -> list[jsonschema.ValidationError]:
 
 def validate_layer(name: str, content: Any) -> list[jsonschema.ValidationError]:
     return errors(paths.layer_schema(name), content)
+
+
+def validate_file(name: str, instance: Any) -> list[jsonschema.ValidationError]:
+    """Errors of `instance` against a top-level schema in `schemas/` (e.g. the output schema)."""
+    return errors(paths.schemas_dir() / name, instance)

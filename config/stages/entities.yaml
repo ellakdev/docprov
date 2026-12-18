@@ -10,12 +10,14 @@ tiers:
   pattern_context: 0.75       # scheme without a check digit (ADT, GEMI, ADA), label precedes
   check_digit_failed: 0.4     # check digit fails (emitted only with a label)
   date: 0.95
+  date_repaired: 0.6           # numeric date with one separator lost to OCR (0702/2027): below threshold
   amount: 0.9
   label_anchored: 0.85        # value right of a known label (person, organisation, place, number)
   header: 0.75                # issuing organisation line in the page header
   quoted: 0.7                 # «...» organisation name in running text
-# OCR: confidence = tier × (1 − ocr_weight + ocr_weight × lowest word OCR confidence).
-ocr_weight: 0.3
+# OCR: confidence = tier × (1 − ocr_weight + ocr_weight × lowest word OCR confidence). A misread digit
+# changes a value silently, so word confidence weighs half.
+ocr_weight: 0.5
 context_chars: 40             # characters before a value searched for a scheme label
 context_labels:
   AFM: [Α.Φ.Μ., ΑΦΜ, AFM, Tax ID, VAT]

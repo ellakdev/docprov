@@ -14,7 +14,7 @@ FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
 PYTEST_ARGS ?=
 
-.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom train-classifier eval
+.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom train-classifier eval cases
 
 help:
 	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom"
@@ -68,6 +68,9 @@ train-classifier: ## train the document-type classifier on the dev split of FIXT
 
 eval: ## classification accuracy and per-field exact match on the test split (reports/eval.json)
 	$(PY) tools/eval_extract.py --set $(FIXTURES_ABS) --out reports/eval.json
+
+cases: ## run the four reference cases and the synthetic test split end to end (reports/cases-summary.json)
+	$(PY) tools/run_cases.py --set $(FIXTURES_ABS) --out reports/cases-summary.json
 
 no-real-data: ## search tracked files for forbidden real identifiers (hashes only)
 	$(PY) tools/check_no_real_data.py

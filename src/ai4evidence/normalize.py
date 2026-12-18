@@ -20,6 +20,8 @@ MONTHS = {
 
 NUMERIC_DATE = re.compile(r"(?<![\d/.])(\d{1,2})\s?([/.\-])\s?(\d{1,2})\s?\2\s?(\d{4})(?![\d/])")
 LONG_DATE = re.compile(r"(?<!\d)(\d{1,2})\s+([^\W\d_]{3,12})\.?,?\s+(\d{4})(?!\d)")
+# OCR often drops one separator of a numeric date ("0702/2027"): read it, at a lower confidence tier.
+REPAIRED_DATE = re.compile(r"(?<![\d/.])(?:(\d{2})(\d{2})[/.\-](\d{4})|(\d{2})[/.\-](\d{2})(\d{4}))(?![\d/])")
 AMOUNT_EL = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})(?![\d,])")
 AMOUNT_EN = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})(?![\d.])")
 
@@ -43,6 +45,15 @@ def parse_date(text: str) -> str | None:
     if m and norm(m.group(2)) in MONTHS:
         return iso_date(int(m.group(1)), MONTHS[norm(m.group(2))], int(m.group(3)))
     return None
+
+
+def parse_repaired_date(text: str) -> str | None:
+    """`0702/2027` or `07/022027` → `2027-02-07`; None if not a valid date."""
+    m = REPAIRED_DATE.search(text)
+    if not m:
+        return None
+    g = [x for x in m.groups() if x is not None]
+    return iso_date(int(g[0]), int(g[1]), int(g[2]))
 
 
 def parse_amount(text: str) -> str | None:

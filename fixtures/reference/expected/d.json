@@ -1,0 +1,14 @@
+{
+ "case": "d",
+ "description": "Failed: case A truncated to 600 bytes.",
+ "command": "ai4evidence run fixtures/reference/case-d.pdf --reference-date 2026-12-17 --out <dir>",
+ "exit_code": 5,
+ "file": "problem.json",
+ "expect": {
+  "outcome": "failed",
+  "failure.stage": "intake",
+  "failure.reason_code": "FILE-CORRUPT",
+  "has": ["document_id", "job_id", "document_digest"],
+  "has_not": ["violations"]
+ }
+}

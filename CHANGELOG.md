@@ -6,6 +6,9 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 ## [Unreleased]
 
 ### Added
+- Assembly stage (thresholds, status propagation, provenance check), `ai4evidence run` orchestrator with
+  the `config/pipeline.yaml` stage graph, problem reports for rejected and failed documents, and four
+  reference cases in `fixtures/reference/` (`make cases`).
 - Personal-data, rules and mapping stages: personal-data marks (`config/personal_data.yaml`), business
   rules validated against `schemas/rules.schema.json` (`config/rules.yaml`), and vocabulary mapping
   (`config/mapping.yaml`, `config/mapping.sssom.tsv`, `config/vocabularies.yaml`).

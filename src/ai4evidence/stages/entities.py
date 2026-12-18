@@ -23,11 +23,13 @@ from ai4evidence.normalize import (
     AMOUNT_EN,
     LONG_DATE,
     NUMERIC_DATE,
+    REPAIRED_DATE,
     collapse,
     compact,
     id_card,
     parse_amount,
     parse_date,
+    parse_repaired_date,
 )
 from ai4evidence.stagekit import Context
 from ai4evidence.textview import Page, clean_text, clean_tokens, config_dir, norm, pages, similar
@@ -156,6 +158,10 @@ class Finder:
                 iso = parse_date(m.group(0))
                 if iso:
                     self.add(page, m.start(), m.end(), "DATE", iso, "date")
+        for m in REPAIRED_DATE.finditer(page.text):
+            iso = parse_repaired_date(m.group(0))
+            if iso:
+                self.add(page, m.start(), m.end(), "DATE", iso, "date_repaired")
 
     def amounts(self, page: Page) -> None:
         markers = [norm(x) for x in self.cfg.get("currency_markers", [])] + ["€"]
