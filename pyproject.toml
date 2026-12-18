@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: EUPL-1.2
+[project]
+name = "grnet-ai4evidence"
+version = "0.2.0"
+description = "Turns Greek and English public-sector supporting documents into labelled, traceable JSON."
+readme = "README.md"
+license = "EUPL-1.2"
+authors = [
+    { name = "Paris Kasidiaris", email = "paris@withlogic.co" }
+]
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "docling>=2.159",
+    "glossapi",
+    "img2pdf>=0.6",
+    "jsonschema>=4.25",
+    "opencv-python-headless>=4.12",
+    "pillow>=11",
+    "presidio-analyzer>=2.2",
+    "pypdf>=6",
+    "pypdfium2>=4.30",
+    "pytesseract>=0.3.13",
+    "python-stdnum>=2.1",
+    "pyyaml>=6",
+    "reportlab>=4.4",
+    "scikit-learn>=1.7",
+    "torch>=2.16",
+    "torchvision>=0.29",
+]
+
+[project.scripts]
+ai4evidence = "ai4evidence.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pip-licenses>=5",
+    "pytest>=9",
+    "pytest-xdist>=3.8",
+    "reuse>=5",
+    "ruff>=0.14",
+    "types-pyyaml",
+    "types-jsonschema",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ai4evidence"
+
+[tool.uv.sources]
+glossapi = { git = "https://github.com/eellak/glossAPI", rev = "505cef1dfde54834c84b133306e61347154fe85e" }
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py315"
+src = ["src", "tests", "tools"]
+extend-exclude = ["fixtures/generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S603", "S607", "S311", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+"fixtures/**" = ["S", "E501", "B"]
+
+[tool.mypy]
+python_version = "3.15"
+files = ["src/ai4evidence"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "private_set: needs AI4E_PRIVATE_SET; skipped without it",
+    "slow: takes more than a few seconds",
+]

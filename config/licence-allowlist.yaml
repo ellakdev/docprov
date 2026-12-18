@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Documented exceptions to the dependency licence policy (package name -> reason).
+# Packages under permissive or weak-copyleft licences need no entry; see tools/check_licences.py.
+allow:
+  python-stdnum: "LGPL-2.1-or-later, used unmodified (weak copyleft, allowed by policy)"
+  pypdfium2: >-
+    Apache-2.0 OR BSD-3-Clause; LicenseRef-PdfiumThirdParty covers the permissive third-party
+    libraries bundled in the PDFium binary (FreeType under FTL, libjpeg-turbo, lcms2, OpenJPEG, zlib)
+  python-debian: "GPL-2.0-or-later; development tool only (dependency of reuse), not shipped in the image"
+  reuse: "Apache-2.0 / GPL-3.0-or-later parts; development tool only, not shipped in the image"

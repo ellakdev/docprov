@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: CC0-1.0
+# The last matching annotation applies to a file; keep the catch-all first.
+version = 1
+
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 AI4Evidence contributors"
+
+[[annotations]]
+path = ["uv.lock", ".python-version"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 AI4Evidence contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [".devcontainer/devcontainer.json", "**/*.json", "**/.gitkeep"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 AI4Evidence contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
