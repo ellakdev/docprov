@@ -12,12 +12,15 @@ PY ?= python
 COMMIT_BASE ?=
 FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
+IMAGE ?= ai4evidence:local
+VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+SYFT_EXCLUDES := --exclude './fixtures/generated/**' --exclude './build/**' --exclude './reports/**' --exclude './.venv/**'
 PYTEST_ARGS ?=
 
-.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom train-classifier eval cases
+.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom verify-host train-classifier eval cases
 
 help:
-	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom"
+	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom verify-host"
 
 sync: ## install the locked environment and the package itself
 	uv sync --frozen
@@ -75,11 +78,16 @@ cases: ## run the four reference cases and the synthetic test split end to end (
 no-real-data: ## search tracked files for forbidden real identifiers (hashes only)
 	$(PY) tools/check_no_real_data.py
 
-demo:
-	@echo "demo: the reference cases are not available yet" >&2; exit 1
+demo: ## run the four reference cases; outputs under DEMO_OUT, one PASS/FAIL line per case
+	$(PY) tools/run_cases.py --demo $(DEMO_OUT)
 
-build:
-	@echo "build: the release image is not defined yet" >&2; exit 1
+build: ## build the release image (needs Docker)
+	docker build --target release -t $(IMAGE) .
 
-sbom:
-	@echo "sbom: not available yet" >&2; exit 1
+sbom: ## SPDX JSON bill of materials of the environment, sources and models (reports/sbom.spdx.json)
+	@mkdir -p reports
+	syft scan dir:. --source-name ai4evidence --source-version $(VERSION) $(SYFT_EXCLUDES) -o spdx-json=reports/sbom.syft.json -q
+	$(PY) tools/sbom.py reports/sbom.syft.json --out reports/sbom.spdx.json
+
+verify-host: ## needs Docker: build, demo with --network none, fresh clone reproduces (reports/host-verify.json)
+	tools/verify_host.sh $(IMAGE)

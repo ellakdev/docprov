@@ -34,7 +34,8 @@ ai4evidence --help
 make check                    # lint, type check, licence checks, commit checks, tests
 ```
 
-Contribution rules are in `CONTRIBUTING.md`.
+Installation, the release image and verification are described in `docs/INSTALL.md`; contribution rules
+are in `CONTRIBUTING.md`.
 
 ## Usage
 

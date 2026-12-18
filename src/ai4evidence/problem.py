@@ -23,7 +23,6 @@ def now() -> str:
 
 def _base(ids: dict[str, Any]) -> dict[str, Any]:
     p: dict[str, Any] = {
-        "instance": f"urn:uuid:{ids['job_id']}",
         "schema_version": SCHEMA_VERSION,
         "document_id": ids["document_id"],
         "job_id": ids["job_id"],
@@ -46,7 +45,6 @@ def rejected(ids: dict[str, Any], violations: list[dict[str, Any]]) -> dict[str,
         **_base(ids),
         "outcome": "rejected",
         "pipeline_version": __version__,
-        "occurred_at": now(),
         "violations": violations,
     }
 
@@ -62,6 +60,5 @@ def failed(ids: dict[str, Any], stage: str, reason_code: str) -> dict[str, Any]:
         **_base(ids),
         "outcome": "failed",
         "pipeline_version": __version__,
-        "occurred_at": now(),
         "failure": {"reason_code": code, "stage": stage, "message": {"el": el, "en": en}},
     }

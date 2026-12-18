@@ -3,6 +3,7 @@
 and every document of the synthetic test split. Writes reports/cases-summary.json (informational).
 
 Usage: run_cases.py [--set fixtures/generated] [--out reports/cases-summary.json] [--workers N]
+       run_cases.py --demo DIR   (reference cases only; outputs kept under DIR/<case>/, one PASS/FAIL line each)
 
 Only counts, outcomes and rule results are written, never extracted values.
 """
@@ -70,12 +71,25 @@ def summarise(set_dir: Path, row: dict[str, Any], tmp: Path) -> dict[str, Any]:
     return res
 
 
+def demo(out: Path, workers: int) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        refs = list(ex.map(lambda c: check_reference(c, out), ["a", "b", "c", "d"]))
+    for r in refs:
+        verdict = "PASS" if r["ok"] else "FAIL"
+        print(f"case {r['case']}: {verdict} (exit {r['exit_code']}, expected {r['expected_exit_code']})")
+    return 0 if all(r["ok"] for r in refs) else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default=str(REPO / "fixtures" / "generated"))
     ap.add_argument("--out", default=str(REPO / "reports" / "cases-summary.json"))
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--demo", help="run only the reference cases and keep their outputs in this directory")
     a = ap.parse_args()
+    if a.demo:
+        return demo(Path(a.demo), a.workers)
     set_dir = Path(a.set)
     rows = [
         r
