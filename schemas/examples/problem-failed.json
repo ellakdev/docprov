@@ -1,0 +1,25 @@
+{
+ "type": "urn:ai4evidence:problem:file-corrupt",
+ "title": "Processing failed: the file cannot be read",
+ "title_el": "Η επεξεργασία απέτυχε: το αρχείο δεν διαβάζεται",
+ "status": 422,
+ "instance": "urn:uuid:a3e5c7d9-1b2f-4a6c-8e0d-5f7a9b1c3d5e",
+ "schema_version": "0.1.0",
+ "document_id": "6f1c2b0e-8d0a-4c55-9a43-2f9d6a1e7b10",
+ "job_id": "a3e5c7d9-1b2f-4a6c-8e0d-5f7a9b1c3d5e",
+ "document_digest": {
+  "algorithm": "sha256",
+  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "outcome": "failed",
+ "pipeline_version": "0.2.0",
+ "occurred_at": "2026-12-17T09:00:02Z",
+ "failure": {
+  "reason_code": "FILE-CORRUPT",
+  "stage": "intake",
+  "message": {
+   "el": "Το αρχείο είναι κατεστραμμένο ή δεν είναι PDF.",
+   "en": "The file is corrupt or not a PDF."
+  }
+ }
+}

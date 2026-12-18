@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai4evidence:schema:problem:0.1.0",
+  "title": "AI4Evidence problem report 0.1.0 (RFC 9457 problem details)",
+  "description": "A rejected (HTTP 422, provenance or schema violations) or failed (reason code) document. Messages never contain document text.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "pattern": "^urn:ai4evidence:problem:[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "title_el": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        422,
+        500
+      ]
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "instance": {
+      "type": "string",
+      "pattern": "^urn:uuid:"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "document_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "job_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "client_reference": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "document_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "rejected",
+        "failed"
+      ]
+    },
+    "pipeline_version": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "intake",
+              "text",
+              "classification",
+              "entities",
+              "fields",
+              "personal_data",
+              "rules",
+              "mapping",
+              "assembly"
+            ]
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "element_type": {
+            "type": "string",
+            "enum": [
+              "document_type",
+              "field",
+              "table",
+              "cell",
+              "entity",
+              "personal_data"
+            ]
+          },
+          "element_id": {
+            "$ref": "#/$defs/element_id"
+          },
+          "element_label": {
+            "$ref": "#/$defs/message"
+          },
+          "element_path": {
+            "type": "string",
+            "pattern": "^(/([^/~]|~[01])*)+$",
+            "description": "JSON Pointer"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "message": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "stage",
+          "component",
+          "component_version",
+          "element_type",
+          "element_label",
+          "element_path",
+          "page",
+          "message"
+        ]
+      },
+      "minItems": 1
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "FILE-CORRUPT",
+            "FILE-ENCRYPTED",
+            "FILE-UNSUPPORTED-TYPE",
+            "FILE-TOO-LARGE",
+            "FILE-PAGE-LIMIT",
+            "STAGE-ERROR"
+          ]
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "text",
+            "classification",
+            "entities",
+            "fields",
+            "personal_data",
+            "rules",
+            "mapping",
+            "assembly"
+          ]
+        },
+        "message": {
+          "$ref": "#/$defs/message"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "reason_code",
+        "stage",
+        "message"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "title",
+    "status",
+    "document_id",
+    "job_id",
+    "outcome"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "rejected"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "violations"
+        ],
+        "properties": {
+          "status": {
+            "const": 422
+          }
+        },
+        "not": {
+          "required": [
+            "failure"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "failure"
+        ],
+        "not": {
+          "required": [
+            "violations"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32,128}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "el": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "el",
+        "en"
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    }
+  }
+}
