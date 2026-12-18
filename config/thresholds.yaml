@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Confidence thresholds. A confidence is comparable only with the threshold for the same kind of
+# element. Values are provisional until set by evaluation on a labelled set.
+version: 0.1.0
+document_type:
+  # Below `unknown_below` (or when the best class is the "other" class) the type is `unknown`.
+  # Between `unknown_below` and the type's threshold the type is kept with status below_threshold.
+  unknown_below: 0.45
+  default: 0.7
+  per_type: {}
+entities:
+  default: 0.6
+  per_type:
+    # An identifier threshold means "reliably read as this scheme": a cleanly printed value whose
+    # check digit fails (tier 0.4) is accepted so validation can fail it; an OCR misread drops below.
+    IDENTIFIER: {default: 0.35}
+    DOCUMENT_NUMBER: {default: 0.6}
+    DATE: {default: 0.8}
+    MONETARY_AMOUNT: {default: 0.7}
+    PERSON: {default: 0.6}
+    ORGANIZATION: {default: 0.6}
+    LOCATION: {default: 0.6}
+fields:
+  default: 0.6
+  per_field: {}

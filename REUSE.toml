@@ -20,6 +20,12 @@ SPDX-FileCopyrightText = "2026 AI4Evidence contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
+path = ["tests/fixtures/workdocs/artifacts/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 AI4Evidence contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
 path = ["fixtures/generator/ai4e_fixtures/fonts/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["2003 Bitstream, Inc.", "DejaVu fonts contributors"]

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Field template: solemn declaration (υπεύθυνη δήλωση, άρθρο 8 ν. 1599/1986).
+document_type: solemn_declaration
+version: 0.1.0
+draft: true
+fields:
+  - {name: recipient, value_type: string, required: false, labels: [ΠΡΟΣ, TO]}
+  - {name: declarant.first_name, value_type: string, required: true, entity: {type: PERSON},
+     labels: [Όνομα, First name]}
+  - {name: declarant.surname, value_type: string, required: true, entity: {type: PERSON}, labels: [Επώνυμο, Surname]}
+  - {name: declarant.father_name, value_type: string, required: false, entity: {type: PERSON},
+     labels: [Όνομα πατέρα, Father's name]}
+  - {name: declarant.mother_name, value_type: string, required: false, entity: {type: PERSON},
+     labels: [Όνομα μητέρας, Mother's name]}
+  - {name: declarant.birth_date, value_type: date, required: false, entity: {type: DATE},
+     labels: [Ημερομηνία γέννησης, Date of birth]}
+  - {name: declarant.birth_place, value_type: string, required: false, entity: {type: LOCATION},
+     labels: [Τόπος γέννησης, Place of birth]}
+  - {name: declarant.id_card, value_type: identifier, required: false, entity: {type: IDENTIFIER, scheme: ADT},
+     labels: [Αριθμός Δελτίου Ταυτότητας, ID card number]}
+  - {name: declarant.tax_id, value_type: identifier, required: true, entity: {type: IDENTIFIER, scheme: AFM},
+     labels: [Α.Φ.Μ., Tax ID (AFM)]}
+  - {name: declarant.amka, value_type: identifier, required: false, entity: {type: IDENTIFIER, scheme: AMKA},
+     labels: [Α.Μ.Κ.Α., Social security no. (AMKA)]}
+  - {name: declarant.address, value_type: string, required: false, entity: {type: LOCATION},
+     labels: [Διεύθυνση κατοικίας, Home address]}
+  - {name: declarant.email, value_type: string, required: false, labels: [E-mail]}
+  - {name: declarant.iban, value_type: identifier, required: false, entity: {type: IDENTIFIER, scheme: IBAN},
+     labels: [IBAN λογαριασμού, Bank account (IBAN)]}
+  - {name: declaration_text, value_type: string, required: true, kind: paragraph,
+     starts: [Με ατομική μου ευθύνη, Under my personal responsibility]}
+  - {name: declaration_date, value_type: date, required: true, entity: {type: DATE}, labels: [Ημερομηνία, Date]}

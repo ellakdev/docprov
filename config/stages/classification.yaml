@@ -1,3 +1,15 @@
 # SPDX-License-Identifier: CC-BY-4.0
-# Default configuration for the classification stage.
+# Classification stage. The model is trained on the dev split by `make train-classifier`,
+# which also rewrites `model.sha256`.
 stage: classification
+model:
+  path: src/ai4evidence/resources/doc-type-classifier.json
+  sha256: "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae"
+bottom_margin_pt: 50
+# Lines dropped before features (synthetic footer and stamps): the classifier must not learn them.
+drop_lines_matching:
+  - ΣΥΝΘΕΤΙΚ
+  - SYNTHETIC
+  - ΔΕΝ ΙΣΧΥΕΙ
+  - NOT VALID
+  - ^\W*TEST\W*$

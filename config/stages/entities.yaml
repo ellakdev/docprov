@@ -1,3 +1,44 @@
 # SPDX-License-Identifier: CC-BY-4.0
-# Default configuration for the entities stage.
+# Entities stage. Rule recognisers only: structured values by pattern and check digit
+# (python-stdnum), names, organisations and places from the value next to a known label.
 stage: entities
+# Confidence tiers. A check-digit pass ranks above a pattern-only match; an identifier whose check
+# digit fails is still emitted, with the lowest tier, so that validation can fail it.
+tiers:
+  check_digit_context: 0.98   # check digit passes and a scheme label precedes the value
+  check_digit: 0.9            # check digit passes, no label
+  pattern_context: 0.75       # scheme without a check digit (ADT, GEMI, ADA), label precedes
+  check_digit_failed: 0.4     # check digit fails (emitted only with a label)
+  date: 0.95
+  amount: 0.9
+  label_anchored: 0.85        # value right of a known label (person, organisation, place, number)
+  header: 0.75                # issuing organisation line in the page header
+  quoted: 0.7                 # «...» organisation name in running text
+# OCR: confidence = tier × (1 − ocr_weight + ocr_weight × lowest word OCR confidence).
+ocr_weight: 0.3
+context_chars: 40             # characters before a value searched for a scheme label
+context_labels:
+  AFM: [Α.Φ.Μ., ΑΦΜ, AFM, Tax ID, VAT]
+  AMKA: [Α.Μ.Κ.Α., ΑΜΚΑ, AMKA, Social security no]
+  IBAN: [IBAN]
+  ADT: [Δελτίου Ταυτότητας, Α.Δ.Τ., ID card]
+  GEMI: [Γ.Ε.ΜΗ., ΓΕΜΗ, GEMI]
+  ADA: [Α.Δ.Α., ΑΔΑ]
+anchored:
+  - {type: ORGANIZATION, labels: [Επωνυμία, Επωνυμία εργοδότη, Employer name, Name]}
+  - {type: PERSON, labels: [Ονοματεπώνυμο, Full name, Όνομα, Επώνυμο, First name, Surname, Όνομα πατέρα,
+                            Father's name, Όνομα μητέρας, Mother's name]}
+  - {type: LOCATION, labels: [Διεύθυνση, Address, Έδρα, Registered seat, Διεύθυνση κατοικίας, Home address,
+                              Τόπος γέννησης, Place of birth]}
+  - {type: DOCUMENT_NUMBER, scheme: PROTOCOL_NUMBER,
+     labels: [Αριθμός, Αρ. πρωτοκόλλου, Αριθμ. Πρωτ, Protocol no., Certificate no., Ref. no.]}
+  - {type: IDENTIFIER, scheme: ADT, labels: [Αριθμός Δελτίου Ταυτότητας, ID card number]}
+  # Labels that only stop a shorter label from matching (their values are found by pattern).
+  - {type: null, labels: [Αριθμός Γ.Ε.ΜΗ., GEMI no., Α.Φ.Μ. προσώπου, Personal tax ID, Ημερομηνία έκδοσης,
+                          Date of issue, Κωδικός επαλήθευσης, Verification code, Κωδικός εγκυρότητας,
+                          Validity code, Διακριτικός τίτλος, Distinctive title]}
+header:
+  top_share: 0.3              # top part of page 1
+  keywords: [ΑΡΧΗ, AUTHORITY, Δ.Ο.Υ., TAX OFFICE, Ε.Φ.Κ.Α., EFKA, ΜΗΤΡΩΟ, REGISTRY, ΥΠΗΡΕΣΙΑ, OFFICE,
+             ΦΟΡΕΑΣ, FUND, ΕΠΙΜΕΛΗΤΗΡΙΟ, CHAMBER, ΥΠΟΥΡΓΕΙΟ, MINISTRY]
+currency_markers: ["€", EUR, ευρώ, euro]

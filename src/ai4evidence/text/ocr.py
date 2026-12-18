@@ -43,8 +43,29 @@ def render(page: pdfium.PdfPage, dpi: int):  # -> PIL.Image
     return page.render(scale=dpi / 72.0, grayscale=True).to_pil()
 
 
-def ocr_page(page: pdfium.PdfPage, *, dpi: int, langs: str, psm: int, oem: int, tessdata: Path | None) -> list[Word]:
+def remove_rules(image):  # PIL.Image -> PIL.Image
+    """Paint long horizontal and vertical ruling lines white. Text inside boxed rows (table-style forms)
+    is otherwise often dropped by Tesseract's page segmentation."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+
+    g = np.asarray(image.convert("L"))
+    bw = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 25, 15)
+    h = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(40, g.shape[1] // 15), 1)))
+    v = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(40, g.shape[0] // 30))))
+    mask = cv2.dilate(cv2.bitwise_or(h, v), np.ones((3, 3), np.uint8))
+    out = g.copy()
+    out[mask > 0] = 255
+    return Image.fromarray(out)
+
+
+def ocr_page(
+    page: pdfium.PdfPage, *, dpi: int, langs: str, psm: int, oem: int, tessdata: Path | None, rules: bool = True
+) -> list[Word]:
     image = render(page, dpi)
+    if rules:
+        image = remove_rules(image)
     config = f"--oem {oem} --psm {psm}"
     if tessdata is not None:
         config += f" --tessdata-dir {tessdata}"

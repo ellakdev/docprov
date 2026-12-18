@@ -8,6 +8,7 @@ ocr:
   dpi: 300
   psm: 3
   oem: 1
+  remove_rules: true          # paint ruling lines white before OCR (boxed form rows)
 quality:
   default:
     min_chars: 20               # non-space characters on the page

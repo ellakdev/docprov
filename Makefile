@@ -14,7 +14,7 @@ FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
 PYTEST_ARGS ?=
 
-.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom
+.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom train-classifier eval
 
 help:
 	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom"
@@ -62,6 +62,12 @@ fixtures-lock: ## rebuild the set and rewrite fixtures/manifest.lock.json (revie
 	cd fixtures/generator && $(PY) -m ai4e_fixtures.build --out $(FIXTURES_ABS)
 	cd fixtures/generator && $(PY) -m ai4e_fixtures.verify --out $(FIXTURES_ABS)
 	$(PY) tools/fixtures_lock.py $(FIXTURES_ABS) --write
+
+train-classifier: ## train the document-type classifier on the dev split of FIXTURES_OUT and record its SHA-256
+	$(PY) tools/train_classifier.py --set $(FIXTURES_ABS)
+
+eval: ## classification accuracy and per-field exact match on the test split (reports/eval.json)
+	$(PY) tools/eval_extract.py --set $(FIXTURES_ABS) --out reports/eval.json
 
 no-real-data: ## search tracked files for forbidden real identifiers (hashes only)
 	$(PY) tools/check_no_real_data.py

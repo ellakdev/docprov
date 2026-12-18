@@ -99,6 +99,7 @@ def run(ctx: Context) -> dict[str, Any]:
     dpi = int(ocr_cfg.get("dpi", 300))
     langs = str(ocr_cfg.get("languages", "ell+eng"))
     psm, oem = int(ocr_cfg.get("psm", 3)), int(ocr_cfg.get("oem", 1))
+    remove_rules = bool(ocr_cfg.get("remove_rules", True))
     tessdata = models.path("tessdata_best", ctx.artifacts)
     tessdata_dir = tessdata if (tessdata / "ell.traineddata").exists() else None
     opened = open_input(ctx.input_file().read_bytes())
@@ -114,7 +115,7 @@ def run(ctx: Context) -> dict[str, Any]:
         if quality.passes(sig, _limits(cfg, lang)):
             pages.append(_build_page(i + 1, width, height, emb_words, "embedded", sig, lang))
             continue
-        words = ocr.ocr_page(page, dpi=dpi, langs=langs, psm=psm, oem=oem, tessdata=tessdata_dir)
+        words = ocr.ocr_page(page, dpi=dpi, langs=langs, psm=psm, oem=oem, tessdata=tessdata_dir, rules=remove_rules)
         used_ocr = True
         ocr_sig = quality.signals(" ".join(w.text for w in words), width, height)
         ocr_sig["embedded_chars"] = sig["chars"]
