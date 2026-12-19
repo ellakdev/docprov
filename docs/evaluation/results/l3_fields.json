@@ -1,0 +1,6720 @@
+{
+ "capability": "L3",
+ "title": "Λ3 Key fields, tables and forms",
+ "unit": "field",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   },
+   "model:gliner_multi-v2.1": {
+    "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+    "source": "huggingface.co/urchade/gliner_multi-v2.1"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "candidates": [
+  {
+   "id": "template",
+   "name": "Template filling from labels, layout and Σ3 entities (shipped)",
+   "role": "shipped",
+   "component": "ai4evidence",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "EUPL-1.2",
+    "weights": "none"
+   },
+   "coverage": "All five types; scalar fields and repeated groups (representatives); per-field confidence; word-box provenance; required-field flags.",
+   "selected": true
+  },
+  {
+   "id": "gliner-fields",
+   "name": "GLiNER multi v2.1, one zero-shot label per template field",
+   "role": "alternative",
+   "component": "gliner 0.2.30",
+   "version": "",
+   "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Scalar fields only (one best span per label); no repeated groups; raw text without normalisation; separate Python 3.14 environment.",
+   "selected": false
+  }
+ ],
+ "metrics": [
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.897,
+   "n": 1311,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8587,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0819,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8902,
+   "n": 1056,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8048,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8453,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0959,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9255,
+   "n": 255,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9077,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9165,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0192,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.897,
+   "n": 1311,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8587,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0819,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8571,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.4091,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.5538,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.5227,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8926,
+   "n": 819,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8383,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8646,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0608,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8729,
+   "n": 291,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7744,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8207,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1128,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9611,
+   "n": 180,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9402,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9505,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0217,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9973,
+   "n": 741,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9673,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9821,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0301,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9038,
+   "n": 52,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8704,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8868,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.037,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.7529,
+   "n": 518,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.6393,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.6915,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1508,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9032,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8615,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0882,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.7879,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7647,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7761,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8529,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8657,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9032,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.875,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9655,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8889,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1471,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8438,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7941,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8182,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8125,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7647,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7879,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9333,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.875,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1176,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9118,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9539,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0882,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9062,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8529,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8787,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9375,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9091,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9697,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9143,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9412,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9333,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8615,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9062,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8529,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8787,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8889,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.6857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7742,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2286,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9706,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8333,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8333,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8333,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 13,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7222,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8387,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2778,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9412,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9412,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9412,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9444,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9444,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9444,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.6667,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.6667,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.6667,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8929,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8065,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8475,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0968,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 24,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7742,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8727,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2258,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9655,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9032,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1212,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8182,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8572,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0909,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8929,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7576,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8197,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1515,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8519,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.697,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7667,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1818,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7273,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7619,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0909,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.963,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8125,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8814,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1562,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8929,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7576,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8197,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1515,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8571,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7273,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7869,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1515,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 26,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7879,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8814,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2121,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9333,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8889,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0909,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.5806,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.5455,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.5625,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.931,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8182,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.871,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1212,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.7429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9394,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9118,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8696,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0286,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9394,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9118,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9254,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4249,
+   "n": 826,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2458,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3114,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4216,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4244,
+   "n": 655,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.238,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.305,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4392,
+   "n": 1168,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4269,
+   "n": 171,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2808,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3388,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3423,
+   "n": 260,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4249,
+   "n": 826,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2458,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3114,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4216,
+   "n": 1428,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4643,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2955,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3611,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3636,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4154,
+   "n": 520,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2477,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3103,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4037,
+   "n": 872,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4615,
+   "n": 169,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2378,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3139,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4848,
+   "n": 328,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4037,
+   "n": 109,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2391,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3003,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4076,
+   "n": 184,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4641,
+   "n": 446,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2709,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3421,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4162,
+   "n": 764,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4483,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2407,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3132,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.463,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.3732,
+   "n": 351,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2148,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.2727,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4246,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.8235,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.8358,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:capital"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0952,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0727,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:distinctive_title"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3636,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.9412,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.6667,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.1176,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.1999,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.8235,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_form"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4242,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.4118,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.4179,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 11,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.6765,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.9375,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.9091,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:registration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.7143,
+   "n": 7,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.1471,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.244,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.7941,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:status"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.25,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0526,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "gemi_general_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.2308,
+   "n": 26,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.1714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.1967,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.2571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:gemi_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.5152,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.4857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.5,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.2727,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2647,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.2686,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0294,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.375,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.1395,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.7714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:protocol_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.05,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0286,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0364,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4286,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "representation_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.75,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.1667,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.2728,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.7778,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:employer_registry_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.2667,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2222,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.2424,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.1667,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.25,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0556,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.091,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.7778,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.5,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0588,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.1052,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.8824,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.8571,
+   "n": 7,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.3333,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.48,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.6111,
+   "n": 18,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "social_security_clearance_certificate:validity_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0323,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.9677,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.amka"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.8,
+   "n": 25,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.6061,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.6897,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.2424,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.9355,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.9063,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.birth_place"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0625,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0615,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0303,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.email"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.5484,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.5152,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.5313,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.father_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.1212,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.2162,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.first_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.iban"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0526,
+   "n": 19,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0312,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0392,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4062,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.id_card"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 3,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0909,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.1667,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.9091,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.mother_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.5806,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.5455,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.5625,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0606,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.surname"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.2,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0909,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.125,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.5455,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declarant.tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.4286,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.2727,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.3333,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3636,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 1.0,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:declaration_text"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.8824,
+   "n": 17,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.4545,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.6,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.4848,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "solemn_declaration:recipient"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:address"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 7,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.8,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:certificate_number"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.9429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.9429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.9429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:issue_date"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.7812,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.7143,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.7463,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:legal_name"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0588,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0571,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0579,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.0286,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:purpose"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.7391,
+   "n": 23,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.4857,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.5862,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.3429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:tax_id"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 1.0,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:valid_until"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "gliner-fields",
+   "metric": "empty_when_present_share",
+   "value": 0.7714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "tax_clearance_certificate:verification_code"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8957,
+   "n": 211,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7383,
+   "n": 256,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8094,
+   "n": 256,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1758,
+   "n": 256,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8927,
+   "n": 177,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.7596,
+   "n": 208,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8208,
+   "n": 208,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.149,
+   "n": 208,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9118,
+   "n": 34,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.6458,
+   "n": 48,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.7561,
+   "n": 48,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2917,
+   "n": 48,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.0,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.0,
+   "n": 40,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.0,
+   "n": 40,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.9,
+   "n": 40,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8889,
+   "n": 144,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8421,
+   "n": 152,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8649,
+   "n": 152,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0526,
+   "n": 152,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9677,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9375,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9524,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0312,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.9576,
+   "n": 118,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.8309,
+   "n": 136,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.8898,
+   "n": 136,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.1324,
+   "n": 136,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 1.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "precision",
+   "value": 0.8,
+   "n": 85,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "recall",
+   "value": 0.6071,
+   "n": 112,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "f1",
+   "value": 0.6903,
+   "n": 112,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "empty_when_present_share",
+   "value": 0.2411,
+   "n": 112,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "field": "repeated-groups"
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 151,
+   "n": 160,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 118,
+   "n": 131,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 33,
+   "n": 28,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 7,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 80,
+   "n": 94,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 39,
+   "n": 40,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 25,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 98,
+   "n": 88,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 3,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "template",
+   "metric": "tables_detected",
+   "value": 50,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  }
+ ],
+ "not_measured_metrics": [
+  {
+   "metric": "table_structure_similarity",
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+  },
+  {
+   "metric": "cell_precision",
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+  },
+  {
+   "metric": "cell_recall",
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+  }
+ ],
+ "selection": {
+  "selected": "template",
+  "justification": "Template filling reaches field F1 85.9% against 31.1% for zero-shot GLiNER on the same scalar fields. It also covers repeated groups, normalises values, flags required fields and links each field to the Σ3 entity it came from; GLiNER returns raw spans only and needs a second runtime."
+ }
+}

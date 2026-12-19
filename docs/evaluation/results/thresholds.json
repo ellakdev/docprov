@@ -1,0 +1,1855 @@
+{
+ "capability": "thresholds",
+ "title": "Proposed thresholds",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "dev",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "rule": {
+  "document_type_floor": "unknown_below (below it the type is unknown anyway)",
+  "grid": "0.05 to 0.95, step 0.05",
+  "min_accepted": 10,
+  "target_precision": {
+   "document_type": 0.98,
+   "entities": 0.95,
+   "fields": 0.95,
+   "personal_data": 0.9
+  },
+  "choice": "smallest threshold whose accepted precision on dev reaches the target"
+ },
+ "document_ids": [
+  "core/gemi_general_certificate/gemi_el_001_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_001_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_002_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_002_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_003_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_003_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_004_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_004_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_005_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_005_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_007_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_007_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_010_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_010_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_011_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_011_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_012_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_012_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_014_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_014_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_015_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_015_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_017_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_017_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_018_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_018_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_019_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_019_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_021_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_021_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_022_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_022_scanned.pdf",
+  "core/gemi_general_certificate/gemi_el_023_digital.pdf",
+  "core/gemi_general_certificate/gemi_el_023_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_001_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_001_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_002_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_002_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_003_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_003_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_004_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_004_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_007_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_007_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_008_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_008_scanned.pdf",
+  "core/gemi_general_certificate/gemi_en_010_digital.pdf",
+  "core/gemi_general_certificate/gemi_en_010_scanned.pdf",
+  "core/representation_certificate/rep_el_001_digital.pdf",
+  "core/representation_certificate/rep_el_001_scanned.pdf",
+  "core/representation_certificate/rep_el_002_digital.pdf",
+  "core/representation_certificate/rep_el_002_scanned.pdf",
+  "core/representation_certificate/rep_el_003_digital.pdf",
+  "core/representation_certificate/rep_el_003_scanned.pdf",
+  "core/representation_certificate/rep_el_004_digital.pdf",
+  "core/representation_certificate/rep_el_004_scanned.pdf",
+  "core/representation_certificate/rep_el_005_digital.pdf",
+  "core/representation_certificate/rep_el_005_scanned.pdf",
+  "core/representation_certificate/rep_el_006_digital.pdf",
+  "core/representation_certificate/rep_el_006_scanned.pdf",
+  "core/representation_certificate/rep_el_007_digital.pdf",
+  "core/representation_certificate/rep_el_007_scanned.pdf",
+  "core/representation_certificate/rep_el_009_digital.pdf",
+  "core/representation_certificate/rep_el_009_scanned.pdf",
+  "core/representation_certificate/rep_el_010_digital.pdf",
+  "core/representation_certificate/rep_el_010_scanned.pdf",
+  "core/representation_certificate/rep_el_013_digital.pdf",
+  "core/representation_certificate/rep_el_013_scanned.pdf",
+  "core/representation_certificate/rep_el_015_digital.pdf",
+  "core/representation_certificate/rep_el_015_scanned.pdf",
+  "core/representation_certificate/rep_el_018_digital.pdf",
+  "core/representation_certificate/rep_el_018_scanned.pdf",
+  "core/representation_certificate/rep_el_019_digital.pdf",
+  "core/representation_certificate/rep_el_019_scanned.pdf",
+  "core/representation_certificate/rep_el_021_digital.pdf",
+  "core/representation_certificate/rep_el_021_scanned.pdf",
+  "core/representation_certificate/rep_el_023_digital.pdf",
+  "core/representation_certificate/rep_el_023_scanned.pdf",
+  "core/representation_certificate/rep_el_025_digital.pdf",
+  "core/representation_certificate/rep_el_025_scanned.pdf",
+  "core/representation_certificate/rep_en_001_digital.pdf",
+  "core/representation_certificate/rep_en_001_scanned.pdf",
+  "core/representation_certificate/rep_en_002_digital.pdf",
+  "core/representation_certificate/rep_en_002_scanned.pdf",
+  "core/representation_certificate/rep_en_003_digital.pdf",
+  "core/representation_certificate/rep_en_003_scanned.pdf",
+  "core/representation_certificate/rep_en_006_digital.pdf",
+  "core/representation_certificate/rep_en_006_scanned.pdf",
+  "core/representation_certificate/rep_en_007_digital.pdf",
+  "core/representation_certificate/rep_en_007_scanned.pdf",
+  "core/representation_certificate/rep_en_008_digital.pdf",
+  "core/representation_certificate/rep_en_008_scanned.pdf",
+  "core/representation_certificate/rep_en_009_digital.pdf",
+  "core/representation_certificate/rep_en_009_scanned.pdf",
+  "core/representation_certificate/rep_en_010_digital.pdf",
+  "core/representation_certificate/rep_en_010_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_002_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_002_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_003_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_003_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_004_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_004_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_005_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_005_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_006_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_006_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_007_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_007_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_008_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_008_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_009_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_009_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_010_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_010_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_011_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_011_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_012_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_012_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_013_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_013_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_014_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_014_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_015_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_015_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_016_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_016_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_017_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_017_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_018_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_018_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_019_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_019_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_020_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_020_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_021_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_021_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_023_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_023_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_024_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_024_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_el_025_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_el_025_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_001_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_001_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_002_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_002_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_003_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_003_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_004_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_004_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_005_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_005_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_006_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_006_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_007_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_007_scanned.pdf",
+  "core/social_security_clearance_certificate/ssc_en_008_digital.pdf",
+  "core/social_security_clearance_certificate/ssc_en_008_scanned.pdf",
+  "core/solemn_declaration/decl_el_001_digital.pdf",
+  "core/solemn_declaration/decl_el_001_scanned.pdf",
+  "core/solemn_declaration/decl_el_002_digital.pdf",
+  "core/solemn_declaration/decl_el_002_scanned.pdf",
+  "core/solemn_declaration/decl_el_003_digital.pdf",
+  "core/solemn_declaration/decl_el_003_scanned.pdf",
+  "core/solemn_declaration/decl_el_004_digital.pdf",
+  "core/solemn_declaration/decl_el_004_scanned.pdf",
+  "core/solemn_declaration/decl_el_006_digital.pdf",
+  "core/solemn_declaration/decl_el_006_scanned.pdf",
+  "core/solemn_declaration/decl_el_007_digital.pdf",
+  "core/solemn_declaration/decl_el_007_scanned.pdf",
+  "core/solemn_declaration/decl_el_009_digital.pdf",
+  "core/solemn_declaration/decl_el_009_scanned.pdf",
+  "core/solemn_declaration/decl_el_011_digital.pdf",
+  "core/solemn_declaration/decl_el_011_scanned.pdf",
+  "core/solemn_declaration/decl_el_012_digital.pdf",
+  "core/solemn_declaration/decl_el_012_scanned.pdf",
+  "core/solemn_declaration/decl_el_013_digital.pdf",
+  "core/solemn_declaration/decl_el_013_scanned.pdf",
+  "core/solemn_declaration/decl_el_015_digital.pdf",
+  "core/solemn_declaration/decl_el_015_scanned.pdf",
+  "core/solemn_declaration/decl_el_016_digital.pdf",
+  "core/solemn_declaration/decl_el_016_scanned.pdf",
+  "core/solemn_declaration/decl_el_017_digital.pdf",
+  "core/solemn_declaration/decl_el_017_scanned.pdf",
+  "core/solemn_declaration/decl_el_018_digital.pdf",
+  "core/solemn_declaration/decl_el_018_scanned.pdf",
+  "core/solemn_declaration/decl_el_019_digital.pdf",
+  "core/solemn_declaration/decl_el_019_scanned.pdf",
+  "core/solemn_declaration/decl_el_020_digital.pdf",
+  "core/solemn_declaration/decl_el_020_scanned.pdf",
+  "core/solemn_declaration/decl_el_021_digital.pdf",
+  "core/solemn_declaration/decl_el_021_scanned.pdf",
+  "core/solemn_declaration/decl_el_024_digital.pdf",
+  "core/solemn_declaration/decl_el_024_scanned.pdf",
+  "core/solemn_declaration/decl_en_002_digital.pdf",
+  "core/solemn_declaration/decl_en_002_scanned.pdf",
+  "core/solemn_declaration/decl_en_003_digital.pdf",
+  "core/solemn_declaration/decl_en_003_scanned.pdf",
+  "core/solemn_declaration/decl_en_004_digital.pdf",
+  "core/solemn_declaration/decl_en_004_scanned.pdf",
+  "core/solemn_declaration/decl_en_005_digital.pdf",
+  "core/solemn_declaration/decl_en_005_scanned.pdf",
+  "core/solemn_declaration/decl_en_006_digital.pdf",
+  "core/solemn_declaration/decl_en_006_scanned.pdf",
+  "core/solemn_declaration/decl_en_008_digital.pdf",
+  "core/solemn_declaration/decl_en_008_scanned.pdf",
+  "core/solemn_declaration/decl_en_010_digital.pdf",
+  "core/solemn_declaration/decl_en_010_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_001_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_001_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_003_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_003_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_006_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_006_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_007_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_007_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_010_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_010_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_011_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_011_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_012_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_012_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_013_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_013_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_015_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_015_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_017_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_017_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_018_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_018_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_019_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_019_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_020_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_020_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_021_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_021_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_023_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_023_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_024_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_024_scanned.pdf",
+  "core/tax_clearance_certificate/tax_el_025_digital.pdf",
+  "core/tax_clearance_certificate/tax_el_025_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_001_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_001_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_004_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_004_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_005_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_005_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_006_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_006_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_007_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_007_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_008_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_008_scanned.pdf",
+  "core/tax_clearance_certificate/tax_en_010_digital.pdf",
+  "core/tax_clearance_certificate/tax_en_010_scanned.pdf",
+  "realism/gemi_general_certificate/gemi_real_el_01_digital.pdf",
+  "realism/gemi_general_certificate/gemi_real_el_01_scanned.pdf",
+  "realism/gemi_general_certificate/gemi_real_el_02_digital.pdf",
+  "realism/gemi_general_certificate/gemi_real_el_02_scanned.pdf",
+  "realism/gemi_general_certificate/gemi_real_en_03_digital.pdf",
+  "realism/gemi_general_certificate/gemi_real_en_03_scanned.pdf",
+  "realism/representation_certificate/rep_real_el_02_digital.pdf",
+  "realism/representation_certificate/rep_real_el_02_scanned.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_01_digital.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_01_scanned.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_02_digital.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_02_scanned.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_03_digital.pdf",
+  "realism/social_security_clearance_certificate/ssc_real_el_03_scanned.pdf",
+  "realism/solemn_declaration/decl_real_el_02_digital.pdf",
+  "realism/solemn_declaration/decl_real_el_02_scanned.pdf",
+  "realism/solemn_declaration/decl_real_el_03_digital.pdf",
+  "realism/solemn_declaration/decl_real_el_03_scanned.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_01_digital.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_01_scanned.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_02_digital.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_02_scanned.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_03_digital.pdf",
+  "realism/tax_clearance_certificate/tax_real_el_03_scanned.pdf",
+  "unrelated/application_0.pdf",
+  "unrelated/application_1.pdf",
+  "unrelated/invoice_0.pdf",
+  "unrelated/invoice_1.pdf",
+  "unrelated/lease_1.pdf",
+  "unrelated/letter_en_1.pdf",
+  "unrelated/minutes_0.pdf"
+ ],
+ "proposed": [
+  {
+   "kind": "document_type",
+   "value": 0.45,
+   "basis": "every_threshold_reaches_target_lowest_proposed",
+   "current": 0.7,
+   "target_precision": 0.98,
+   "target_reached": true,
+   "n": 287,
+   "accepted_precision": 1.0,
+   "below_threshold_share": 0.0244,
+   "current_accepted_precision": 1.0,
+   "current_below_threshold_share": 0.0244,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.55,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.6,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.65,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.7,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.75,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.8,
+     "accepted": 280,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.85,
+     "accepted": 276,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0383,
+     "correct_below_share": 0.0139
+    },
+    {
+     "t": 0.9,
+     "accepted": 259,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.0976,
+     "correct_below_share": 0.0732
+    },
+    {
+     "t": 0.95,
+     "accepted": 189,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.3415,
+     "correct_below_share": 0.3171
+    }
+   ]
+  },
+  {
+   "kind": "entities:IDENTIFIER",
+   "value": 0.35,
+   "basis": "target_not_reachable_keep_current",
+   "current": 0.35,
+   "target_precision": 0.95,
+   "target_reached": false,
+   "n": 609,
+   "accepted_precision": 0.9097,
+   "below_threshold_share": 0.0,
+   "current_accepted_precision": 0.9097,
+   "current_below_threshold_share": 0.0,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 609,
+     "accepted_precision": 0.9097,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 608,
+     "accepted_precision": 0.9095,
+     "below_threshold_share": 0.0016,
+     "correct_below_share": 0.0016
+    },
+    {
+     "t": 0.45,
+     "accepted": 607,
+     "accepted_precision": 0.9094,
+     "below_threshold_share": 0.0033,
+     "correct_below_share": 0.0033
+    },
+    {
+     "t": 0.5,
+     "accepted": 600,
+     "accepted_precision": 0.91,
+     "below_threshold_share": 0.0148,
+     "correct_below_share": 0.0131
+    },
+    {
+     "t": 0.55,
+     "accepted": 598,
+     "accepted_precision": 0.9114,
+     "below_threshold_share": 0.0181,
+     "correct_below_share": 0.0148
+    },
+    {
+     "t": 0.6,
+     "accepted": 595,
+     "accepted_precision": 0.9109,
+     "below_threshold_share": 0.023,
+     "correct_below_share": 0.0197
+    },
+    {
+     "t": 0.65,
+     "accepted": 594,
+     "accepted_precision": 0.9108,
+     "below_threshold_share": 0.0246,
+     "correct_below_share": 0.0213
+    },
+    {
+     "t": 0.7,
+     "accepted": 591,
+     "accepted_precision": 0.9137,
+     "below_threshold_share": 0.0296,
+     "correct_below_share": 0.023
+    },
+    {
+     "t": 0.75,
+     "accepted": 553,
+     "accepted_precision": 0.9078,
+     "below_threshold_share": 0.092,
+     "correct_below_share": 0.0854
+    },
+    {
+     "t": 0.8,
+     "accepted": 493,
+     "accepted_precision": 0.8966,
+     "below_threshold_share": 0.1905,
+     "correct_below_share": 0.1839
+    },
+    {
+     "t": 0.85,
+     "accepted": 473,
+     "accepted_precision": 0.8922,
+     "below_threshold_share": 0.2233,
+     "correct_below_share": 0.2167
+    },
+    {
+     "t": 0.9,
+     "accepted": 430,
+     "accepted_precision": 0.8814,
+     "below_threshold_share": 0.2939,
+     "correct_below_share": 0.2874
+    },
+    {
+     "t": 0.95,
+     "accepted": 341,
+     "accepted_precision": 0.8944,
+     "below_threshold_share": 0.4401,
+     "correct_below_share": 0.4089
+    }
+   ]
+  },
+  {
+   "kind": "entities:DATE",
+   "value": 0.8,
+   "basis": "target_not_reachable_keep_current",
+   "current": 0.8,
+   "target_precision": 0.95,
+   "target_reached": false,
+   "n": 842,
+   "accepted_precision": 0.8991,
+   "below_threshold_share": 0.0226,
+   "current_accepted_precision": 0.8991,
+   "current_below_threshold_share": 0.0226,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 842,
+     "accepted_precision": 0.8979,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 840,
+     "accepted_precision": 0.8976,
+     "below_threshold_share": 0.0024,
+     "correct_below_share": 0.0024
+    },
+    {
+     "t": 0.55,
+     "accepted": 837,
+     "accepted_precision": 0.8973,
+     "below_threshold_share": 0.0059,
+     "correct_below_share": 0.0059
+    },
+    {
+     "t": 0.6,
+     "accepted": 835,
+     "accepted_precision": 0.8982,
+     "below_threshold_share": 0.0083,
+     "correct_below_share": 0.0071
+    },
+    {
+     "t": 0.65,
+     "accepted": 831,
+     "accepted_precision": 0.8989,
+     "below_threshold_share": 0.0131,
+     "correct_below_share": 0.0107
+    },
+    {
+     "t": 0.7,
+     "accepted": 831,
+     "accepted_precision": 0.8989,
+     "below_threshold_share": 0.0131,
+     "correct_below_share": 0.0107
+    },
+    {
+     "t": 0.75,
+     "accepted": 829,
+     "accepted_precision": 0.8999,
+     "below_threshold_share": 0.0154,
+     "correct_below_share": 0.0119
+    },
+    {
+     "t": 0.8,
+     "accepted": 823,
+     "accepted_precision": 0.8991,
+     "below_threshold_share": 0.0226,
+     "correct_below_share": 0.019
+    },
+    {
+     "t": 0.85,
+     "accepted": 819,
+     "accepted_precision": 0.8999,
+     "below_threshold_share": 0.0273,
+     "correct_below_share": 0.0226
+    },
+    {
+     "t": 0.9,
+     "accepted": 799,
+     "accepted_precision": 0.9011,
+     "below_threshold_share": 0.0511,
+     "correct_below_share": 0.0428
+    },
+    {
+     "t": 0.95,
+     "accepted": 430,
+     "accepted_precision": 0.907,
+     "below_threshold_share": 0.4893,
+     "correct_below_share": 0.4347
+    }
+   ]
+  },
+  {
+   "kind": "entities:MONETARY_AMOUNT",
+   "value": 0.7,
+   "basis": "target_not_reachable_keep_current",
+   "current": 0.7,
+   "target_precision": 0.95,
+   "target_reached": false,
+   "n": 41,
+   "accepted_precision": 0.0,
+   "below_threshold_share": 0.0244,
+   "current_accepted_precision": 0.0,
+   "current_below_threshold_share": 0.0244,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.55,
+     "accepted": 41,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.6,
+     "accepted": 40,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.65,
+     "accepted": 40,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.7,
+     "accepted": 40,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.75,
+     "accepted": 40,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.8,
+     "accepted": 40,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0244,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.85,
+     "accepted": 39,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.0488,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.9,
+     "accepted": 27,
+     "accepted_precision": 0.0,
+     "below_threshold_share": 0.3415,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.95,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "entities:DOCUMENT_NUMBER",
+   "value": 0.6,
+   "basis": "target_not_reachable_keep_current",
+   "current": 0.6,
+   "target_precision": 0.95,
+   "target_reached": false,
+   "n": 210,
+   "accepted_precision": 0.6,
+   "below_threshold_share": 0.0238,
+   "current_accepted_precision": 0.6,
+   "current_below_threshold_share": 0.0238,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 210,
+     "accepted_precision": 0.5905,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 208,
+     "accepted_precision": 0.5962,
+     "below_threshold_share": 0.0095,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 207,
+     "accepted_precision": 0.599,
+     "below_threshold_share": 0.0143,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.55,
+     "accepted": 206,
+     "accepted_precision": 0.6019,
+     "below_threshold_share": 0.019,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.6,
+     "accepted": 205,
+     "accepted_precision": 0.6,
+     "below_threshold_share": 0.0238,
+     "correct_below_share": 0.0048
+    },
+    {
+     "t": 0.65,
+     "accepted": 200,
+     "accepted_precision": 0.61,
+     "below_threshold_share": 0.0476,
+     "correct_below_share": 0.0095
+    },
+    {
+     "t": 0.7,
+     "accepted": 199,
+     "accepted_precision": 0.608,
+     "below_threshold_share": 0.0524,
+     "correct_below_share": 0.0143
+    },
+    {
+     "t": 0.75,
+     "accepted": 194,
+     "accepted_precision": 0.6186,
+     "below_threshold_share": 0.0762,
+     "correct_below_share": 0.019
+    },
+    {
+     "t": 0.8,
+     "accepted": 187,
+     "accepted_precision": 0.6257,
+     "below_threshold_share": 0.1095,
+     "correct_below_share": 0.0333
+    },
+    {
+     "t": 0.85,
+     "accepted": 114,
+     "accepted_precision": 0.6579,
+     "below_threshold_share": 0.4571,
+     "correct_below_share": 0.2333
+    },
+    {
+     "t": 0.9,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.5905
+    },
+    {
+     "t": 0.95,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.5905
+    }
+   ]
+  },
+  {
+   "kind": "entities:ORGANIZATION",
+   "value": 0.8,
+   "basis": "smallest_threshold_reaching_target",
+   "current": 0.6,
+   "target_precision": 0.95,
+   "target_reached": true,
+   "n": 618,
+   "accepted_precision": 0.9691,
+   "below_threshold_share": 0.7379,
+   "current_accepted_precision": 0.3363,
+   "current_below_threshold_share": 0.1052,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 618,
+     "accepted_precision": 0.3042,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 616,
+     "accepted_precision": 0.3052,
+     "below_threshold_share": 0.0032,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 602,
+     "accepted_precision": 0.3123,
+     "below_threshold_share": 0.0259,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 592,
+     "accepted_precision": 0.3176,
+     "below_threshold_share": 0.0421,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.55,
+     "accepted": 568,
+     "accepted_precision": 0.331,
+     "below_threshold_share": 0.0809,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.6,
+     "accepted": 553,
+     "accepted_precision": 0.3363,
+     "below_threshold_share": 0.1052,
+     "correct_below_share": 0.0032
+    },
+    {
+     "t": 0.65,
+     "accepted": 525,
+     "accepted_precision": 0.3543,
+     "below_threshold_share": 0.1505,
+     "correct_below_share": 0.0032
+    },
+    {
+     "t": 0.7,
+     "accepted": 482,
+     "accepted_precision": 0.3755,
+     "below_threshold_share": 0.2201,
+     "correct_below_share": 0.0113
+    },
+    {
+     "t": 0.75,
+     "accepted": 371,
+     "accepted_precision": 0.4798,
+     "below_threshold_share": 0.3997,
+     "correct_below_share": 0.0162
+    },
+    {
+     "t": 0.8,
+     "accepted": 162,
+     "accepted_precision": 0.9691,
+     "below_threshold_share": 0.7379,
+     "correct_below_share": 0.0502
+    },
+    {
+     "t": 0.85,
+     "accepted": 113,
+     "accepted_precision": 0.9735,
+     "below_threshold_share": 0.8172,
+     "correct_below_share": 0.1262
+    },
+    {
+     "t": 0.9,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.3042
+    },
+    {
+     "t": 0.95,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.3042
+    }
+   ]
+  },
+  {
+   "kind": "entities:PERSON",
+   "value": 0.6,
+   "basis": "smallest_threshold_reaching_target",
+   "current": 0.6,
+   "target_precision": 0.95,
+   "target_reached": true,
+   "n": 294,
+   "accepted_precision": 0.9536,
+   "below_threshold_share": 0.0476,
+   "current_accepted_precision": 0.9536,
+   "current_below_threshold_share": 0.0476,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 294,
+     "accepted_precision": 0.915,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 293,
+     "accepted_precision": 0.9181,
+     "below_threshold_share": 0.0034,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.5,
+     "accepted": 290,
+     "accepted_precision": 0.9276,
+     "below_threshold_share": 0.0136,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.55,
+     "accepted": 283,
+     "accepted_precision": 0.9435,
+     "below_threshold_share": 0.0374,
+     "correct_below_share": 0.0068
+    },
+    {
+     "t": 0.6,
+     "accepted": 280,
+     "accepted_precision": 0.9536,
+     "below_threshold_share": 0.0476,
+     "correct_below_share": 0.0068
+    },
+    {
+     "t": 0.65,
+     "accepted": 279,
+     "accepted_precision": 0.9534,
+     "below_threshold_share": 0.051,
+     "correct_below_share": 0.0102
+    },
+    {
+     "t": 0.7,
+     "accepted": 275,
+     "accepted_precision": 0.96,
+     "below_threshold_share": 0.0646,
+     "correct_below_share": 0.017
+    },
+    {
+     "t": 0.75,
+     "accepted": 273,
+     "accepted_precision": 0.9597,
+     "below_threshold_share": 0.0714,
+     "correct_below_share": 0.0238
+    },
+    {
+     "t": 0.8,
+     "accepted": 265,
+     "accepted_precision": 0.9698,
+     "below_threshold_share": 0.0986,
+     "correct_below_share": 0.0408
+    },
+    {
+     "t": 0.85,
+     "accepted": 155,
+     "accepted_precision": 0.9548,
+     "below_threshold_share": 0.4728,
+     "correct_below_share": 0.4116
+    },
+    {
+     "t": 0.9,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.915
+    },
+    {
+     "t": 0.95,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.915
+    }
+   ]
+  },
+  {
+   "kind": "entities:LOCATION",
+   "value": 0.85,
+   "basis": "smallest_threshold_reaching_target",
+   "current": 0.6,
+   "target_precision": 0.95,
+   "target_reached": true,
+   "n": 277,
+   "accepted_precision": 0.9514,
+   "below_threshold_share": 0.4801,
+   "current_accepted_precision": 0.888,
+   "current_below_threshold_share": 0.065,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 277,
+     "accepted_precision": 0.8448,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 275,
+     "accepted_precision": 0.8473,
+     "below_threshold_share": 0.0072,
+     "correct_below_share": 0.0036
+    },
+    {
+     "t": 0.5,
+     "accepted": 269,
+     "accepted_precision": 0.8625,
+     "below_threshold_share": 0.0289,
+     "correct_below_share": 0.0072
+    },
+    {
+     "t": 0.55,
+     "accepted": 264,
+     "accepted_precision": 0.875,
+     "below_threshold_share": 0.0469,
+     "correct_below_share": 0.0108
+    },
+    {
+     "t": 0.6,
+     "accepted": 259,
+     "accepted_precision": 0.888,
+     "below_threshold_share": 0.065,
+     "correct_below_share": 0.0144
+    },
+    {
+     "t": 0.65,
+     "accepted": 256,
+     "accepted_precision": 0.8984,
+     "below_threshold_share": 0.0758,
+     "correct_below_share": 0.0144
+    },
+    {
+     "t": 0.7,
+     "accepted": 252,
+     "accepted_precision": 0.9087,
+     "below_threshold_share": 0.0903,
+     "correct_below_share": 0.0181
+    },
+    {
+     "t": 0.75,
+     "accepted": 248,
+     "accepted_precision": 0.9153,
+     "below_threshold_share": 0.1047,
+     "correct_below_share": 0.0253
+    },
+    {
+     "t": 0.8,
+     "accepted": 228,
+     "accepted_precision": 0.9211,
+     "below_threshold_share": 0.1769,
+     "correct_below_share": 0.0866
+    },
+    {
+     "t": 0.85,
+     "accepted": 144,
+     "accepted_precision": 0.9514,
+     "below_threshold_share": 0.4801,
+     "correct_below_share": 0.3502
+    },
+    {
+     "t": 0.9,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.8448
+    },
+    {
+     "t": 0.95,
+     "accepted": 0,
+     "accepted_precision": null,
+     "below_threshold_share": 1.0,
+     "correct_below_share": 0.8448
+    }
+   ]
+  },
+  {
+   "kind": "fields",
+   "value": 0.7,
+   "basis": "smallest_threshold_reaching_target",
+   "current": 0.6,
+   "target_precision": 0.95,
+   "target_reached": true,
+   "n": 2538,
+   "accepted_precision": 0.9633,
+   "below_threshold_share": 0.1623,
+   "current_accepted_precision": 0.8602,
+   "current_below_threshold_share": 0.0362,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 2538,
+     "accepted_precision": 0.8357,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 2528,
+     "accepted_precision": 0.839,
+     "below_threshold_share": 0.0039,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.4,
+     "accepted": 2526,
+     "accepted_precision": 0.8397,
+     "below_threshold_share": 0.0047,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.45,
+     "accepted": 2523,
+     "accepted_precision": 0.8403,
+     "below_threshold_share": 0.0059,
+     "correct_below_share": 0.0004
+    },
+    {
+     "t": 0.5,
+     "accepted": 2516,
+     "accepted_precision": 0.8426,
+     "below_threshold_share": 0.0087,
+     "correct_below_share": 0.0004
+    },
+    {
+     "t": 0.55,
+     "accepted": 2506,
+     "accepted_precision": 0.846,
+     "below_threshold_share": 0.0126,
+     "correct_below_share": 0.0004
+    },
+    {
+     "t": 0.6,
+     "accepted": 2446,
+     "accepted_precision": 0.8602,
+     "below_threshold_share": 0.0362,
+     "correct_below_share": 0.0067
+    },
+    {
+     "t": 0.65,
+     "accepted": 2302,
+     "accepted_precision": 0.9018,
+     "below_threshold_share": 0.093,
+     "correct_below_share": 0.0177
+    },
+    {
+     "t": 0.7,
+     "accepted": 2126,
+     "accepted_precision": 0.9633,
+     "below_threshold_share": 0.1623,
+     "correct_below_share": 0.0288
+    },
+    {
+     "t": 0.75,
+     "accepted": 2053,
+     "accepted_precision": 0.9737,
+     "below_threshold_share": 0.1911,
+     "correct_below_share": 0.0481
+    },
+    {
+     "t": 0.8,
+     "accepted": 1809,
+     "accepted_precision": 0.9867,
+     "below_threshold_share": 0.2872,
+     "correct_below_share": 0.1324
+    },
+    {
+     "t": 0.85,
+     "accepted": 1192,
+     "accepted_precision": 0.9908,
+     "below_threshold_share": 0.5303,
+     "correct_below_share": 0.3704
+    },
+    {
+     "t": 0.9,
+     "accepted": 724,
+     "accepted_precision": 0.9959,
+     "below_threshold_share": 0.7147,
+     "correct_below_share": 0.5516
+    },
+    {
+     "t": 0.95,
+     "accepted": 470,
+     "accepted_precision": 0.9979,
+     "below_threshold_share": 0.8148,
+     "correct_below_share": 0.6509
+    }
+   ]
+  },
+  {
+   "kind": "personal_data",
+   "value": 0.05,
+   "basis": "every_threshold_reaches_target_lowest_proposed",
+   "current": 0.5,
+   "target_precision": 0.9,
+   "target_reached": true,
+   "n": 762,
+   "accepted_precision": 0.9593,
+   "below_threshold_share": 0.0,
+   "current_accepted_precision": 0.9593,
+   "current_below_threshold_share": 0.0013,
+   "curve": [
+    {
+     "t": 0.05,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.1,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.15,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.2,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.25,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.3,
+     "accepted": 762,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0,
+     "correct_below_share": 0.0
+    },
+    {
+     "t": 0.35,
+     "accepted": 761,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0013,
+     "correct_below_share": 0.0013
+    },
+    {
+     "t": 0.4,
+     "accepted": 761,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0013,
+     "correct_below_share": 0.0013
+    },
+    {
+     "t": 0.45,
+     "accepted": 761,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0013,
+     "correct_below_share": 0.0013
+    },
+    {
+     "t": 0.5,
+     "accepted": 761,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0013,
+     "correct_below_share": 0.0013
+    },
+    {
+     "t": 0.55,
+     "accepted": 761,
+     "accepted_precision": 0.9593,
+     "below_threshold_share": 0.0013,
+     "correct_below_share": 0.0013
+    },
+    {
+     "t": 0.6,
+     "accepted": 753,
+     "accepted_precision": 0.9588,
+     "below_threshold_share": 0.0118,
+     "correct_below_share": 0.0118
+    },
+    {
+     "t": 0.65,
+     "accepted": 723,
+     "accepted_precision": 0.9723,
+     "below_threshold_share": 0.0512,
+     "correct_below_share": 0.0367
+    },
+    {
+     "t": 0.7,
+     "accepted": 716,
+     "accepted_precision": 0.9721,
+     "below_threshold_share": 0.0604,
+     "correct_below_share": 0.0459
+    },
+    {
+     "t": 0.75,
+     "accepted": 695,
+     "accepted_precision": 0.9842,
+     "below_threshold_share": 0.0879,
+     "correct_below_share": 0.0617
+    },
+    {
+     "t": 0.8,
+     "accepted": 662,
+     "accepted_precision": 0.9864,
+     "below_threshold_share": 0.1312,
+     "correct_below_share": 0.1024
+    },
+    {
+     "t": 0.85,
+     "accepted": 471,
+     "accepted_precision": 0.9809,
+     "below_threshold_share": 0.3819,
+     "correct_below_share": 0.353
+    },
+    {
+     "t": 0.9,
+     "accepted": 236,
+     "accepted_precision": 0.9661,
+     "below_threshold_share": 0.6903,
+     "correct_below_share": 0.6601
+    },
+    {
+     "t": 0.95,
+     "accepted": 172,
+     "accepted_precision": 1.0,
+     "below_threshold_share": 0.7743,
+     "correct_below_share": 0.7336
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Entity and personal-data precision are lower bounds (labels cover template fields only).",
+  "Document-type confidences are out-of-fold (5 folds) over the classifier's dev training rows.",
+  "Proposed values are not applied to config/thresholds.yaml; they are for the Committee to set."
+ ]
+}

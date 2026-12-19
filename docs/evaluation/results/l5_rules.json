@@ -1,0 +1,1643 @@
+{
+ "capability": "L5",
+ "title": "Λ5 Business-rule validation",
+ "unit": "rule × document",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "candidates": [
+  {
+   "id": "rule-engine",
+   "name": "Closed set of check types (check digit, date window, required, pattern, equals, date order) over YAML rules (shipped)",
+   "role": "shipped",
+   "component": "ai4evidence + python-stdnum + jsonschema",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "EUPL-1.2 AND LGPL-2.1-or-later",
+    "weights": "none"
+   },
+   "coverage": "Rules are data (config/rules.yaml, schema-validated); inconclusive on missing or below-threshold input (Π1.1 §6.4).",
+   "selected": true
+  }
+ ],
+ "single_candidate_reason": "Annex Β.5 lists one evaluator (the closed set of check types) and python-stdnum for check digits; no alternative rule engine was proposed. The comparison is between gold and pipeline input, which separates rule errors from errors carried over from Σ1–Σ4.",
+ "metrics": [
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7688,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1021,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 273,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7619,
+   "n": 273,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0916,
+   "n": 273,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8,
+   "n": 60,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.15,
+   "n": 60,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7688,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1021,
+   "n": 333,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 10,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6,
+   "n": 10,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.2,
+   "n": 10,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 198,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7727,
+   "n": 198,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0859,
+   "n": 198,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 81,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.716,
+   "n": 81,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1728,
+   "n": 81,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8864,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0227,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 181,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8785,
+   "n": 181,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0166,
+   "n": 181,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 14,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7857,
+   "n": 14,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1429,
+   "n": 14,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 138,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6232,
+   "n": 138,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.2101,
+   "n": 138,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 123,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8943,
+   "n": 123,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0732,
+   "n": 123,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 101,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.9109,
+   "n": 101,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0495,
+   "n": 101,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8182,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1818,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.5,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.5,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8919,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0676,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8966,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.069,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 1.0,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 67,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.9552,
+   "n": 67,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0299,
+   "n": 67,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 5,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 1.0,
+   "n": 5,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0,
+   "n": 5,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 51,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8039,
+   "n": 51,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1373,
+   "n": 51,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-AFM-CHECKDIGIT"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8519,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1481,
+   "n": 54,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 44,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8409,
+   "n": 44,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1591,
+   "n": 44,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 10,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.9,
+   "n": 10,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1,
+   "n": 10,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.9333,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0667,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6875,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.3125,
+   "n": 16,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.875,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.125,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.9667,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0333,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 3,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6667,
+   "n": 3,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.3333,
+   "n": 3,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7143,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.2857,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-CERT-VALID-ON-REFDATE"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 156,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.641,
+   "n": 156,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.109,
+   "n": 156,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 128,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6172,
+   "n": 128,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1016,
+   "n": 128,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 28,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.75,
+   "n": 28,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1429,
+   "n": 28,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6667,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 94,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6277,
+   "n": 94,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1064,
+   "n": 94,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.5833,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1944,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.8,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.7857,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.0,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.6667,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.1667,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_gold_input",
+   "value": 1.0,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "correct_pipeline_input",
+   "value": 0.4545,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  },
+  {
+   "candidate": "rule-engine",
+   "metric": "inconclusive_pipeline_share",
+   "value": 0.2424,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   },
+   "rule_id": "R-REQUIRED-FIELDS"
+  }
+ ],
+ "cases": {
+  "R-AFM-CHECKDIGIT": {
+   "positive": 117,
+   "negative": 6,
+   "controlled_positive": 1,
+   "controlled_negative": 1,
+   "controlled_correct": 2
+  },
+  "R-CERT-VALID-ON-REFDATE": {
+   "positive": 36,
+   "negative": 18,
+   "controlled_positive": 1,
+   "controlled_negative": 1,
+   "controlled_correct": 2
+  },
+  "R-REQUIRED-FIELDS": {
+   "positive": 118,
+   "negative": 40,
+   "controlled_positive": 1,
+   "controlled_negative": 1,
+   "controlled_correct": 2
+  }
+ },
+ "strata_not_applicable": {},
+ "selection": {
+  "selected": "rule-engine",
+  "justification": "With gold input the rules give the expected result in 100.0% of rule × document cases, and every controlled positive and negative case per check type; with pipeline input 76.9%. The gap is carried-over extraction error, mostly inconclusive results where a required input is missing or below its threshold, not a rule defect."
+ }
+}

@@ -1,0 +1,5632 @@
+{
+ "capability": "L4",
+ "title": "Λ4 Entity recognition",
+ "unit": "entity",
+ "gold": "Derived from labelled fields by field name; unlabelled printed values count as false positives.",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   },
+   "model:gliner_multi-v2.1": {
+    "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+    "source": "huggingface.co/urchade/gliner_multi-v2.1"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "candidates": [
+  {
+   "id": "rules",
+   "name": "Rule recognisers: check digits, schemes, dates, amounts, label anchors (shipped)",
+   "role": "shipped",
+   "component": "ai4evidence + python-stdnum",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "EUPL-1.2 AND LGPL-2.1-or-later",
+    "weights": "none"
+   },
+   "coverage": "AFM/AMKA/IBAN/ADT/GEMI with check digits, dates, amounts, label-anchored names, organisations and places; Greek and English labels; word boxes.",
+   "selected": true
+  },
+  {
+   "id": "gliner-multi",
+   "name": "GLiNER multi v2.1 zero-shot NER",
+   "role": "alternative",
+   "component": "gliner 0.2.30",
+   "version": "",
+   "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Multilingual (mDeBERTa backbone); any label set; no check digits; spans mapped to word boxes; separate Python 3.14 environment.",
+   "selected": false
+  },
+  {
+   "id": "ner-finetune",
+   "name": "Multilingual encoder fine-tuned for NER (Annex Β.4)",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "not_measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "MIT"
+   },
+   "coverage": "",
+   "selected": false,
+   "reason": "Needs NER training data under a usable licence: the Greek legal NER set is NC (excluded, Β.9) and the synthetic labels cover template fields only, so a fine-tuned model would learn the generator, not entity recognition."
+  }
+ ],
+ "metrics": [
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.765,
+   "n": 1579,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8863,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8212,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7929,
+   "n": 1579,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9193,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8514,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9752,
+   "n": 1208,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7656,
+   "n": 1284,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8769,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8175,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7952,
+   "n": 1284,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9117,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8495,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9756,
+   "n": 983,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7627,
+   "n": 295,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9298,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.838,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7831,
+   "n": 295,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9545,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8603,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9733,
+   "n": 225,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.6712,
+   "n": 73,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.5833,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.6242,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7123,
+   "n": 73,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.631,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.6692,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9796,
+   "n": 49,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7668,
+   "n": 935,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9053,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8303,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7989,
+   "n": 935,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9432,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8651,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9721,
+   "n": 717,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7684,
+   "n": 367,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8731,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8174,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7929,
+   "n": 367,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9009,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8435,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9681,
+   "n": 282,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7843,
+   "n": 204,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9756,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8696,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7941,
+   "n": 204,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9878,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8804,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 160,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7947,
+   "n": 911,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9666,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8723,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.798,
+   "n": 911,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.972,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8764,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 724,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7931,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9787,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8762,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7931,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9787,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8762,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9565,
+   "n": 46,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.718,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.7725,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.7443,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.7852,
+   "n": 610,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8448,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8139,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9361,
+   "n": 438,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9021,
+   "n": 378,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9317,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9167,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9153,
+   "n": 378,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9454,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9301,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9971,
+   "n": 341,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9029,
+   "n": 309,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9238,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9132,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9159,
+   "n": 309,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9371,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9264,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9964,
+   "n": 279,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.8986,
+   "n": 69,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9688,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9324,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.913,
+   "n": 69,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9844,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9474,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9405,
+   "n": 353,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9432,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9418,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9462,
+   "n": 353,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9489,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9475,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.988,
+   "n": 332,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9443,
+   "n": 287,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9345,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9394,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9477,
+   "n": 287,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9379,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9428,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9852,
+   "n": 271,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9242,
+   "n": 66,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9839,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9531,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9394,
+   "n": 66,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9688,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 61,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 1.0,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.7714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8709,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 1.0,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.7714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8709,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 27,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 1.0,
+   "n": 21,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.7241,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.84,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 1.0,
+   "n": 21,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.7241,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.84,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 21,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7797,
+   "n": 118,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8519,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8142,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.822,
+   "n": 118,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8981,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8584,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.7857,
+   "n": 98,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8556,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8192,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.8265,
+   "n": 98,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8617,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 77,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.75,
+   "n": 20,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8333,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.7895,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.8,
+   "n": 20,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8889,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8421,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.3188,
+   "n": 367,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9286,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.4746,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.3324,
+   "n": 367,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9683,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.4949,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9145,
+   "n": 117,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.3278,
+   "n": 299,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.9423,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.4864,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.3344,
+   "n": 299,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9615,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.4962,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9286,
+   "n": 98,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.2794,
+   "n": 68,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8636,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.4222,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.3235,
+   "n": 68,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.4889,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8421,
+   "n": 19,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.8619,
+   "n": 181,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.729,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.7899,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9669,
+   "n": 181,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8224,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8888,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9936,
+   "n": 156,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.8435,
+   "n": 147,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.7126,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.7725,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9728,
+   "n": 147,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8276,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8943,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9919,
+   "n": 124,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9412,
+   "n": 34,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8649,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9412,
+   "n": 34,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.8649,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 32,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9226,
+   "n": 155,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8827,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9022,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9742,
+   "n": 155,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9321,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9527,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9021,
+   "n": 143,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9187,
+   "n": 123,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 0.8561,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.8863,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9837,
+   "n": 123,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 0.9167,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.949,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9027,
+   "n": 113,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_strict",
+   "value": 0.9375,
+   "n": 32,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_strict",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_strict",
+   "value": 0.9677,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "precision_partial",
+   "value": 0.9375,
+   "n": 32,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "f1_partial",
+   "value": 0.9677,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "rules",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3852,
+   "n": 2007,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5671,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4588,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5346,
+   "n": 2007,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6985,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6057,
+   "n": 1363,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9431,
+   "n": 773,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3764,
+   "n": 1626,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5459,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4456,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5264,
+   "n": 1626,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6735,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.5909,
+   "n": 1121,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9395,
+   "n": 612,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.4226,
+   "n": 381,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.6653,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.5169,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5696,
+   "n": 381,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.814,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6702,
+   "n": 242,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9565,
+   "n": 161,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.299,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.3452,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.3204,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.567,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6667,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6128,
+   "n": 84,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.4029,
+   "n": 1179,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5997,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.482,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5428,
+   "n": 1179,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.721,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6193,
+   "n": 792,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9516,
+   "n": 475,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3681,
+   "n": 470,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5356,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4363,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5213,
+   "n": 470,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6471,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.5774,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9191,
+   "n": 173,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3678,
+   "n": 261,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5854,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4518,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5096,
+   "n": 261,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.7073,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.5924,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9271,
+   "n": 96,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3991,
+   "n": 1125,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5995,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4792,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5342,
+   "n": 1125,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.7143,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6113,
+   "n": 749,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.98,
+   "n": 449,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3784,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5957,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4628,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.527,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.7021,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6021,
+   "n": 47,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8214,
+   "n": 28,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.3663,
+   "n": 808,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.522,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4305,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5359,
+   "n": 808,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6772,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.5983,
+   "n": 567,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8986,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.5525,
+   "n": 219,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.3306,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.4137,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.6073,
+   "n": 219,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.3634,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.4547,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9091,
+   "n": 121,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.5355,
+   "n": 155,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.2748,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.3632,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.6129,
+   "n": 155,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.3146,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.4158,
+   "n": 302,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9036,
+   "n": 83,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.5938,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9211,
+   "n": 38,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "IDENTIFIER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.8825,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.9176,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.8997,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8934,
+   "n": 366,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.929,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9109,
+   "n": 352,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9752,
+   "n": 323,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.8826,
+   "n": 298,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.9069,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.8946,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8893,
+   "n": 298,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9138,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9014,
+   "n": 290,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9696,
+   "n": 263,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.8824,
+   "n": 68,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.9677,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.9231,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.9118,
+   "n": 68,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9539,
+   "n": 62,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DATE"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.75,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.9429,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.8355,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.7727,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9714,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.8607,
+   "n": 35,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.9655,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.9032,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8485,
+   "n": 33,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9655,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9032,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8929,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.4545,
+   "n": 11,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.8333,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.5882,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.5455,
+   "n": 11,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.7059,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8,
+   "n": 5,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "MONETARY_AMOUNT"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.32,
+   "n": 25,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.0741,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1203,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.4,
+   "n": 25,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.0926,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.1504,
+   "n": 108,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.875,
+   "n": 8,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.0,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.0,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.0,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.0,
+   "n": 90,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.32,
+   "n": 25,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.4444,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.3721,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.4,
+   "n": 25,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.5556,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.4651,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.875,
+   "n": 8,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "DOCUMENT_NUMBER"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1059,
+   "n": 708,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5952,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1798,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.1243,
+   "n": 708,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.6746,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.2099,
+   "n": 126,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.7733,
+   "n": 75,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1014,
+   "n": 631,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.6154,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1741,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.122,
+   "n": 631,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.7115,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.2083,
+   "n": 104,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.75,
+   "n": 64,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1429,
+   "n": 77,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.5,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.2223,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.1429,
+   "n": 77,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.5,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.2223,
+   "n": 22,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9091,
+   "n": 11,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "ORGANIZATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.5531,
+   "n": 320,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.8271,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.6629,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.6188,
+   "n": 320,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9626,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.7533,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 177,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.5823,
+   "n": 249,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.8333,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.6855,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.6506,
+   "n": 249,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.954,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.7736,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 145,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.4507,
+   "n": 71,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.5766,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.507,
+   "n": 71,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.6729,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 1.0,
+   "n": 32,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "PERSON"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1108,
+   "n": 325,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.2222,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1479,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8708,
+   "n": 325,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9691,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9173,
+   "n": 162,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.9167,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1115,
+   "n": 260,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.2197,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1479,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8808,
+   "n": 260,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 0.9621,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9197,
+   "n": 132,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.931,
+   "n": 29,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_strict",
+   "value": 0.1077,
+   "n": 65,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_strict",
+   "value": 0.2333,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_strict",
+   "value": 0.1474,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "precision_partial",
+   "value": 0.8308,
+   "n": 65,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "recall_partial",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "f1_partial",
+   "value": 0.9076,
+   "n": 30,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  },
+  {
+   "candidate": "gliner-multi",
+   "metric": "normalized_value_accuracy",
+   "value": 0.8571,
+   "n": 7,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "entity_type": "LOCATION"
+  }
+ ],
+ "strata_not_applicable": {
+  "layout": "Σ3 is identical in Δ1 and Δ3 and skipped by a Δ2 gate; see Layouts."
+ },
+ "selection": {
+  "selected": "rules",
+  "justification": "Rule recognisers reach strict F1 82.1% and normalised-value accuracy 97.5%; zero-shot GLiNER reaches 45.9% and 94.3%. Rules validate check digits, which identifiers require, run in milliseconds and need no model. A fine-tuned NER model is not measured: no suitably licensed Greek NER training data exists, and the labelled set covers template fields only."
+ }
+}
