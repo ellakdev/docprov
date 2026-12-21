@@ -41,7 +41,7 @@ def _break(d, path, fn):
     [
         (["fields", 0, "provenance"], lambda o, k: o.pop(k)),
         (["entities", 0, "provenance", "regions"], lambda o, k: o.__setitem__(k, [])),
-        (["entities", 0, "scheme"], lambda o, k: o.pop(k)),
+        (["entities", 4, "scheme"], lambda o, k: o.pop(k)),
         (["entities", 1, "confidence"], lambda o, k: o.pop(k)),
         (["fields", 0, "status"], lambda o, k: o.pop(k)),
         (["fields", 0, "standard_mapping", "mappings"], lambda o, k: o.__setitem__(k, [])),

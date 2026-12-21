@@ -20,6 +20,6 @@ fields:
   valid_until: {status: no_match, reason: Core Business has no property for the validity end of a certificate about the business.}
   default: {status: pending, reason: No mapping has been reviewed for this field yet.}
 entities:
-  DATE: {status: not_applicable, reason: A date is a value type, not a concept to map.}
-  MONETARY_AMOUNT: {status: not_applicable, reason: An amount is a value type, not a concept to map.}
+  DATE: {status: not_applicable, reason: "A date is a value type, not a concept to map."}
+  MONETARY_AMOUNT: {status: not_applicable, reason: "An amount is a value type, not a concept to map."}
   default: {status: pending, reason: Core Person and Core Location versions are not yet verified; entity types are mapped once they are.}

@@ -219,6 +219,16 @@ def test_mapping_statuses_and_reasons() -> None:
     assert out["document_type"]["status"] == "pending"
 
 
+def test_mapping_entries_have_only_known_keys() -> None:
+    """An unquoted comma in a flow mapping splits a reason into a stray key; every entry must parse whole."""
+    import yaml
+
+    table = yaml.safe_load((paths.config_dir() / "mapping.yaml").read_text(encoding="utf-8"))
+    for section in ("document_types", "fields", "entities"):
+        for name, entry in table[section].items():
+            assert set(entry) <= {"status", "mappings", "reason"}, (section, name)
+
+
 def test_sssom_rows_match_mapping_refs() -> None:
     import yaml
 
