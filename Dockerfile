@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: EUPL-1.2
 # Targets: base and devcontainer (development), release-build and release (the pipeline image).
-# Every base image is pinned by digest; refresh them together. The image cannot know its own digest:
+# Every image is pinned by digest. The image cannot know its own digest:
 # pass it at run time with -e AI4E_IMAGE_DIGEST=... (tools/verify_host.sh does).
 
-FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS base
+# One base image for every stage: refresh the digest here
+ARG BASE_IMAGE=ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a
+
+FROM ${BASE_IMAGE} AS base
 
 # OCR: Tesseract 5 with Greek and English models (fast; tessdata_best is fetched per models.lock);
 # poppler-utils and qpdf for the synthetic-document generator and encrypted-PDF checks;
@@ -14,12 +17,7 @@ RUN apt-get update \
 
 WORKDIR /usr/src/app
 
-# The development image repeats the base layers so that every FROM line carries a digest.
-FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS devcontainer
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ell tesseract-ocr-eng poppler-utils qpdf rustc cargo \
-    && rm -rf /var/lib/apt/lists/*
-WORKDIR /usr/src/app
+FROM base AS devcontainer
 COPY --link --from=ghcr.io/withlogicco/devcontainers/tools/zsh@sha256:1f94c3d64543c8f342117b0befe922fe19f851910f8921f085c3a01c91715dfe /opt/tools/zsh /opt/tools/zsh
 RUN cd /opt/tools/zsh && ./setup.sh
 
@@ -39,12 +37,9 @@ RUN curl -fsSL -o /tmp/syft.tgz \
     && rm /tmp/syft.tgz
 
 # --- Release: build stage (compilers, locked dependencies, verified model files) ---
-FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS release-build
+FROM base AS release-build
 # The base image brings uv, gcc/g++ (sdist-only packages such as tree-sitter on 3.15) and git (glossAPI's
-# pinned source); rustc/cargo build glossAPI's native extensions
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends rustc cargo \
-    && rm -rf /var/lib/apt/lists/*
+# pinned source); the base stage adds rustc/cargo for glossAPI's native extensions
 # The base image defaults uv to /opt/uv/venv and to skipping the project; build into /opt/venv, project included
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv VIRTUAL_ENV=/opt/venv UV_NO_INSTALL_PROJECT=false \
     UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never \
@@ -58,8 +53,8 @@ COPY models.lock ./
 COPY tools/fetch_models.py ./tools/
 RUN /opt/venv/bin/python tools/fetch_models.py --lock models.lock --dest /opt/models
 
-# --- Release: runtime stage (same base as the build, non-root, no network needed) ---
-FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS release
+# --- Release: runtime stage (base image without the development packages, non-root, no network needed) ---
+FROM ${BASE_IMAGE} AS release
 RUN apt-get update \
     && apt-get install -y --no-install-recommends tesseract-ocr \
     && rm -rf /var/lib/apt/lists/* \
