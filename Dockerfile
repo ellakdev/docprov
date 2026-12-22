@@ -39,13 +39,15 @@ RUN curl -fsSL -o /tmp/syft.tgz \
     && rm /tmp/syft.tgz
 
 # --- Release: build stage (compilers, locked dependencies, verified model files) ---
-FROM python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS release-build
-COPY --link --from=ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 /uv /usr/local/bin/uv
-# gcc/g++ for sdist-only packages (tree-sitter on 3.15), rustc/cargo for glossAPI, git for its pinned source
+FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS release-build
+# The base image brings uv, gcc/g++ (sdist-only packages such as tree-sitter on 3.15) and git (glossAPI's
+# pinned source); rustc/cargo build glossAPI's native extensions
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc g++ rustc cargo git ca-certificates \
+    && apt-get install -y --no-install-recommends rustc cargo \
     && rm -rf /var/lib/apt/lists/*
-ENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never \
+# The base image defaults uv to /opt/uv/venv and to skipping the project; build into /opt/venv, project included
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv VIRTUAL_ENV=/opt/venv UV_NO_INSTALL_PROJECT=false \
+    UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never \
     SOURCE_DATE_EPOCH=0
 WORKDIR /build
 COPY pyproject.toml uv.lock .python-version README.md ./
@@ -56,10 +58,10 @@ COPY models.lock ./
 COPY tools/fetch_models.py ./tools/
 RUN /opt/venv/bin/python tools/fetch_models.py --lock models.lock --dest /opt/models
 
-# --- Release: runtime stage (no compilers, non-root, no network needed) ---
-FROM python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS release
+# --- Release: runtime stage (same base as the build, non-root, no network needed) ---
+FROM ghcr.io/withlogicco/python:3.15@sha256:d9a412730dc678e3d7bdbd6a0d5bc5e224abad035ccc376fe2c9e03391091c4a AS release
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends tesseract-ocr make \
+    && apt-get install -y --no-install-recommends tesseract-ocr \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin ai4e
 COPY --link --from=release-build /opt/venv /opt/venv
@@ -71,6 +73,7 @@ COPY --link models.lock Makefile ./
 COPY --link fixtures/reference ./fixtures/reference
 COPY --link tools/run_cases.py ./tools/
 ENV PATH=/opt/venv/bin:$PATH \
+    VIRTUAL_ENV=/opt/venv \
     AI4E_HOME=/app \
     AI4E_MODELS=/opt/models \
     AI4E_FORBID_NETWORK=1 \
