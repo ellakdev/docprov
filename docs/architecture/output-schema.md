@@ -88,8 +88,9 @@ No other properties are allowed.
 
 `document_id` is a new UUID for each run. `digest` is the SHA-256 of the bytes received.
 `input_media_type` is the sniffed type of the input; images are wrapped as PDF at intake, so `media_type`
-is always `application/pdf`. Each entry of `pages` gives the page size in PDF points. All bounding boxes
-in the output are relative to these sizes.
+is always `application/pdf`. Each entry of `pages` gives the page size in PDF points and `text_source`,
+where the page's text came from: `text_layer` (the PDF's own text) or `ocr`; `mixed` is reserved for pages
+that combine both and is not produced yet. All bounding boxes in the output are relative to these sizes.
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/document/properties/pages/items -->
 | Field | Type | Required | Constraints and notes |
@@ -97,6 +98,7 @@ in the output are relative to these sizes.
 | `page` | integer | yes | minimum 1 |
 | `width` | number | yes | exclusiveMinimum 0 |
 | `height` | number | yes | exclusiveMinimum 0 |
+| `text_source` | enum: `"text_layer"`, `"ocr"`, `"mixed"` | yes |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
@@ -600,7 +602,7 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
     "media_type": "application/pdf",
     "input_media_type": "application/pdf",
     "page_count": 1,
-    "pages": [{ "page": 1, "width": 595.28, "height": 841.89 }],
+    "pages": [{ "page": 1, "width": 595.28, "height": 841.89, "text_source": "ocr" }],
     "languages": ["el"],
     "client_reference": "TENDER-2026-001"
   },
@@ -790,7 +792,7 @@ drafts need the changes below.
 
 | Area | Change |
 |---|---|
-| `document` | Added `input_media_type`. `media_type` is now always `application/pdf`. `pages[]` changed from `{number, text_source, language, quality}` to `{page, width, height}`: the page size is needed to interpret boxes; text source and quality moved to the working document |
+| `document` | Added `input_media_type`. `media_type` is now always `application/pdf`. `pages[]` changed from `{number, text_source, language, quality}` to `{page, width, height, text_source}`: the page size is needed to interpret boxes; language and quality moved to the working document |
 | Digests | `document.digest` and `processing.config_digest` are objects `{algorithm, value}` with `algorithm` limited to `sha256` |
 | `document_type` | Added `pages` |
 | `provenance` | Added `basis` (`extracted`, `derived`, `searched`); `stage` is an enum of the nine stage names |
