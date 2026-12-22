@@ -1,25 +1,23 @@
 {
  "type": "urn:ai4evidence:problem:provenance-missing",
- "title": "Output rejected: elements without provenance",
- "title_el": "Η έξοδος απορρίφθηκε: στοιχεία χωρίς προέλευση",
+ "title": "Η έξοδος απορρίφθηκε: στοιχεία χωρίς προέλευση",
  "status": 422,
- "detail": "1 element without a page region.",
- "schema_version": "0.1.0",
+ "detail": "1 στοιχείο χωρίς περιοχή σελίδας. Η έξοδος δεν παραδόθηκε.",
  "document_id": "33333333-3333-4333-8333-333333333333",
  "job_id": "44444444-4444-4444-8444-444444444444",
  "client_reference": "TENDER-2026-001",
- "document_digest": {
+ "digest": {
   "algorithm": "sha256",
   "value": "3333333333333333333333333333333333333333333333333333333333333333"
  },
- "outcome": "rejected",
  "pipeline_version": "0.2.0",
+ "config_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+ "outcome": "rejected",
  "violations": [
   {
    "rule_id": "PROV-001",
-   "stage": "fields",
-   "component": "template",
-   "component_version": "0.2.0",
+   "stage": "S4",
+   "component": "template 0.2.0",
    "element_type": "field",
    "element_label": {
     "el": "Πεδίο «issuing_authority»",
@@ -30,8 +28,7 @@
    "message": {
     "el": "Το στοιχείο δεν έχει περιοχή σελίδας (προέλευση).",
     "en": "The element has no page region (provenance)."
-   },
-   "element_id": "f-issuing-authority"
+   }
   }
  ]
 }

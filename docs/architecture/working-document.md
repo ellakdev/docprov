@@ -13,7 +13,7 @@ only its own **layer**, and refers to elements of earlier layers by ID
   "document_id": "<uuid>",
   "job_id": "<uuid>",
   "submission": { "reference_date": "2026-12-17", "client_reference": null },
-  "processing": { "arrangement": "sequential", "config_digest": {…}, "started_at": "…", "stage_runs": [ … ] },
+  "processing": { "arrangement": "sequential", "config_digest": "sha256:…", "started_at": "…", "stage_runs": [ … ] },
   "layers": {
     "source": {…}, "text": {…}, "layout": {…}, "classification": {…}, "entities": {…},
     "fields_tables": {…}, "personal_data": {…}, "validation": {…}, "standards_mapping": {…}
@@ -63,7 +63,8 @@ therefore never modifies the working document it reads.
 | `validation` | `rules` | the reference date and one result per rule | `assembly` |
 | `standards_mapping` | `mapping` | the document type's mapping and one entry per field and entity | `assembly` |
 
-Field names in the layers are the names used in the output ([output schema](output-schema.md)), so the
+Field names in the layers are the names used in the output ([output schema](output-schema.md)), except for
+the few that the assembly stage converts ([pipeline.md](pipeline.md#the-stages)), so the
 assembly stage builds the output without renaming anything. The layer schemas and the output schema are
 generated from one set of shared definitions by `tools/build_schemas.py`; `make lint` fails if a
 committed schema differs from what the tool generates.

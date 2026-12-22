@@ -61,7 +61,7 @@ few keys):
 ```json
 {
   "schema_version": "0.2.0",
-  "processing": { "arrangement": "sequential", "status": "complete", "reference_date": "2026-12-17" },
+  "processing": { "arrangement": "D1", "status": "complete", "reference_date": "2026-12-17" },
   "document_type": { "code": "tax_clearance_certificate", "confidence": 0.9845, "status": "accepted" },
   "fields": [
     {
@@ -71,7 +71,7 @@ few keys):
       "confidence": 0.9604,
       "status": "accepted",
       "provenance": {
-        "stage": "fields",
+        "stage": "S4",
         "regions": [{ "page": 1, "bbox": [232.32, 202.08, 288.48, 210.0], "text_span": { "start": 185, "end": 194 } }]
       }
     }

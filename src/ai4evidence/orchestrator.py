@@ -25,6 +25,7 @@ import yaml
 from ai4evidence import paths, problem, provenance, runner
 from ai4evidence.logs import log
 from ai4evidence.stagekit import STAGE_LAYERS, STAGE_MODULES
+from ai4evidence.thresholds import Thresholds
 from ai4evidence.workdoc import WorkingDocument
 
 EXIT = {"complete": 0, "rejected": 4, "failed": 5}
@@ -97,12 +98,12 @@ def load_layout(path: Path) -> tuple[str, list[str]]:
     return str(data.get("arrangement", "sequential")), order
 
 
-def config_digest(cfg_dir: Path) -> dict[str, str]:
+def config_digest(cfg_dir: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(q for q in cfg_dir.rglob("*") if q.is_file()):
         h.update(p.relative_to(cfg_dir).as_posix().encode("utf-8") + b"\0")
         h.update(hashlib.sha256(p.read_bytes()).digest())
-    return {"algorithm": "sha256", "value": h.hexdigest()}
+    return f"sha256:{h.hexdigest()}"
 
 
 def _write(path: Path, data: dict[str, Any]) -> None:
@@ -147,11 +148,17 @@ def run(
         wd = WorkingDocument.new(
             wd_path, reference_date=reference_date or dt.date.today().isoformat(), client_reference=client_reference
         )
-        ids: dict[str, Any] = {"document_id": wd.document_id, "job_id": wd.job_id, "client_reference": client_reference}
+        cfg_digest = config_digest(cfg_dir)
+        ids: dict[str, Any] = {
+            "document_id": wd.document_id,
+            "job_id": wd.job_id,
+            "client_reference": client_reference,
+            "config_digest": cfg_digest,
+        }
         log("job_state", job_id=wd.job_id, document_id=wd.document_id, status="queued")
         wd.data["processing"] = {
             "arrangement": arrangement,
-            "config_digest": config_digest(cfg_dir),
+            "config_digest": cfg_digest,
             "started_at": problem.now(),
             "stage_runs": [],
         }
@@ -174,6 +181,8 @@ def run(
             if stage == "assembly" and res.exit_code == 0 and isinstance(res.output, dict):
                 if res.output.get("outcome") == "complete":
                     state, doc = "complete", res.output["result"]
+                    for section in Thresholds.load(cfg_dir).missing():
+                        log("threshold_default", job_id=wd.job_id, code="THRESHOLD-DEFAULT", layer=section)
                 elif res.output.get("outcome") == "rejected":
                     state, doc = "rejected", res.output["problem"]
                 else:

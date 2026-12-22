@@ -3,9 +3,11 @@
 
 Builds the output from all layers without renaming fields, sets every element's status again from
 `config/thresholds.yaml` (low confidence never drops an element), propagates below-threshold status
-(entity → field, document type → fields), merges vocabulary mappings, fills `processing` and validates
-against the output schema. An element without provenance or with an empty region rejects the output
-(PROV-001). Writes {"outcome": "complete", "result": ...} or {"outcome": "rejected", "problem": ...}.
+(entity → field, document type → fields), merges vocabulary mappings and fills `processing`. An element
+without provenance or with an empty region rejects the output (PROV-001). Up to that check the document
+uses the names of the working document; `to_output` then converts what the output names differently (stage
+codes, arrangement, model revisions, rule messages), and the result is validated against the output schema.
+Writes {"outcome": "complete", "result": ...} or {"outcome": "rejected", "problem": ...}.
 """
 
 import os
@@ -13,7 +15,7 @@ import re
 from typing import Any
 
 from ai4evidence import __version__, problem, provenance, schemas
-from ai4evidence.stagekit import Context
+from ai4evidence.stagekit import STAGE_CODES, Context
 from ai4evidence.textview import config_dir
 from ai4evidence.thresholds import Thresholds, status
 from ai4evidence.workdoc import LAYERS
@@ -32,7 +34,9 @@ STAGE_OF = {
     "validation": "rules",
     "standards_mapping": "mapping",
 }
-SECTIONS = ("document_type", "entities", "fields", "tables", "personal_data")
+# Element fields of the working document that the output does not have
+WORKING_ONLY = ("required", "currency")
+ARRANGEMENTS = {"sequential": "D1", "gated": "D2", "routed": "D3"}
 
 
 def artifact_digest() -> str:
@@ -56,24 +60,6 @@ def components(ctx: Context) -> list[dict[str, Any]]:
         out.append(c)
     out.append({"stage": STAGE, "component": COMPONENT, "version": __version__, "artifact_digest": digest})
     return out
-
-
-def _thresholds_notices(th: Thresholds) -> list[dict[str, Any]]:
-    notes = []
-    for sec in SECTIONS:
-        key = "document_type" if sec == "document_type" else ("fields" if sec == "fields" else sec)
-        if key not in th.data:
-            notes.append(
-                {
-                    "code": "THRESHOLD-DEFAULT",
-                    "stage": STAGE,
-                    "message": {
-                        "el": f"Δεν ορίστηκε όριο για «{sec}»· εφαρμόστηκε η προεπιλογή.",
-                        "en": f'No threshold configured for "{sec}"; the default was applied.',
-                    },
-                }
-            )
-    return notes
 
 
 def _rescore(
@@ -100,9 +86,8 @@ def _rescore(
         f["status"] = "below_threshold" if doc_below or weak or own == "below_threshold" else "accepted"
     tdef = float((th.data.get("tables") or {}).get("default", 0.6))
     for t in tables:
-        for el in [t, *t.get("cells", [])]:
-            if "confidence" in el:
-                el["status"] = status(el["confidence"], tdef)
+        if "confidence" in t:
+            t["status"] = status(t["confidence"], tdef)
     pd = th.data.get("personal_data") or {}
     for m in marks:
         if "confidence" in m:
@@ -121,7 +106,7 @@ def assemble(ctx: Context) -> dict[str, Any]:
     sm = ctx.layer("standards_mapping")
     mapping = {e["element_ref"]: e["standard_mapping"] for e in sm.get("elements", [])}
 
-    doc_type = {k: cls[k] for k in ("code", "confidence", "status", "alternatives", "pages", "provenance") if k in cls}
+    doc_type = {k: cls[k] for k in ("code", "confidence", "status", "alternatives", "provenance") if k in cls}
     doc_type.setdefault("status", "below_threshold")
     doc_type["standard_mapping"] = sm["document_type"]
     entities = [dict(e) for e in ctx.layer("entities")["entities"]]
@@ -148,7 +133,7 @@ def assemble(ctx: Context) -> dict[str, Any]:
     processing: dict[str, Any] = {
         "pipeline_version": __version__,
         "arrangement": proc_in.get("arrangement", "sequential"),
-        "config_digest": proc_in.get("config_digest") or {"algorithm": "sha256", "value": "0" * 64},
+        "config_digest": proc_in.get("config_digest") or "sha256:" + "0" * 64,
         "job_id": wd.job_id,
         "reference_date": ctx.layer("validation").get("reference_date") or sub.get("reference_date"),
         "started_at": proc_in.get("started_at") or problem.now(),
@@ -157,9 +142,6 @@ def assemble(ctx: Context) -> dict[str, Any]:
         "components": components(ctx),
         "stage_runs": [*proc_in.get("stage_runs", []), {"stage": STAGE, "outcome": "executed"}],
     }
-    notes = _thresholds_notices(th)
-    if notes:
-        processing["warnings"] = notes
     if not processing["reference_date"]:
         processing.pop("reference_date")
     return {
@@ -180,26 +162,72 @@ TEXT_SOURCE = {"embedded": "text_layer", "ocr": "ocr"}
 
 
 def output_pages(source_pages: list[dict[str, Any]], text_pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Pages of the output: size from intake, and whether the text came from the page's text layer or from OCR."""
-    by_page = {p["page"]: TEXT_SOURCE[p["text_source"]] for p in text_pages}
-    return [
-        {"page": p["page"], "width": p["width"], "height": p["height"], "text_source": by_page[p["page"]]}
-        for p in source_pages
-    ]
+    """Pages of the output: size from intake; from the text stage, whether the text came from the page's text
+    layer or from OCR, its language and its quality signals."""
+    by_page = {p["page"]: p for p in text_pages}
+    out = []
+    for p in source_pages:
+        text = by_page[p["page"]]
+        page = {
+            "number": p["page"],
+            "width": p["width"],
+            "height": p["height"],
+            "text_source": TEXT_SOURCE[text["text_source"]],
+        }
+        if text.get("language"):
+            page["language"] = text["language"]
+        quality = dict(text.get("quality") or {})
+        if text.get("ocr_confidence") is not None:
+            quality["ocr_mean_word_confidence"] = text["ocr_confidence"]
+        if quality:
+            page["quality"] = quality
+        out.append(page)
+    return out
+
+
+def _with_code(el: dict[str, Any]) -> dict[str, Any]:
+    return {**el, "stage": STAGE_CODES[el["stage"]]}
+
+
+def _element(el: dict[str, Any]) -> dict[str, Any]:
+    kept = {k: v for k, v in el.items() if k not in WORKING_ONLY}
+    return {**kept, "provenance": _with_code(el["provenance"])}
+
+
+def to_output(doc: dict[str, Any]) -> dict[str, Any]:
+    """The assembled document as the output schema names things: stage codes S0 to S8, arrangement D1 to D3,
+    model revisions as a list, rule messages in Greek, no working-only fields. The input is not changed."""
+    proc = dict(doc["processing"])
+    proc["arrangement"] = ARRANGEMENTS[proc["arrangement"]]
+    proc["components"] = [_with_code(c) for c in proc["components"]]
+    for c in proc["components"]:
+        if "model_revisions" in c:
+            c["model_revisions"] = [{"model": m, "revision": r} for m, r in sorted(c["model_revisions"].items())]
+    proc["stage_runs"] = [_with_code(r) for r in proc["stage_runs"]]
+    return {
+        **doc,
+        "processing": proc,
+        "document_type": _element(doc["document_type"]),
+        **{k: [_element(e) for e in doc[k]] for k in ("fields", "entities", "personal_data")},
+        "tables": [{**_element(t), "cells": [_element(c) for c in t["cells"]]} for t in doc["tables"]],
+        "validation": [{**v, "message": v["message"]["el"]} if "message" in v else v for v in doc["validation"]],
+    }
 
 
 def run(ctx: Context) -> dict[str, Any]:
-    out = assemble(ctx)
-    versions = {c["stage"]: (c["component"], c["version"]) for c in out["processing"]["components"]}
-    bad = provenance.violations(out, STAGE, versions)
+    doc = assemble(ctx)
+    versions = {c["stage"]: (c["component"], c["version"]) for c in doc["processing"]["components"]}
+    bad = provenance.violations(doc, STAGE, versions)
     if bad:
         ids = {
             "document_id": ctx.wd.document_id,
             "job_id": ctx.wd.job_id,
-            "digest": out["document"]["digest"],
+            "digest": doc["document"]["digest"],
+            "config_digest": doc["processing"]["config_digest"],
             "client_reference": ctx.wd.submission.get("client_reference"),
         }
         return {"outcome": "rejected", "problem": problem.rejected(ids, bad)}
+    out = to_output(doc)
     errors = schemas.validate_file(OUTPUT_SCHEMA, out)
     if errors:
         raise RuntimeError("assembled output does not validate")

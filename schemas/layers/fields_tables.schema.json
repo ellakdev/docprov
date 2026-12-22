@@ -69,12 +69,6 @@
         "text": {
           "type": "string"
         },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "status": {
-          "$ref": "#/$defs/status"
-        },
         "provenance": {
           "$ref": "#/$defs/provenance"
         }
@@ -89,12 +83,7 @@
         "is_header",
         "text",
         "provenance"
-      ],
-      "dependentRequired": {
-        "confidence": [
-          "status"
-        ]
-      }
+      ]
     },
     "component_info": {
       "type": "object",
@@ -400,7 +389,12 @@
       "else": {
         "required": [
           "reason"
-        ]
+        ],
+        "properties": {
+          "mappings": {
+            "maxItems": 0
+          }
+        }
       }
     },
     "status": {

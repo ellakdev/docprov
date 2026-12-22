@@ -1,21 +1,20 @@
 {
  "type": "urn:ai4evidence:problem:file-corrupt",
- "title": "Document processing failed",
- "title_el": "Η επεξεργασία του εγγράφου απέτυχε",
+ "title": "Η επεξεργασία του εγγράφου απέτυχε",
  "status": 422,
- "schema_version": "0.1.0",
  "document_id": "55555555-5555-4555-8555-555555555555",
  "job_id": "66666666-6666-4666-8666-666666666666",
  "client_reference": "TENDER-2026-001",
- "document_digest": {
+ "digest": {
   "algorithm": "sha256",
   "value": "5555555555555555555555555555555555555555555555555555555555555555"
  },
- "outcome": "failed",
  "pipeline_version": "0.2.0",
+ "config_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+ "outcome": "failed",
  "failure": {
   "reason_code": "FILE-CORRUPT",
-  "stage": "intake",
+  "stage": "S0",
   "message": {
    "el": "Το αρχείο είναι κατεστραμμένο ή δεν διαβάζεται.",
    "en": "The file is corrupt or unreadable."

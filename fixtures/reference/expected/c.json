@@ -10,7 +10,6 @@
   "type": "urn:ai4evidence:problem:provenance-missing",
   "violations.count": 1,
   "violations.0.rule_id": "PROV-001",
-  "violations.0.element_id": "f-issuing-authority",
   "violations.0.element_path.prefix": "/fields/",
   "violations.0.message.languages": ["el", "en"]
  }

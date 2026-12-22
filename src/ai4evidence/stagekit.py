@@ -52,6 +52,9 @@ STAGE_LAYERS: dict[str, tuple[str, ...]] = {
     "assembly": (),
 }
 
+# Stage codes in the output and the problem report: S0 (intake) to S8 (assembly)
+STAGE_CODES = {name: f"S{i}" for i, name in enumerate(STAGE_LAYERS)}
+
 
 class ContractError(Exception):
     """The input breaks the stage contract (exit 2)."""

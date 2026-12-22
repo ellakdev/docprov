@@ -27,7 +27,7 @@
     "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1,
                "description": "Field names; `*required` means every required field of the type's template"},
     "check": {"$ref": "#/$defs/check"},
-    "severity": {"enum": ["error", "warning"]},
+    "severity": {"enum": ["info", "warning", "error"]},
     "message": {"$ref": "#/$defs/message"}
    }
   },

@@ -29,8 +29,9 @@ turns the final state into `result.json` or `problem.json`.
 "Reads" is the stage's `REQUIRES` tuple: the runner refuses to start a stage whose required layers are
 missing or invalid. Stages may read the received file (`<artifacts>/input`) as well.
 
-Earlier design documents number the stages Σ0 to Σ8 (s0 to s8). The code, the configuration and the
-output use the names above. The mapping is `intake` = Σ0, `text` = Σ1, `classification` = Σ2,
+The code, the configuration, the working document and the logs use the names above. The output and the
+problem report use the codes `S0` to `S8` (Σ0 to Σ8 in design documents), which the assembly stage and the
+problem report fill in (`STAGE_CODES` in `src/ai4evidence/stagekit.py`). The mapping is `intake` = Σ0, `text` = Σ1, `classification` = Σ2,
 `entities` = Σ3, `fields` = Σ4, `personal_data` = Σ5, `rules` = Σ6, `mapping` = Σ7, `assembly` = Σ8.
 
 ## The sequential layout
@@ -50,8 +51,8 @@ flowchart LR
 orchestrator runs one stage at a time, so they run one after the other in file order (`rules`, then
 `mapping`). Running them in parallel is possible later without changing either stage.
 
-The output records `processing.arrangement: "sequential"`. The schema also accepts `gated` and `routed`
-for the later arrangements (stages skipped or escalated by a gate). `processing.stage_runs` already
+The output records it as `processing.arrangement: "D1"`. The schema also accepts `D2` (gated) and `D3`
+(routed) for the later arrangements (stages skipped or escalated by a gate). `processing.stage_runs` already
 records an `outcome` per stage for that purpose; in this version every outcome is `executed`.
 
 ### Layout check
@@ -106,7 +107,8 @@ sequenceDiagram
    `python -c <bootstrap> stage <name> --input workdoc.json --artifacts <dir> --config <config>/stages/<name>.yaml --output <tmp>/layer.json`.
    The bootstrap installs the network guard before any stage code is imported.
 3. **Assembly.** The last stage returns either `{"outcome": "complete", "result": …}` or
-   `{"outcome": "rejected", "problem": …}`. The orchestrator writes the matching file.
+   `{"outcome": "rejected", "problem": …}`. The orchestrator writes the matching file and, for a
+   complete run, logs `THRESHOLD-DEFAULT` for each kind of element with no section in `thresholds.yaml`.
 4. **Clean-up.** The job directory (copy of the file and working document) is deleted. Durations go to
    the log only, so two runs of the same input with the same configuration give the same output apart
    from IDs and timestamps.
@@ -415,11 +417,13 @@ Code: `stages/assembly.py`.
    [confidence and provenance](confidence-and-provenance.md).
 3. Fills `processing`: pipeline version, arrangement, configuration digest, job ID, reference date,
    start and end times, one `components` entry per stage (component, version, model revisions and the
-   image digest from `AI4E_IMAGE_DIGEST`, or `unknown`), `stage_runs`, and a `THRESHOLD-DEFAULT` warning for
-   each kind of element with no section in `thresholds.yaml`.
+   image digest from `AI4E_IMAGE_DIGEST`, or `unknown`) and `stage_runs`.
 4. Applies `PROV-001`. Any element without provenance or with an empty or degenerate region gives
    `outcome: rejected` with every violation listed.
-5. Validates the output against `ai4evidence-output.schema.0.2.0.json`. An output that does not validate
+5. Converts what the output names differently from the working document (`to_output`): stage codes,
+   arrangement `D1`, model revisions as a list, rule messages in Greek. Leaves out `required` and
+   `currency`, which only the working document has.
+6. Validates the output against `ai4evidence-output.schema.0.2.0.json`. An output that does not validate
    is a stage error (exit 3, `STAGE-ERROR`): the pipeline never writes an invalid `result.json`.
 
 ## Logging

@@ -112,8 +112,8 @@ The stage contract is described in [pipeline.md](pipeline.md#the-stage-contract)
 6. Add unit tests with hand-made working documents (`tests/fixtures/workdocs/`) and run
    `ai4evidence stage <name>` by hand (see [working-document.md](working-document.md#running-one-stage-by-hand)).
 
-The stage name must also be added to the `stage` enums of the output and problem schemas (`STAGES` in
-`tools/build_schemas.py`), which is a schema change.
+The stage must also be added to `STAGES` in `tools/build_schemas.py`, which gives it a code (`S0` to `S8`
+today) in the output and problem schemas. That is a schema change.
 
 To replace a component inside an existing stage (for example a different OCR engine), keep the stage's
 layer schema and contract; record the new component name and model revisions in the stage's `meta` so

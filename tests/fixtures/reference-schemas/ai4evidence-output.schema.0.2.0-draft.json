@@ -1,0 +1,926 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai4evidence:schema:output:0.2.0-draft",
+  "title": "AI4Evidence — Έξοδος επεξεργασίας εγγράφου (σχέδιο, έκδοση Π1)",
+  "description": "Σχέδιο δομής εξόδου του Π1. Προκαταρκτικό· οριστικοποιείται στο Π2. Αλλαγές έναντι 0.1.0-draft: standard_mapping με κατάσταση και είδος σχέσης, client_reference και supersedes, stage_runs για τη Δ2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document",
+    "processing",
+    "document_type",
+    "fields",
+    "tables",
+    "entities",
+    "personal_data",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.2.0-draft"
+    },
+    "document": {
+      "description": "Ταυτότητα του πηγαίου εγγράφου. Δεν περιέχει όνομα αρχείου, γιατί μπορεί να περιέχει προσωπικά δεδομένα.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "digest",
+        "media_type",
+        "page_count",
+        "pages"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "description": "Αναγνωριστικό που αποδίδει η εξωτερική διεπαφή κατά την παραλαβή, πριν ανοιχτεί το αρχείο."
+        },
+        "digest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "value"
+          ],
+          "description": "Κρυπτογραφική σύνοψη του αρχείου όπως παραλήφθηκε. Ο αλγόριθμος ορίζεται στη διαμόρφωση και είναι αντικαταστάσιμος.",
+          "properties": {
+            "algorithm": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32,128}$"
+            }
+          }
+        },
+        "media_type": {
+          "type": "string",
+          "description": "Στην αρχική σχεδίαση γίνεται δεκτό μόνο PDF, ψηφιακό ή σαρωμένο. Άλλοι μορφότυποι: Ε5."
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "description": "Κώδικας γλώσσας κατά BCP 47."
+          }
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/page"
+          }
+        },
+        "client_reference": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Αδιαφανές αναγνωριστικό του καταναλώνοντος συστήματος (π.χ. αριθμός αίτησης), όπως δόθηκε στην υποβολή. Δεν περιέχει προσωπικά δεδομένα."
+        },
+        "supersedes": {
+          "type": "string",
+          "description": "document_id προηγούμενης υποβολής που αντικαθιστά η παρούσα."
+        }
+      }
+    },
+    "processing": {
+      "description": "Καταγραφή εκτέλεσης για αναπαραγωγιμότητα.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline_version",
+        "arrangement",
+        "config_digest",
+        "started_at",
+        "completed_at",
+        "status",
+        "components"
+      ],
+      "properties": {
+        "pipeline_version": {
+          "type": "string"
+        },
+        "arrangement": {
+          "type": "string",
+          "enum": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "description": "Η διάταξη των σταδίων που εκτελέστηκε (κεφ. 3.1)."
+        },
+        "config_digest": {
+          "type": "string",
+          "description": "Σύνοψη της πλήρους διαμόρφωσης της εκτέλεσης, περιλαμβανομένων των κατωφλίων, των προτύπων πεδίων, των κανόνων και του πίνακα αντιστοίχισης."
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "complete"
+          ],
+          "description": "Έξοδος παραδίδεται μόνο για ολοκληρωμένη εργασία. Οι καταστάσεις failed και rejected δίνουν αναφορά σφάλματος ή απόρριψης (RFC 9457) αντί για έξοδο."
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "component",
+              "version",
+              "artifact_digest"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/stage"
+              },
+              "component": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "artifact_digest": {
+                "type": "string",
+                "description": "Αναγνωριστικό περιεχομένου της εκτελέσιμης μονάδας που εκτέλεσε το στάδιο."
+              },
+              "model_revisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "model",
+                    "revision"
+                  ],
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "code",
+              "message"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/stage"
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string",
+                "description": "Δεν περιέχει απόσπασμα του εγγράφου."
+              }
+            }
+          }
+        },
+        "stage_runs": {
+          "type": "array",
+          "description": "Τι έγινε σε κάθε στάδιο. Στη Δ1 όλα executed· στη Δ2 και Δ3 καταγράφονται παράκαμψη και κλιμάκωση.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "outcome"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/stage"
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "executed",
+                  "skipped",
+                  "escalated"
+                ]
+              },
+              "component": {
+                "type": "string"
+              },
+              "reason_code": {
+                "type": "string",
+                "description": "Από τον κατάλογο κανόνων, π.χ. GATE-S2-UNKNOWN-TYPE."
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Σελίδες στις οποίες αφορά η κλιμάκωση, όπου ισχύει."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "outcome": {
+                      "enum": [
+                        "skipped",
+                        "escalated"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "reason_code"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "document_type": {
+      "description": "Λ1. Τύπος εγγράφου από ελεγχόμενο κατάλογο, με βαθμό εμπιστοσύνης.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "confidence",
+        "status",
+        "provenance"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Κωδικός από τον κατάλογο τύπων εγγράφων (Ε1). 'unknown' όταν κανένας τύπος δεν ταιριάζει."
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "confidence"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidence"
+              }
+            }
+          }
+        },
+        "standard_mapping": {
+          "$ref": "#/$defs/standard_mapping"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "fields": {
+      "description": "Λ3. Τιμές για τα προκαθορισμένα πεδία εξόδου του τύπου εγγράφου.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "name",
+          "value_type",
+          "value",
+          "provenance"
+        ],
+        "properties": {
+          "element_id": {
+            "$ref": "#/$defs/element_id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value_type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "date",
+              "monetary_amount",
+              "identifier"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "null όταν το πεδίο του προτύπου δεν βρέθηκε στο έγγραφο."
+          },
+          "normalized_value": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "entity_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/element_id"
+            }
+          },
+          "standard_mapping": {
+            "$ref": "#/$defs/standard_mapping"
+          },
+          "provenance": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "dependentRequired": {
+          "confidence": [
+            "status"
+          ]
+        }
+      }
+    },
+    "tables": {
+      "description": "Λ3. Πίνακες με τη δομή τους.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "row_count",
+          "column_count",
+          "cells",
+          "provenance"
+        ],
+        "properties": {
+          "element_id": {
+            "$ref": "#/$defs/element_id"
+          },
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "column_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "element_id",
+                "row",
+                "column",
+                "text",
+                "provenance"
+              ],
+              "properties": {
+                "element_id": {
+                  "$ref": "#/$defs/element_id"
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "column": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "row_span": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 1
+                },
+                "column_span": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 1
+                },
+                "is_header": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "text": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "$ref": "#/$defs/provenance"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "dependentRequired": {
+          "confidence": [
+            "status"
+          ]
+        }
+      }
+    },
+    "entities": {
+      "description": "Λ4. Οντότητες με υποχρεωτικό βαθμό εμπιστοσύνης.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "type",
+          "text",
+          "confidence",
+          "status",
+          "provenance"
+        ],
+        "properties": {
+          "element_id": {
+            "$ref": "#/$defs/element_id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "ORGANIZATION",
+              "LOCATION",
+              "DATE",
+              "MONETARY_AMOUNT",
+              "DOCUMENT_NUMBER",
+              "IDENTIFIER"
+            ]
+          },
+          "scheme": {
+            "type": "string",
+            "description": "Υποχρεωτικό για DOCUMENT_NUMBER και IDENTIFIER, π.χ. AFM, AMKA, ADT, IBAN, ADA, PROTOCOL_NUMBER."
+          },
+          "text": {
+            "type": "string"
+          },
+          "normalized_value": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "standard_mapping": {
+            "$ref": "#/$defs/standard_mapping"
+          },
+          "provenance": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "DOCUMENT_NUMBER",
+                    "IDENTIFIER"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "scheme"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "personal_data": {
+      "description": "Λ6. Σημάνσεις προσωπικών δεδομένων. Δεν αντιγράφουν τιμές.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "category",
+          "special_category",
+          "targets",
+          "provenance"
+        ],
+        "properties": {
+          "element_id": {
+            "$ref": "#/$defs/element_id"
+          },
+          "category": {
+            "type": "string",
+            "description": "Κατηγορία από τον κατάλογο της διαμόρφωσης (Ε10)."
+          },
+          "special_category": {
+            "type": "boolean",
+            "description": "Ειδική κατηγορία κατά το άρθρο 9 ΓΚΠΔ."
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/element_id"
+            }
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "provenance": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "dependentRequired": {
+          "confidence": [
+            "status"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "description": "Λ5. Αποτελέσματα κανόνων. Δεν έχουν δικές τους περιοχές προέλευσης.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "rule_version",
+          "kind",
+          "result",
+          "severity"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "rule_version": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "validity",
+              "completeness",
+              "consistency"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "inconclusive",
+              "not_applicable",
+              "error"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Δεν επαναλαμβάνει τιμές προσωπικών δεδομένων."
+          },
+          "element_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/element_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "string",
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Σταθερό μέσα στην εκτέλεση."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "below_threshold"
+      ]
+    },
+    "standard_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "description": "Λ8. Αντιστοίχιση σε όρους ευρωπαϊκών λεξιλογίων.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "mapped",
+            "no_match",
+            "not_applicable",
+            "pending"
+          ],
+          "description": "mapped: βρέθηκε όρος· no_match: αναζητήθηκε χωρίς αποτέλεσμα· not_applicable: δεν έχει νόημα αντιστοίχιση· pending: εκκρεμεί απόφαση (π.χ. έκδοση λεξιλογίου)."
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "vocabulary",
+              "vocabulary_version",
+              "term_uri",
+              "match_type"
+            ],
+            "properties": {
+              "vocabulary": {
+                "type": "string"
+              },
+              "vocabulary_version": {
+                "type": "string"
+              },
+              "term_uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "match_type": {
+                "type": "string",
+                "enum": [
+                  "exactMatch",
+                  "closeMatch",
+                  "broadMatch",
+                  "narrowMatch",
+                  "relatedMatch"
+                ],
+                "description": "Σχέση αντιστοίχισης κατά SKOS."
+              },
+              "mapping_ref": {
+                "type": "string",
+                "description": "Αναγνωριστικό της γραμμής στον πίνακα αντιστοίχισης της διαμόρφωσης."
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string",
+          "description": "Αιτιολόγηση για no_match, not_applicable ή pending."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "mapped"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mappings"
+            ],
+            "properties": {
+              "mappings": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "no_match",
+                  "not_applicable",
+                  "pending"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "mappings": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "width",
+        "height",
+        "text_source"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Σε σημεία PDF."
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "text_source": {
+          "type": "string",
+          "enum": [
+            "text_layer",
+            "ocr",
+            "mixed"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "object",
+          "description": "Σήματα ποιότητας σελίδας, όπου είναι διαθέσιμα. Ανά γλώσσα."
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "bbox"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          },
+          "description": "[x0, y0, x1, y1] σε σημεία PDF, με αρχή την πάνω αριστερή γωνία."
+        },
+        "text_span": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "Θέσεις σε σημεία κώδικα πάνω στο κανονικοποιημένο κατά NFC κείμενο της σελίδας."
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "component",
+        "regions"
+      ],
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/stage"
+        },
+        "component": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          }
+        }
+      }
+    }
+  }
+}

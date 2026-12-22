@@ -120,8 +120,9 @@
         "severity": {
           "type": "string",
           "enum": [
-            "error",
-            "warning"
+            "info",
+            "warning",
+            "error"
           ]
         },
         "element_refs": {

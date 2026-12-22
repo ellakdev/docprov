@@ -3,6 +3,20 @@
 
 All notable changes are recorded here. The format follows Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Changed
+- The output and the problem report match the reference schemas of Π1 (Annex A): stage codes `S0` to `S8`,
+  arrangement `D1`, `document.pages[]` with `number`, `text_source`, `language` and `quality`,
+  `config_digest` as text, `model_revisions` as a list, rule messages as text, rule severity `info`. In the
+  problem report `document_digest` is now `digest`, the title is Greek, `component` includes the version, and
+  `schema_version`, `title_el`, `component_version` and `element_id` are gone. Fields added to the reference
+  schema are optional and listed in ADR-0020.
+
+### Removed
+- `document_type.pages`, `processing.warnings`, `fields[].required` and `currency` from the output. A missing
+  threshold section is now logged as `THRESHOLD-DEFAULT`.
+
 ## [0.2.0] - 2026-12-18
 
 First working release of the document pipeline.

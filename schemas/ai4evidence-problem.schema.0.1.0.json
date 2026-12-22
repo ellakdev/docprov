@@ -7,14 +7,10 @@
   "properties": {
     "type": {
       "type": "string",
+      "format": "uri",
       "pattern": "^urn:ai4evidence:problem:[a-z0-9-]+$"
     },
     "title": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 200
-    },
-    "title_el": {
       "type": "string",
       "minLength": 1,
       "maxLength": 200
@@ -32,10 +28,8 @@
     },
     "instance": {
       "type": "string",
-      "pattern": "^urn:uuid:"
-    },
-    "schema_version": {
-      "const": "0.1.0"
+      "format": "uri-reference",
+      "minLength": 1
     },
     "document_id": {
       "$ref": "#/$defs/uuid"
@@ -47,7 +41,7 @@
       "type": "string",
       "maxLength": 128
     },
-    "document_digest": {
+    "digest": {
       "$ref": "#/$defs/digest"
     },
     "outcome": {
@@ -60,9 +54,10 @@
     "pipeline_version": {
       "type": "string"
     },
-    "occurred_at": {
+    "config_digest": {
       "type": "string",
-      "format": "date-time"
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "digest of the whole configuration used by the run"
     },
     "violations": {
       "type": "array",
@@ -76,24 +71,21 @@
           "stage": {
             "type": "string",
             "enum": [
-              "intake",
-              "text",
-              "classification",
-              "entities",
-              "fields",
-              "personal_data",
-              "rules",
-              "mapping",
-              "assembly"
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8"
             ]
           },
           "component": {
             "type": "string",
-            "minLength": 1
-          },
-          "component_version": {
-            "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "name and version"
           },
           "element_type": {
             "type": "string",
@@ -105,9 +97,6 @@
               "entity",
               "personal_data"
             ]
-          },
-          "element_id": {
-            "$ref": "#/$defs/element_id"
           },
           "element_label": {
             "$ref": "#/$defs/message"
@@ -133,7 +122,6 @@
           "rule_id",
           "stage",
           "component",
-          "component_version",
           "element_type",
           "element_label",
           "element_path",
@@ -160,15 +148,15 @@
         "stage": {
           "type": "string",
           "enum": [
-            "intake",
-            "text",
-            "classification",
-            "entities",
-            "fields",
-            "personal_data",
-            "rules",
-            "mapping",
-            "assembly"
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
           ]
         },
         "message": {
@@ -263,12 +251,6 @@
         "algorithm",
         "value"
       ]
-    },
-    "element_id": {
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*$",
-      "minLength": 1,
-      "maxLength": 64
     },
     "message": {
       "type": "object",

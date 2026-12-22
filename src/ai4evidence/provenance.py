@@ -5,6 +5,8 @@ refused, so a component that drops positions leads to a rejection, not a failure
 
 from typing import Any
 
+from ai4evidence.stagekit import STAGE_CODES
+
 RULE = "PROV-001"
 MESSAGE = {
     "el": "Το στοιχείο δεν έχει περιοχή σελίδας (προέλευση).",
@@ -55,31 +57,32 @@ def elements(output: dict[str, Any]) -> list[tuple[str, str, dict[str, Any]]]:
 def violations(
     output: dict[str, Any], default_stage: str, versions: dict[str, tuple[str, str]]
 ) -> list[dict[str, Any]]:
-    """PROV-001 violations. `versions` maps stage → (component, version) for elements whose provenance
-    does not name them."""
+    """PROV-001 violations, as the problem report lists them. `versions` maps stage → (component, version)
+    for elements whose provenance does not name them."""
     found = []
     for etype, path, el in elements(output):
         if _ok(el):
             continue
         raw = el.get("provenance")
         prov: dict[str, Any] = raw if isinstance(raw, dict) else {}
-        stage = prov.get("stage") or default_stage
-        comp, ver = versions.get(stage, ("unknown", "unknown"))
-        comp = prov.get("component") or comp
+        named = str(prov.get("stage"))
+        stage = named if named in STAGE_CODES else default_stage
+        stage_comp, ver = versions.get(stage, ("unknown", "unknown"))
+        comp = prov.get("component") or stage_comp
+        if comp == stage_comp and ver != "unknown":
+            comp = f"{comp} {ver}"
         el_label, en_label = LABELS[etype]
         name = el.get("name") or el.get("element_id") or el.get("code") or ""
-        v: dict[str, Any] = {
-            "rule_id": RULE,
-            "stage": stage,
-            "component": comp,
-            "component_version": ver,
-            "element_type": etype,
-            "element_label": {"el": f"{el_label} «{name}»"[:500], "en": f'{en_label} "{name}"'[:500]},
-            "element_path": path,
-            "page": None,
-            "message": dict(MESSAGE),
-        }
-        if el.get("element_id"):
-            v["element_id"] = el["element_id"]
-        found.append(v)
+        found.append(
+            {
+                "rule_id": RULE,
+                "stage": STAGE_CODES[stage],
+                "component": comp,
+                "element_type": etype,
+                "element_label": {"el": f"{el_label} «{name}»"[:500], "en": f'{en_label} "{name}"'[:500]},
+                "element_path": path,
+                "page": None,
+                "message": dict(MESSAGE),
+            }
+        )
     return found
