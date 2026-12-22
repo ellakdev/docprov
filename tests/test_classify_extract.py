@@ -227,3 +227,15 @@ def test_classifier_digest_checked(tmp_path: Path) -> None:
     p.write_bytes(dumps(train(["a b c"] * 2 + ["x y z"] * 2, ["p", "p", "q", "q"])))
     with pytest.raises(Exception, match="digest"):
         Classifier.load(p, "0" * 64)
+
+
+def test_classifier_model_found_without_source_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The release image sets AI4E_HOME to a folder with config but no src/: the model comes from the package."""
+    from ai4evidence.stages import classification as classification_stage
+
+    cfg = yaml.safe_load((paths.config_dir() / "stages" / "classification.yaml").read_text(encoding="utf-8"))
+    monkeypatch.setenv("AI4E_HOME", str(tmp_path))
+    found = classification_stage._model_path(cfg)
+    assert found.is_file() and not found.is_relative_to(tmp_path)
+    Classifier.load(found, cfg["model"].get("sha256"))
+    assert paths.package_file(Path("config/stages/classification.yaml")) is None

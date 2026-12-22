@@ -22,7 +22,12 @@ COMPONENT = "tfidf-logreg"
 
 def _model_path(cfg: dict[str, Any]) -> Path:
     p = Path(cfg["model"]["path"])
-    return p if p.is_absolute() else paths.root() / p
+    if p.is_absolute():
+        return p
+    in_home = paths.root() / p
+    if in_home.exists():
+        return in_home
+    return paths.package_file(p) or in_home
 
 
 def run(ctx: Context) -> dict[str, Any]:

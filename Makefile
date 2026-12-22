@@ -13,7 +13,7 @@ COMMIT_BASE ?=
 FIXTURES_OUT ?= fixtures/generated
 DEMO_OUT ?= reports/demo
 IMAGE ?= ai4evidence:local
-VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml 2>/dev/null)
 SYFT_EXCLUDES := --exclude './fixtures/generated/**' --exclude './build/**' --exclude './reports/**' --exclude './.venv/**'
 PYTEST_ARGS ?=
 
