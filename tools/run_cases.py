@@ -48,6 +48,8 @@ def check_reference(case: str, tmp: Path) -> dict[str, Any]:
         if case in ("a", "b"):
             rules = {v["rule_id"]: v["result"] for v in data["validation"]}
             ok = all(rules.get(k) == v for k, v in exp["expect"]["validation"].items())
+            sources = [p.get("text_source") for p in data["document"]["pages"]]
+            ok = ok and sources == exp["expect"].get("document.pages.text_source", sources)
         else:
             ok = data.get("outcome") == exp["expect"]["outcome"]
     return {"case": case, "exit_code": code, "expected_exit_code": exp["exit_code"], "ok": ok}

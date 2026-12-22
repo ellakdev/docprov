@@ -140,3 +140,20 @@ def test_failure_problem_validates(code: str) -> None:
 )
 def test_repaired_date(text: str, iso: str | None) -> None:
     assert parse_repaired_date(text) == iso
+
+
+def test_output_pages_carry_text_source() -> None:
+    """Every output page says where its text came from: the page's own text layer or OCR (Π1 Annex A)."""
+    from ai4evidence.stages.assembly import output_pages
+
+    src = [{"page": 1, "width": 595.0, "height": 842.0}, {"page": 2, "width": 595.0, "height": 842.0}]
+    text = [{"page": 1, "text_source": "embedded"}, {"page": 2, "text_source": "ocr"}]
+    pages = output_pages(src, text)
+    assert [p["text_source"] for p in pages] == ["text_layer", "ocr"]
+    assert pages[0] == {"page": 1, "width": 595.0, "height": 842.0, "text_source": "text_layer"}
+    import json
+
+    schema = json.loads((paths.schemas_dir() / "ai4evidence-output.schema.0.2.0.json").read_text(encoding="utf-8"))
+    page_schema = schema["properties"]["document"]["properties"]["pages"]["items"]
+    assert "text_source" in page_schema["required"]
+    assert page_schema["properties"]["text_source"]["enum"] == ["text_layer", "ocr", "mixed"]

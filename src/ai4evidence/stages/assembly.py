@@ -140,7 +140,7 @@ def assemble(ctx: Context) -> dict[str, Any]:
         "media_type": src["media_type"],
         "input_media_type": src.get("input_media_type", src["media_type"]),
         "page_count": src["page_count"],
-        "pages": [{"page": p["page"], "width": p["width"], "height": p["height"]} for p in src["pages"]],
+        "pages": output_pages(src["pages"], text["pages"]),
         "languages": sorted({p["language"] for p in text["pages"] if p.get("language")}),
     }
     if sub.get("client_reference"):
@@ -173,6 +173,19 @@ def assemble(ctx: Context) -> dict[str, Any]:
         "personal_data": marks,
         "validation": ctx.layer("validation")["results"],
     }
+
+
+# Text stage source per page -> output value (Π1 Annex A: text_layer, ocr, mixed)
+TEXT_SOURCE = {"embedded": "text_layer", "ocr": "ocr"}
+
+
+def output_pages(source_pages: list[dict[str, Any]], text_pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Pages of the output: size from intake, and whether the text came from the page's text layer or from OCR."""
+    by_page = {p["page"]: TEXT_SOURCE[p["text_source"]] for p in text_pages}
+    return [
+        {"page": p["page"], "width": p["width"], "height": p["height"], "text_source": by_page[p["page"]]}
+        for p in source_pages
+    ]
 
 
 def run(ctx: Context) -> dict[str, Any]:

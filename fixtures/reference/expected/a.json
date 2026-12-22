@@ -6,6 +6,7 @@
  "file": "result.json",
  "expect": {
   "processing.status": "complete",
+  "document.pages.text_source": ["ocr"],
   "document_type.code": "tax_clearance_certificate",
   "document_type.status": "accepted",
   "document_type.standard_mapping.status": "pending",

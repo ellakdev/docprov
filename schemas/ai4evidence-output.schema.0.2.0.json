@@ -52,13 +52,22 @@
               "height": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "text_source": {
+                "type": "string",
+                "enum": [
+                  "text_layer",
+                  "ocr",
+                  "mixed"
+                ]
               }
             },
             "additionalProperties": false,
             "required": [
               "page",
               "width",
-              "height"
+              "height",
+              "text_source"
             ]
           },
           "minItems": 1

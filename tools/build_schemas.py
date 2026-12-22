@@ -25,6 +25,8 @@ STAGES = ["intake", "text", "classification", "entities", "fields", "personal_da
 DOC_TYPE_CODE = {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 64}
 ELEMENT_ID = {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "minLength": 1, "maxLength": 64}
 UUID = {"type": "string", "format": "uuid", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}
+# Where a page's text came from, in the output (Π1 Annex A): its own text layer, OCR, or both
+TEXT_SOURCES = ["text_layer", "ocr", "mixed"]
 ENTITY_TYPES = ["PERSON", "ORGANIZATION", "LOCATION", "DATE", "MONETARY_AMOUNT", "DOCUMENT_NUMBER", "IDENTIFIER"]
 SCHEMES = ["AFM", "AMKA", "ADT", "IBAN", "ADA", "PROTOCOL_NUMBER", "GEMI"]
 PD_CATEGORIES = [
@@ -502,8 +504,9 @@ OUTPUT_BODY = obj(
                             "page": {"type": "integer", "minimum": 1},
                             "width": {"type": "number", "exclusiveMinimum": 0},
                             "height": {"type": "number", "exclusiveMinimum": 0},
+                            "text_source": {"type": "string", "enum": TEXT_SOURCES},
                         },
-                        ["page", "width", "height"],
+                        ["page", "width", "height", "text_source"],
                     ),
                     minItems=1,
                 ),
