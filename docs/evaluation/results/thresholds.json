@@ -818,143 +818,143 @@
    "target_precision": 0.95,
    "target_reached": false,
    "n": 41,
-   "accepted_precision": 0.0,
+   "accepted_precision": 0.9,
    "below_threshold_share": 0.0244,
-   "current_accepted_precision": 0.0,
+   "current_accepted_precision": 0.9,
    "current_below_threshold_share": 0.0244,
    "curve": [
     {
      "t": 0.05,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.1,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.15,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.2,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.25,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.3,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.35,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.4,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.45,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.5,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.55,
      "accepted": 41,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.878,
      "below_threshold_share": 0.0,
      "correct_below_share": 0.0
     },
     {
      "t": 0.6,
      "accepted": 40,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.9,
      "below_threshold_share": 0.0244,
      "correct_below_share": 0.0
     },
     {
      "t": 0.65,
      "accepted": 40,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.9,
      "below_threshold_share": 0.0244,
      "correct_below_share": 0.0
     },
     {
      "t": 0.7,
      "accepted": 40,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.9,
      "below_threshold_share": 0.0244,
      "correct_below_share": 0.0
     },
     {
      "t": 0.75,
      "accepted": 40,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.9,
      "below_threshold_share": 0.0244,
      "correct_below_share": 0.0
     },
     {
      "t": 0.8,
      "accepted": 40,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.9,
      "below_threshold_share": 0.0244,
      "correct_below_share": 0.0
     },
     {
      "t": 0.85,
      "accepted": 39,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.8974,
      "below_threshold_share": 0.0488,
-     "correct_below_share": 0.0
+     "correct_below_share": 0.0244
     },
     {
      "t": 0.9,
      "accepted": 27,
-     "accepted_precision": 0.0,
+     "accepted_precision": 0.8889,
      "below_threshold_share": 0.3415,
-     "correct_below_share": 0.0
+     "correct_below_share": 0.2927
     },
     {
      "t": 0.95,
      "accepted": 0,
      "accepted_precision": null,
      "below_threshold_share": 1.0,
-     "correct_below_share": 0.0
+     "correct_below_share": 0.878
     }
    ]
   },

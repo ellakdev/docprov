@@ -819,7 +819,7 @@ Gate parameters: OCR page confidence minimum 0.7; field thresholds from config/t
 | document_type | 0.7 | 100.0% | 2.4% | 0.45 | 100.0% | 2.4% | 287 | yes (every threshold reaches target lowest proposed) |
 | entities:IDENTIFIER | 0.35 | 91.0% | 0.0% | 0.35 | 91.0% | 0.0% | 609 | no (target not reachable keep current) |
 | entities:DATE | 0.8 | 89.9% | 2.3% | 0.8 | 89.9% | 2.3% | 842 | no (target not reachable keep current) |
-| entities:MONETARY_AMOUNT | 0.7 | 0.0% | 2.4% | 0.7 | 0.0% | 2.4% | 41 | no (target not reachable keep current) |
+| entities:MONETARY_AMOUNT | 0.7 | 90.0% | 2.4% | 0.7 | 90.0% | 2.4% | 41 | no (target not reachable keep current) |
 | entities:DOCUMENT_NUMBER | 0.6 | 60.0% | 2.4% | 0.6 | 60.0% | 2.4% | 210 | no (target not reachable keep current) |
 | entities:ORGANIZATION | 0.6 | 33.6% | 10.5% | 0.8 | 96.9% | 73.8% | 618 | yes (smallest threshold reaching target) |
 | entities:PERSON | 0.6 | 95.4% | 4.8% | 0.6 | 95.4% | 4.8% | 294 | yes (smallest threshold reaching target) |

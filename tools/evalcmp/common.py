@@ -25,6 +25,7 @@ import time
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -266,6 +267,16 @@ def prf(tp: int, fp: int, fn: int) -> tuple[float | None, float | None, float | 
         else (0.0 if p == 0 or r == 0 else None)
     )
     return p, r, f
+
+
+def amount(v: Any) -> Decimal | None:
+    """A monetary amount as a number, whichever way it is written (`250.000,00`, `250,000.00`, `250000.00`)."""
+    if v is None:
+        return None
+    from ai4evidence.normalize import parse_amount
+
+    parsed = parse_amount(str(v))
+    return Decimal(parsed) if parsed is not None else None
 
 
 def norm_value(v: Any) -> str | None:

@@ -95,6 +95,13 @@ def test_gates_fire_in_order_and_cut_time():
     assert layouts.d2_seconds(_pipe(), ["GATE-S3-NOT-NEEDED"]) == 13.0
 
 
+def test_amounts_compare_as_numbers_whatever_their_format():
+    """Labels keep amounts as printed (Greek format); the pipeline gives decimal strings."""
+    assert C.amount("250.000,00") == C.amount("250000.00") == C.amount("250,000.00")
+    assert C.amount("250.000,00") != C.amount("25.000,00")
+    assert C.amount(None) is None and C.amount("no amount") is None
+
+
 def test_threshold_rule_picks_smallest_threshold_reaching_target():
     items = [{"confidence": c / 100, "correct": c >= 50} for c in range(0, 100)]
     p = thresholds.propose("fields", items, 0.6, 0.95)

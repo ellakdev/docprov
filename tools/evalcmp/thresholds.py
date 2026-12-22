@@ -69,8 +69,13 @@ def entity_items(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
                 for g in golds
                 if g["type"] == e["type"] and g["page"] == reg[0]["page"] and C.iou(g["bbox"], reg[0]["bbox"]) >= 0.5
             ]
-            val = C.norm_value(e.get("normalized_value"))
-            ok = any(val in {C.norm_value(g.get("normalized")), C.norm_value(g["value"])} for g in want)
+            if e["type"] == "MONETARY_AMOUNT":
+                # Labels keep the printed form (250.000,00), the pipeline a decimal string (250000.00): compare numbers
+                num = C.amount(e.get("normalized_value"))
+                ok = num is not None and any(num in {C.amount(g.get("normalized")), C.amount(g["value"])} for g in want)
+            else:
+                val = C.norm_value(e.get("normalized_value"))
+                ok = any(val in {C.norm_value(g.get("normalized")), C.norm_value(g["value"])} for g in want)
             out[e["type"]].append({"confidence": e.get("confidence") or 0.0, "correct": ok})
     return out
 
