@@ -6,7 +6,7 @@
 - Deciders: Paris Kasidiaris
 
 ## Context
-Π2.1 must run on a CPU-only Linux machine from a clean clone with one command. Development happens on
+The Π2 software must run on a CPU-only Linux machine from a clean clone with one command. Development happens on
 macOS, including an Intel iMac (2017, macOS 13). PyTorch publishes no macOS x86_64 wheels after 2.2.2, and
 Docling depends on PyTorch, so the stack cannot run natively there. Docker Desktop supports only the
 current and two previous macOS releases, which excludes Ventura; Colima runs on macOS 13 and Intel.

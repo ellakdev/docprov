@@ -19,7 +19,7 @@ the delivery list.
 - Product tests live in `tests/` and are committed.
 
 ## Consequences
-`git log --oneline` maps to Π2.1 deliverables.
+`git log --oneline` maps to the parts of the Π2 software.
 
 ## Alternatives considered
 - Granular commits — harder to review against deliverables.
