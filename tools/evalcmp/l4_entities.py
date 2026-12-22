@@ -19,7 +19,7 @@ CAP = "L4"
 NAME = "l4_entities"
 IOU_STRICT = 0.5
 
-# GLiNER label → entity type (Π1.1 Annex A types)
+# GLiNER label → entity type (Π1 Annex A types)
 GLINER_LABELS = {
     "person": "PERSON",
     "organization": "ORGANIZATION",

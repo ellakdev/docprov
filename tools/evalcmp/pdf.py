@@ -149,7 +149,7 @@ def export(md: Path, out: Path) -> None:
         rightMargin=15 * mm,
         topMargin=14 * mm,
         bottomMargin=14 * mm,
-        title="AI4Evidence interim evaluation and validation report (Π2.2)",
+        title="AI4Evidence interim evaluation and validation report (Π2)",
         author="AI4Evidence",
         invariant=1,
     )
@@ -157,7 +157,7 @@ def export(md: Path, out: Path) -> None:
     def footer(canvas: Any, d: Any) -> None:
         canvas.saveState()
         canvas.setFont(reg, 7)
-        canvas.drawRightString(page[0] - 15 * mm, 8 * mm, f"Π2.2 interim evaluation report · page {d.page}")
+        canvas.drawRightString(page[0] - 15 * mm, 8 * mm, f"Π2 interim evaluation report · page {d.page}")
         canvas.restoreState()
 
     out.parent.mkdir(parents=True, exist_ok=True)

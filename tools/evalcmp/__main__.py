@@ -68,7 +68,7 @@ def cmd_pdf(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m tools.evalcmp", description="Comparative evaluation (Π2.2).")
+    ap = argparse.ArgumentParser(prog="python -m tools.evalcmp", description="Comparative evaluation.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run the comparison and write one JSON result per capability")
     r.add_argument("--out", default=str(C.REPO / "reports" / "eval-compare"))

@@ -273,7 +273,7 @@ def run(out_dir: Path, quick: bool = False) -> dict[str, Any]:
             {
                 "metric": m,
                 "reason": "The synthetic set has no table-structure annotations (cells, spans); table "
-                "annotation is part of the annotation work deferred to Π3.2.",
+                "annotation is part of the annotation work deferred to Π3.",
             }
             for m in ("table_structure_similarity", "cell_precision", "cell_recall")
         ],

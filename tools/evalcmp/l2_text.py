@@ -451,7 +451,7 @@ def run(out_dir: Path, quick: bool = False) -> dict[str, Any]:
         "candidates": cands,
         "metrics": metrics,
         "strata_not_applicable": {
-            "layout": "Σ1 runs first in every layout (Π1.1 §3.8); its output does not depend on the layout."
+            "layout": "Σ1 runs first in every layout (Π1 §3.8); its output does not depend on the layout."
         },
         "not_measured_metrics": [
             {

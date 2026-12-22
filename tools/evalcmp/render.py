@@ -21,6 +21,29 @@ CAPS = [
 EXTRA_KEYS = {"field": "Field", "entity_type": "Entity type", "category": "Category", "rule_id": "Rule"}
 STRATA = ("language", "level", "text_source", "layout")
 COUNT_METRICS = {"missed", "tables_detected"}
+# Notes printed under a capability's whole-split results table
+TABLE_NOTES = {
+    "Λ4": "Note: `normalized_value_accuracy` counts a match as correct when the predicted normalised value or the "
+    "predicted printed text equals the label's normalised or printed value (`tools/evalcmp/l4_entities.py`). "
+    "A value the recogniser printed correctly but did not normalise therefore still counts as correct.",
+}
+# Simplifications relative to Π1, one line of justification each
+SIMPLIFICATIONS = [
+    "Only layout Δ1 is implemented: it runs every stage, so the whole pipeline could be delivered and measured "
+    "first; Δ2 is simulated on Δ1's outputs and Δ3 is not built (section 6).",
+    "No public documents (level 1): no public set of the five document types was available; the `realism` "
+    "stratum stands in for it (section 3).",
+    "Text is measured per document, not per page: the glossAPI baseline returns one Markdown file per "
+    "document, so a per-page comparison against it is not possible (section 5.2).",
+    "No table metric: the synthetic set has no table-structure annotations (cells, spans); table annotation is "
+    "part of the annotation work deferred to Π3 (section 5.3).",
+    "No consistency rule: the rules engine supports cross-field checks, but the catalogue ships validity and "
+    "completeness rules only, since most field templates are still drafts (section 5.5).",
+    "Two fields are mapped: only `tax_id` and `legal_name` have a reviewed mapping to Core Business; the "
+    "others have no matching property or wait for verified vocabulary versions (section 5.8).",
+    "Four field templates are drafts: only the tax clearance template follows a published field list; the "
+    "other four are drafted from document layouts and await confirmation.",
+]
 PLAIN_METRICS = {"region_iou_mean"}
 
 
@@ -188,6 +211,8 @@ def capability_section(res: dict[str, Any], sym: str, primary: list[str], num: i
     if res.get("single_candidate_reason"):
         parts.append(f"\nOnly one candidate: {res['single_candidate_reason']}\n")
     parts.append("\n**Results (whole split).**\n\n" + overall_table(res))
+    if sym in TABLE_NOTES:
+        parts.append(f"\n{TABLE_NOTES[sym]}")
     parts.append("\n**Results by stratum.**\n\n" + strata_table(res, primary))
     for key in EXTRA_KEYS:
         parts.append(extra_table(res, key, primary + (["normalized_value_accuracy"] if key == "entity_type" else [])))
@@ -258,7 +283,7 @@ def layouts_section(res: dict[str, Any]) -> str:
     gp = res.get("gate_parameters", {})
     return "\n".join(
         [
-            "Π1.1 §3.1 describes three layouts: Δ1 sequential, Δ2 with gates between stages (§3.8) and Δ3 routed. "
+            "Π1 §3.1 describes three layouts: Δ1 sequential, Δ2 with gates between stages (§3.8) and Δ3 routed. "
             "The shipped pipeline is Δ1. Δ2 is simulated on Δ1's stage outputs and timings, so its quality can "
             "only be equal or lower; what it changes is time per document and how many documents go to human "
             "review early.\n",
@@ -297,7 +322,7 @@ def thresholds_section(th: dict[str, Any]) -> str:
     notes = "".join(f"- {n}\n" for n in th.get("notes", []))
     return "\n".join(
         [
-            "Π1.1 §1.3 and §6 leave the threshold values open and require them to be set on the development split "
+            "Π1 §1.3 and §6 leave the threshold values open and require them to be set on the development split "
             f"only (§6.2, §6.5). The sweep uses {len(th['document_ids'])} development documents and never reads the "
             f"test split. Grid: {rule['grid']}. Rule: {rule['choice']}, with at least {rule['min_accepted']} accepted "
             f"elements. Target accepted precision: {targets}. For the document type no value below "
@@ -318,9 +343,9 @@ def thresholds_section(th: dict[str, Any]) -> str:
                 rows,
             ),
             "\n" + notes,
-            "The proposed values are a starting point for the Committee: the target precision per kind is a policy "
-            "choice (how much below-threshold review is acceptable for how much accepted precision), not a "
-            "measurement.\n",
+            "For Π2 the values already in `config/thresholds.yaml` apply; the proposed values are examined in Π3. "
+            "The target precision per kind is a policy choice (how much below-threshold review is acceptable for "
+            "how much accepted precision), not a measurement.\n",
         ]
     )
 
@@ -363,11 +388,11 @@ def real_section(real: dict[str, Any]) -> str:
     prows = [[k, v] for k, v in sorted(real.get("problems", {}).items())]
     return "\n".join(
         [
-            f"Level 3 is represented by a private set of {real['documents']} real documents of the contractor's own "
-            "company (certificates and declarations issued to it, plus unrelated company documents expected as "
-            "`unknown`). The eKEP set of real documents has not been provided. The documents and every output stay "
-            "outside the repository; this section reports counts only. There are no labels for these documents, "
-            "so only classification (type known from how the set is organised) and pipeline health are scored. "
+            f"Level 3 is represented by a private set of {real['documents']} real documents: certificates and "
+            "declarations of the five types, plus unrelated documents expected as `unknown`. The documents and "
+            "every output stay outside the repository; this section reports counts only. There are no labels "
+            "for these documents, so only classification (type known from how the set is organised) and pipeline "
+            "health are scored. "
             "Synthetic scores overstate quality on real documents; both are reported for that reason.\n",
             "**Pipeline health per expected type.**\n\n"
             + table(["Expected type"] + [k.replace("_", " ") for k in keys], rows),
@@ -447,8 +472,8 @@ def dataset_section(R: dict[str, dict[str, Any]]) -> str:
             "never values); it is reported as a separate stratum. **Level 2 (synthetic)** is the project's generated "
             "set: `synthetic-core` (the five types, Greek and English, digital and scanned), `synthetic-edge` "
             "(rotations, low resolution, images, mixed and multi-page documents), `synthetic-reference` (the four "
-            "reference cases) and `unrelated` documents expected as `unknown`. **Level 3 (real)** has not been "
-            "provided by eKEP; a private stand-in is used for counts only (section 8).\n",
+            "reference cases) and `unrelated` documents expected as `unknown`. **Level 3 (real documents)** is outside "
+            "the scope of Π2; a small private set is used for counts only (section 8).\n",
             f"The set is frozen by its lock file and split into development and test documents before any "
             f"measurement; {comp['invalid_excluded']} deliberately invalid files are excluded from scoring (they test "
             "rejection, not extraction). Models and thresholds are fitted on the development split only; every "
@@ -469,9 +494,9 @@ def render_text(R: dict[str, dict[str, Any]]) -> str:
         "<!-- SPDX-License-Identifier: CC-BY-4.0 -->",
         # REUSE-IgnoreEnd
         "<!-- Generated by `make eval-report` from docs/evaluation/results/*.json. Do not edit by hand. -->\n",
-        "# AI4Evidence: interim evaluation and validation report (Π2.2)\n",
+        "# AI4Evidence: interim evaluation and validation report (Π2)\n",
         "Pilot 7 of Govtech4all. Interim report on the comparative evaluation of open-source components for "
-        "capabilities Λ1–Λ8, with the selection of the components used in the software of Π2.1."
+        "capabilities Λ1–Λ8, with the selection of the components used in the software of Π2."
         + (" **Quick run: a few documents per group; figures are not representative.**" if quick else "")
         + "\n",
         "## 1. Summary\n",
@@ -485,11 +510,12 @@ def render_text(R: dict[str, dict[str, Any]]) -> str:
         "element kind are derived from the development split (section 7). Real documents: section 8.\n",
         "## 2. Scope and status quo\n",
         "This report measures the status quo. The evaluation method, metrics, candidates and layouts come from "
-        "Π1.1 version 3, which is a draft not yet accepted by the Committee; if the accepted version changes "
-        "them, the measurements are repeated in the final evaluation (Π3.3). The components measured are those "
-        "of the software delivered as Π2.1, at the version recorded in section 4.3.\n",
+        "Π1; the final evaluation follows in Π3. The components measured are those of the software delivered "
+        "in Π2, at the version recorded in section 4.3.\n",
+        "### 2.1 Simplifications relative to Π1\n",
+        "".join(f"- {x}\n" for x in SIMPLIFICATIONS),
         "Out of scope here and deferred: human annotation (guidelines, annotation tool, double annotation and "
-        "agreement) is deferred to Π3.2, so every gold standard in this report is derived from the generator's "
+        "agreement) is deferred to Π3, so every gold standard in this report is derived from the generator's "
         "labels. Λ8 mapping correctness is deferred until the contracting authority provides the reference "
         "mapping table; only Λ8 coverage is measured. GPU timings are not measured: the work runs on CPU only, "
         "so every time in this report is CPU time on the hardware in section 4.3.\n",
@@ -540,15 +566,15 @@ def limitations(R: dict[str, dict[str, Any]]) -> str:
         "Gold standards are derived from generator labels: the Λ2 reference is the text layer of each scanned "
         "document's digital twin; Λ4 and Λ6 gold covers labelled template fields only, so correct detections "
         "of unlabelled values count as errors and precision is a lower bound.",
-        "Human annotation (guidelines, tool, double annotation and agreement) is deferred to Π3.2, together with "
+        "Human annotation (guidelines, tool, double annotation and agreement) is deferred to Π3, together with "
         "table-structure annotation for Λ3 cell metrics.",
         "Λ8 mapping correctness is deferred until the reference mapping table is provided; only coverage is measured.",
         "GPU timings are not measured (CPU only). Times were measured with several documents processed in "
         "parallel on a 4-core machine, so absolute seconds are higher than on an idle machine; candidates are "
         "comparable with each other.",
         "Layout Δ2 is simulated on Δ1 outputs; Δ3 is not built (section 6).",
-        "Proposed thresholds are not applied to the configuration; the Committee sets them. Final measurements "
-        "on the accepted plan, with human-annotated data, follow in Π3.3.",
+        "Proposed thresholds are not applied: for Π2 the values in `config/thresholds.yaml` apply, and the "
+        "proposals are examined in Π3. Final measurements with human-annotated data follow in Π3.",
     ]
     nm = []
     for _, name, sym, _ in CAPS:

@@ -5,7 +5,7 @@ For each rule and document, the expected result is derived from the labels (the 
 expiry date against the reference date, the presence of the template's required fields). The shipped rule
 engine is then run twice: with gold input (fields built from the labels) and with the pipeline's own Σ4
 output. The first isolates errors of the rule itself; the difference to the second is error carried over from
-earlier stages (Π1.1 Γ.2). Controlled cases add a positive and a negative input per check type.
+earlier stages (Π1 Γ.2). Controlled cases add a positive and a negative input per check type.
 
 Only one rule engine exists (Annex Β.5 lists no alternative evaluator); the comparison is between input
 sources, and the rule engine is the single candidate.
@@ -174,7 +174,7 @@ def run(out_dir: Path, quick: bool = False) -> dict[str, Any]:
                 component="ai4evidence + python-stdnum + jsonschema",
                 selected=True,
                 coverage="Rules are data (config/rules.yaml, schema-validated); inconclusive on missing or "
-                "below-threshold input (Π1.1 §6.4).",
+                "below-threshold input (Π1 §6.4).",
             ),
         ],
         "single_candidate_reason": (

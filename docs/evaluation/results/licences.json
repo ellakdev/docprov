@@ -93,10 +93,23 @@
    "source": "package metadata"
   },
   {
-   "id": "docling-models",
-   "component": "Docling layout (heron) and TableFormer weights",
+   "id": "docling-layout-heron",
+   "component": "Docling layout (heron) weights",
    "capabilities": [
     "L2",
+    "L3"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "model card, docling-project/docling-layout-heron"
+  },
+  {
+   "id": "docling-tableformer",
+   "component": "Docling TableFormer weights",
+   "capabilities": [
     "L3"
    ],
    "licences": {

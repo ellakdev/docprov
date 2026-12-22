@@ -196,6 +196,7 @@ def run(out_dir: Path, quick: bool = False) -> dict[str, Any]:
         "notes": [
             "Entity and personal-data precision are lower bounds (labels cover template fields only).",
             "Document-type confidences are out-of-fold (5 folds) over the classifier's dev training rows.",
-            "Proposed values are not applied to config/thresholds.yaml; they are for the Committee to set.",
+            "Proposed values are not applied: for Π2 the values in config/thresholds.yaml apply; "
+            "they are examined in Π3.",
         ],
     }

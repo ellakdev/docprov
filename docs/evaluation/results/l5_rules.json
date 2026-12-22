@@ -78,7 +78,7 @@
     "code": "EUPL-1.2 AND LGPL-2.1-or-later",
     "weights": "none"
    },
-   "coverage": "Rules are data (config/rules.yaml, schema-validated); inconclusive on missing or below-threshold input (Π1.1 §6.4).",
+   "coverage": "Rules are data (config/rules.yaml, schema-validated); inconclusive on missing or below-threshold input (Π1 §6.4).",
    "selected": true
   }
  ],

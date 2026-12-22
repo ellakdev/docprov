@@ -6702,15 +6702,15 @@
  "not_measured_metrics": [
   {
    "metric": "table_structure_similarity",
-   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3."
   },
   {
    "metric": "cell_precision",
-   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3."
   },
   {
    "metric": "cell_recall",
-   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3.2."
+   "reason": "The synthetic set has no table-structure annotations (cells, spans); table annotation is part of the annotation work deferred to Π3."
   }
  ],
  "selection": {
