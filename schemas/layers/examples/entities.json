@@ -1,0 +1,60 @@
+{
+ "entities": [
+  {
+   "element_id": "e-afm-1",
+   "type": "IDENTIFIER",
+   "scheme": "AFM",
+   "text": "998877666",
+   "normalized_value": "998877666",
+   "confidence": 0.99,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       180.0,
+       200.1,
+       232.5,
+       211.0
+      ],
+      "text_span": {
+       "start": 8,
+       "end": 17
+      }
+     }
+    ]
+   }
+  },
+  {
+   "element_id": "e-date-1",
+   "type": "DATE",
+   "text": "17/12/2026",
+   "normalized_value": "2026-12-17",
+   "confidence": 0.95,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       180.0,
+       230.0,
+       235.0,
+       241.0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "meta": {
+  "stage": "entities",
+  "component": "rules",
+  "version": "0.2.0"
+ }
+}

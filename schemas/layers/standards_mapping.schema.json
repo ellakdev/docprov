@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai4evidence:schema:layer:standards_mapping",
+  "title": "Layer standards_mapping (mapping stage): vocabulary terms per element",
+  "type": "object",
+  "properties": {
+    "document_type": {
+      "$ref": "#/$defs/standard_mapping"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element_ref": {
+            "$ref": "#/$defs/element_id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "standard_mapping": {
+            "$ref": "#/$defs/standard_mapping"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "element_ref",
+          "standard_mapping"
+        ]
+      }
+    },
+    "meta": {
+      "$ref": "#/$defs/component_info"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "document_type",
+    "elements"
+  ],
+  "$defs": {
+    "component_info": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "text",
+            "classification",
+            "entities",
+            "fields",
+            "personal_data",
+            "rules",
+            "mapping",
+            "assembly",
+            "stub"
+          ]
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_revisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "component",
+        "version"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "vocabulary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vocabulary_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "term_uri": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "match_type": {
+          "type": "string",
+          "enum": [
+            "exactMatch",
+            "closeMatch",
+            "broadMatch",
+            "narrowMatch",
+            "relatedMatch"
+          ]
+        },
+        "mapping_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "vocabulary",
+        "vocabulary_version",
+        "term_uri",
+        "match_type",
+        "mapping_ref"
+      ]
+    },
+    "standard_mapping": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "mapped",
+            "no_match",
+            "not_applicable",
+            "pending"
+          ]
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "const": "mapped"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mappings"
+        ],
+        "properties": {
+          "mappings": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  }
+}

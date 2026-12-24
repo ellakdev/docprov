@@ -1,0 +1,3022 @@
+{
+ "document_id": "7798878e-980e-4497-938e-265b364d8f19",
+ "job_id": "3842219e-8799-4655-b924-9017e05c47d1",
+ "submission": {
+  "reference_date": "2026-12-17",
+  "client_reference": null
+ },
+ "layers": {
+  "source": {
+   "document_id": "7798878e-980e-4497-938e-265b364d8f19",
+   "digest": {
+    "algorithm": "sha256",
+    "value": "e68f8595a1e02c14ac238786359db898892e408564867cbe703200b8a0ac0c33"
+   },
+   "media_type": "application/pdf",
+   "input_media_type": "application/pdf",
+   "size_bytes": 50598,
+   "encrypted": false,
+   "page_count": 1,
+   "pages": [
+    {
+     "page": 1,
+     "width": 595.28,
+     "height": 841.89,
+     "rotation": 0
+    }
+   ],
+   "meta": {
+    "stage": "intake",
+    "component": "intake",
+    "version": "0.2.0"
+   }
+  },
+  "text": {
+   "pages": [
+    {
+     "page": 1,
+     "width": 595.28,
+     "height": 841.89,
+     "text_source": "embedded",
+     "ocr_confidence": null,
+     "quality": {
+      "chars": 476,
+      "chars_per_kpt2": 0.9498,
+      "greek_share": 0.7332,
+      "latin_share": 0.084,
+      "letter_share": 0.8172,
+      "digit_share": 0.1345,
+      "garbage_share": 0.0,
+      "mojibake_share": 0.0,
+      "glossapi": true
+     },
+     "language": "el",
+     "text": "ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ\nΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ\nΔ.Ο.Υ. Α' ΠΕΙΡΑΙΑ\nΑΠΟΔΕΙΚΤΙΚΟ ΕΝΗΜΕΡΟΤΗΤΑΣ\n(άρθρο 12 ν. 4174/2013)\nΑριθμός 68648791/2026\nΗμερομηνία έκδοσης 13/12/2026\nΑ.Φ.Μ. 423947441\nΕπωνυμία ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.\nΔιεύθυνση ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ\nΣκοπός Κάθε νόμιμη χρήση\nΒεβαιώνεται ότι ο ανωτέρω φορολογούμενος δεν έχει ληξιπρόθεσμες οφειλές προς τη Φορολογική\nΔιοίκηση.\nΙσχύει έως 13/02/2027\nΚωδικός επαλήθευσης E5E764B81AB34BD1\nΣΥΝΘΕΤΙΚΗ\nΣΦΡΑΓΙΔΑ\nTEST\n1\nΣΥΝΘΕΤΙΚΟ ΕΓΓΡΑΦΟ ΔΟΚΙΜΩΝ · SYNTHETIC TEST DOCUMENT · ΔΕΝ ΙΣΧΥΕΙ / NOT VALID\n",
+     "words": [
+      {
+       "id": "w1-1",
+       "text": "ΕΛΛΗΝΙΚΗ",
+       "bbox": [
+        58.92,
+        70.71,
+        115.92,
+        78.0
+       ],
+       "confidence": null,
+       "span": {
+        "start": 0,
+        "end": 8
+       },
+       "line": "l1-1"
+      },
+      {
+       "id": "w1-2",
+       "text": "ΔΗΜΟΚΡΑΤΙΑ",
+       "bbox": [
+        120.36,
+        70.58,
+        195.87,
+        78.13
+       ],
+       "confidence": null,
+       "span": {
+        "start": 9,
+        "end": 19
+       },
+       "line": "l1-1"
+      },
+      {
+       "id": "w1-3",
+       "text": "ΑΝΕΞΑΡΤΗΤΗ",
+       "bbox": [
+        58.07,
+        87.44,
+        117.45,
+        94.0
+       ],
+       "confidence": null,
+       "span": {
+        "start": 20,
+        "end": 30
+       },
+       "line": "l1-2"
+      },
+      {
+       "id": "w1-4",
+       "text": "ΑΡΧΗ",
+       "bbox": [
+        121.25,
+        87.44,
+        144.81,
+        94.0
+       ],
+       "confidence": null,
+       "span": {
+        "start": 31,
+        "end": 35
+       },
+       "line": "l1-2"
+      },
+      {
+       "id": "w1-5",
+       "text": "ΔΗΜΟΣΙΩΝ",
+       "bbox": [
+        148.61,
+        87.32,
+        197.35,
+        94.12
+       ],
+       "confidence": null,
+       "span": {
+        "start": 36,
+        "end": 44
+       },
+       "line": "l1-2"
+      },
+      {
+       "id": "w1-6",
+       "text": "ΕΣΟΔΩΝ",
+       "bbox": [
+        201.96,
+        87.32,
+        238.41,
+        94.12
+       ],
+       "confidence": null,
+       "span": {
+        "start": 45,
+        "end": 51
+       },
+       "line": "l1-2"
+      },
+      {
+       "id": "w1-7",
+       "text": "Δ.Ο.Υ.",
+       "bbox": [
+        58.07,
+        101.72,
+        84.32,
+        108.52
+       ],
+       "confidence": null,
+       "span": {
+        "start": 52,
+        "end": 58
+       },
+       "line": "l1-3"
+      },
+      {
+       "id": "w1-8",
+       "text": "Α'",
+       "bbox": [
+        88.21,
+        101.84,
+        95.91,
+        108.4
+       ],
+       "confidence": null,
+       "span": {
+        "start": 59,
+        "end": 61
+       },
+       "line": "l1-3"
+      },
+      {
+       "id": "w1-9",
+       "text": "ΠΕΙΡΑΙΑ",
+       "bbox": [
+        100.5,
+        101.84,
+        135.01,
+        108.4
+       ],
+       "confidence": null,
+       "span": {
+        "start": 62,
+        "end": 69
+       },
+       "line": "l1-3"
+      },
+      {
+       "id": "w1-10",
+       "text": "ΑΠΟΔΕΙΚΤΙΚΟ",
+       "bbox": [
+        193.49,
+        130.73,
+        285.69,
+        139.79
+       ],
+       "confidence": null,
+       "span": {
+        "start": 70,
+        "end": 81
+       },
+       "line": "l1-4"
+      },
+      {
+       "id": "w1-11",
+       "text": "ΕΝΗΜΕΡΟΤΗΤΑΣ",
+       "bbox": [
+        291.57,
+        130.73,
+        400.85,
+        139.79
+       ],
+       "confidence": null,
+       "span": {
+        "start": 82,
+        "end": 94
+       },
+       "line": "l1-4"
+      },
+      {
+       "id": "w1-12",
+       "text": "(άρθρο",
+       "bbox": [
+        242.33,
+        151.63,
+        272.92,
+        160.7
+       ],
+       "confidence": null,
+       "span": {
+        "start": 95,
+        "end": 101
+       },
+       "line": "l1-5"
+      },
+      {
+       "id": "w1-13",
+       "text": "12",
+       "bbox": [
+        277.25,
+        152.16,
+        286.81,
+        158.83
+       ],
+       "confidence": null,
+       "span": {
+        "start": 102,
+        "end": 104
+       },
+       "line": "l1-5"
+      },
+      {
+       "id": "w1-14",
+       "text": "ν.",
+       "bbox": [
+        290.89,
+        153.91,
+        297.48,
+        158.83
+       ],
+       "confidence": null,
+       "span": {
+        "start": 105,
+        "end": 107
+       },
+       "line": "l1-5"
+      },
+      {
+       "id": "w1-15",
+       "text": "4174/2013)",
+       "bbox": [
+        301.73,
+        152.0,
+        352.84,
+        160.01
+       ],
+       "confidence": null,
+       "span": {
+        "start": 108,
+        "end": 118
+       },
+       "line": "l1-5"
+      },
+      {
+       "id": "w1-16",
+       "text": "Αριθμός",
+       "bbox": [
+        58.07,
+        179.5,
+        94.02,
+        188.58
+       ],
+       "confidence": null,
+       "span": {
+        "start": 119,
+        "end": 126
+       },
+       "line": "l1-6"
+      },
+      {
+       "id": "w1-17",
+       "text": "68648791/2026",
+       "bbox": [
+        226.63,
+        180.02,
+        297.14,
+        187.53
+       ],
+       "confidence": null,
+       "span": {
+        "start": 127,
+        "end": 140
+       },
+       "line": "l1-6"
+      },
+      {
+       "id": "w1-18",
+       "text": "Ημερομηνία",
+       "bbox": [
+        58.88,
+        196.33,
+        111.53,
+        205.4
+       ],
+       "confidence": null,
+       "span": {
+        "start": 141,
+        "end": 151
+       },
+       "line": "l1-7"
+      },
+      {
+       "id": "w1-19",
+       "text": "έκδοσης",
+       "bbox": [
+        115.4,
+        196.33,
+        151.76,
+        205.41
+       ],
+       "confidence": null,
+       "span": {
+        "start": 152,
+        "end": 159
+       },
+       "line": "l1-7"
+      },
+      {
+       "id": "w1-20",
+       "text": "13/12/2026",
+       "bbox": [
+        226.99,
+        196.86,
+        277.27,
+        204.36
+       ],
+       "confidence": null,
+       "span": {
+        "start": 160,
+        "end": 170
+       },
+       "line": "l1-7"
+      },
+      {
+       "id": "w1-21",
+       "text": "Α.Φ.Μ.",
+       "bbox": [
+        58.07,
+        213.81,
+        86.59,
+        220.37
+       ],
+       "confidence": null,
+       "span": {
+        "start": 171,
+        "end": 177
+       },
+       "line": "l1-8"
+      },
+      {
+       "id": "w1-22",
+       "text": "423947441",
+       "bbox": [
+        226.44,
+        213.69,
+        276.69,
+        220.48
+       ],
+       "confidence": null,
+       "span": {
+        "start": 178,
+        "end": 187
+       },
+       "line": "l1-8"
+      },
+      {
+       "id": "w1-23",
+       "text": "Επωνυμία",
+       "bbox": [
+        58.88,
+        230.0,
+        101.12,
+        239.06
+       ],
+       "confidence": null,
+       "span": {
+        "start": 188,
+        "end": 196
+       },
+       "line": "l1-9"
+      },
+      {
+       "id": "w1-24",
+       "text": "ΠΗΓΑΣΟΣ",
+       "bbox": [
+        226.88,
+        230.52,
+        268.56,
+        237.32
+       ],
+       "confidence": null,
+       "span": {
+        "start": 197,
+        "end": 204
+       },
+       "line": "l1-9"
+      },
+      {
+       "id": "w1-25",
+       "text": "ΣΥΜΒΟΥΛΕΥΤΙΚΗ",
+       "bbox": [
+        272.86,
+        230.52,
+        346.9,
+        237.32
+       ],
+       "confidence": null,
+       "span": {
+        "start": 205,
+        "end": 218
+       },
+       "line": "l1-9"
+      },
+      {
+       "id": "w1-26",
+       "text": "Ο.Ε.",
+       "bbox": [
+        351.13,
+        230.52,
+        368.13,
+        237.32
+       ],
+       "confidence": null,
+       "span": {
+        "start": 219,
+        "end": 223
+       },
+       "line": "l1-9"
+      },
+      {
+       "id": "w1-27",
+       "text": "Διεύθυνση",
+       "bbox": [
+        58.07,
+        246.83,
+        103.62,
+        255.9
+       ],
+       "confidence": null,
+       "span": {
+        "start": 224,
+        "end": 233
+       },
+       "line": "l1-10"
+      },
+      {
+       "id": "w1-28",
+       "text": "ΚΟΡΊΝΘΟΥ",
+       "bbox": [
+        226.88,
+        246.83,
+        274.49,
+        254.15
+       ],
+       "confidence": null,
+       "span": {
+        "start": 234,
+        "end": 242
+       },
+       "line": "l1-10"
+      },
+      {
+       "id": "w1-29",
+       "text": "21,",
+       "bbox": [
+        277.98,
+        247.36,
+        290.75,
+        255.07
+       ],
+       "confidence": null,
+       "span": {
+        "start": 243,
+        "end": 246
+       },
+       "line": "l1-10"
+      },
+      {
+       "id": "w1-30",
+       "text": "10523",
+       "bbox": [
+        295.46,
+        247.36,
+        322.37,
+        254.15
+       ],
+       "confidence": null,
+       "span": {
+        "start": 247,
+        "end": 252
+       },
+       "line": "l1-10"
+      },
+      {
+       "id": "w1-31",
+       "text": "ΑΘΗΝΑ",
+       "bbox": [
+        326.02,
+        247.36,
+        358.76,
+        254.15
+       ],
+       "confidence": null,
+       "span": {
+        "start": 253,
+        "end": 258
+       },
+       "line": "l1-10"
+      },
+      {
+       "id": "w1-32",
+       "text": "Σκοπός",
+       "bbox": [
+        58.88,
+        263.67,
+        89.79,
+        272.75
+       ],
+       "confidence": null,
+       "span": {
+        "start": 259,
+        "end": 265
+       },
+       "line": "l1-11"
+      },
+      {
+       "id": "w1-33",
+       "text": "Κάθε",
+       "bbox": [
+        226.88,
+        263.67,
+        247.58,
+        270.98
+       ],
+       "confidence": null,
+       "span": {
+        "start": 266,
+        "end": 270
+       },
+       "line": "l1-11"
+      },
+      {
+       "id": "w1-34",
+       "text": "νόμιμη",
+       "bbox": [
+        251.36,
+        263.67,
+        280.99,
+        272.73
+       ],
+       "confidence": null,
+       "span": {
+        "start": 271,
+        "end": 277
+       },
+       "line": "l1-11"
+      },
+      {
+       "id": "w1-35",
+       "text": "χρήση",
+       "bbox": [
+        284.86,
+        263.67,
+        311.83,
+        272.73
+       ],
+       "confidence": null,
+       "span": {
+        "start": 278,
+        "end": 283
+       },
+       "line": "l1-11"
+      },
+      {
+       "id": "w1-36",
+       "text": "Βεβαιώνεται",
+       "bbox": [
+        58.88,
+        290.6,
+        115.25,
+        299.66
+       ],
+       "confidence": null,
+       "span": {
+        "start": 284,
+        "end": 295
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-37",
+       "text": "ότι",
+       "bbox": [
+        118.9,
+        290.6,
+        132.06,
+        297.92
+       ],
+       "confidence": null,
+       "span": {
+        "start": 296,
+        "end": 299
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-38",
+       "text": "ο",
+       "bbox": [
+        135.71,
+        292.76,
+        140.23,
+        297.92
+       ],
+       "confidence": null,
+       "span": {
+        "start": 300,
+        "end": 301
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-39",
+       "text": "ανωτέρω",
+       "bbox": [
+        144.07,
+        290.6,
+        184.96,
+        299.66
+       ],
+       "confidence": null,
+       "span": {
+        "start": 302,
+        "end": 309
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-40",
+       "text": "φορολογούμενος",
+       "bbox": [
+        188.92,
+        290.6,
+        263.4,
+        299.68
+       ],
+       "confidence": null,
+       "span": {
+        "start": 310,
+        "end": 324
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-41",
+       "text": "δεν",
+       "bbox": [
+        267.63,
+        291.12,
+        282.1,
+        297.92
+       ],
+       "confidence": null,
+       "span": {
+        "start": 325,
+        "end": 328
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-42",
+       "text": "έχει",
+       "bbox": [
+        285.95,
+        290.6,
+        303.02,
+        299.66
+       ],
+       "confidence": null,
+       "span": {
+        "start": 329,
+        "end": 333
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-43",
+       "text": "ληξιπρόθεσμες",
+       "bbox": [
+        306.44,
+        290.6,
+        372.9,
+        299.68
+       ],
+       "confidence": null,
+       "span": {
+        "start": 334,
+        "end": 347
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-44",
+       "text": "οφειλές",
+       "bbox": [
+        377.13,
+        290.6,
+        410.54,
+        299.68
+       ],
+       "confidence": null,
+       "span": {
+        "start": 348,
+        "end": 355
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-45",
+       "text": "προς",
+       "bbox": [
+        414.6,
+        292.76,
+        435.29,
+        299.68
+       ],
+       "confidence": null,
+       "span": {
+        "start": 356,
+        "end": 360
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-46",
+       "text": "τη",
+       "bbox": [
+        439.46,
+        292.76,
+        449.38,
+        299.66
+       ],
+       "confidence": null,
+       "span": {
+        "start": 361,
+        "end": 363
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-47",
+       "text": "Φορολογική",
+       "bbox": [
+        453.5,
+        290.6,
+        506.2,
+        299.66
+       ],
+       "confidence": null,
+       "span": {
+        "start": 364,
+        "end": 374
+       },
+       "line": "l1-12"
+      },
+      {
+       "id": "w1-48",
+       "text": "Διοίκηση.",
+       "bbox": [
+        58.07,
+        303.65,
+        100.02,
+        312.71
+       ],
+       "confidence": null,
+       "span": {
+        "start": 375,
+        "end": 384
+       },
+       "line": "l1-13"
+      },
+      {
+       "id": "w1-49",
+       "text": "Ισχύει",
+       "bbox": [
+        58.88,
+        325.12,
+        84.33,
+        334.18
+       ],
+       "confidence": null,
+       "span": {
+        "start": 385,
+        "end": 391
+       },
+       "line": "l1-14"
+      },
+      {
+       "id": "w1-50",
+       "text": "έως",
+       "bbox": [
+        88.08,
+        325.12,
+        104.28,
+        334.2
+       ],
+       "confidence": null,
+       "span": {
+        "start": 392,
+        "end": 395
+       },
+       "line": "l1-14"
+      },
+      {
+       "id": "w1-51",
+       "text": "13/02/2027",
+       "bbox": [
+        227.02,
+        325.64,
+        281.9,
+        333.14
+       ],
+       "confidence": null,
+       "span": {
+        "start": 396,
+        "end": 406
+       },
+       "line": "l1-14"
+      },
+      {
+       "id": "w1-52",
+       "text": "Κωδικός",
+       "bbox": [
+        58.88,
+        341.95,
+        95.16,
+        351.03
+       ],
+       "confidence": null,
+       "span": {
+        "start": 407,
+        "end": 414
+       },
+       "line": "l1-15"
+      },
+      {
+       "id": "w1-53",
+       "text": "επαλήθευσης",
+       "bbox": [
+        99.48,
+        341.95,
+        157.47,
+        351.03
+       ],
+       "confidence": null,
+       "span": {
+        "start": 415,
+        "end": 426
+       },
+       "line": "l1-15"
+      },
+      {
+       "id": "w1-54",
+       "text": "E5E764B81AB34BD1",
+       "bbox": [
+        226.88,
+        342.47,
+        319.65,
+        349.27
+       ],
+       "confidence": null,
+       "span": {
+        "start": 427,
+        "end": 443
+       },
+       "line": "l1-15"
+      },
+      {
+       "id": "w1-55",
+       "text": "ΣΥΝΘΕΤΙΚΗ",
+       "bbox": [
+        431.69,
+        395.53,
+        464.83,
+        400.06
+       ],
+       "confidence": null,
+       "span": {
+        "start": 444,
+        "end": 453
+       },
+       "line": "l1-16"
+      },
+      {
+       "id": "w1-56",
+       "text": "ΣΦΡΑΓΙΔΑ",
+       "bbox": [
+        434.08,
+        403.61,
+        462.99,
+        407.98
+       ],
+       "confidence": null,
+       "span": {
+        "start": 454,
+        "end": 462
+       },
+       "line": "l1-17"
+      },
+      {
+       "id": "w1-57",
+       "text": "TEST",
+       "bbox": [
+        440.8,
+        411.53,
+        455.74,
+        416.06
+       ],
+       "confidence": null,
+       "span": {
+        "start": 463,
+        "end": 467
+       },
+       "line": "l1-18"
+      },
+      {
+       "id": "w1-58",
+       "text": "1",
+       "bbox": [
+        534.86,
+        797.15,
+        537.68,
+        801.89
+       ],
+       "confidence": null,
+       "span": {
+        "start": 468,
+        "end": 469
+       },
+       "line": "l1-19"
+      },
+      {
+       "id": "w1-59",
+       "text": "ΣΥΝΘΕΤΙΚΟ",
+       "bbox": [
+        154.56,
+        809.07,
+        190.95,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 470,
+        "end": 479
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-60",
+       "text": "ΕΓΓΡΑΦΟ",
+       "bbox": [
+        194.01,
+        809.07,
+        222.95,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 480,
+        "end": 487
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-61",
+       "text": "ΔΟΚΙΜΩΝ",
+       "bbox": [
+        225.43,
+        809.07,
+        255.9,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 488,
+        "end": 495
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-62",
+       "text": "·",
+       "bbox": [
+        259.29,
+        811.23,
+        259.96,
+        812.04
+       ],
+       "confidence": null,
+       "span": {
+        "start": 496,
+        "end": 497
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-63",
+       "text": "SYNTHETIC",
+       "bbox": [
+        263.15,
+        809.07,
+        298.68,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 498,
+        "end": 507
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-64",
+       "text": "TEST",
+       "bbox": [
+        301.07,
+        809.07,
+        317.27,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 508,
+        "end": 512
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-65",
+       "text": "DOCUMENT",
+       "bbox": [
+        319.94,
+        809.07,
+        357.27,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 513,
+        "end": 521
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-66",
+       "text": "·",
+       "bbox": [
+        360.0,
+        811.23,
+        360.67,
+        812.04
+       ],
+       "confidence": null,
+       "span": {
+        "start": 522,
+        "end": 523
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-67",
+       "text": "ΔΕΝ",
+       "bbox": [
+        363.47,
+        809.15,
+        376.19,
+        813.89
+       ],
+       "confidence": null,
+       "span": {
+        "start": 524,
+        "end": 527
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-68",
+       "text": "ΙΣΧΥΕΙ",
+       "bbox": [
+        379.53,
+        809.15,
+        398.7,
+        813.89
+       ],
+       "confidence": null,
+       "span": {
+        "start": 528,
+        "end": 534
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-69",
+       "text": "/",
+       "bbox": [
+        401.39,
+        809.15,
+        403.59,
+        814.49
+       ],
+       "confidence": null,
+       "span": {
+        "start": 535,
+        "end": 536
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-70",
+       "text": "NOT",
+       "bbox": [
+        406.28,
+        809.07,
+        419.61,
+        813.97
+       ],
+       "confidence": null,
+       "span": {
+        "start": 537,
+        "end": 540
+       },
+       "line": "l1-20"
+      },
+      {
+       "id": "w1-71",
+       "text": "VALID",
+       "bbox": [
+        421.69,
+        809.15,
+        440.69,
+        813.89
+       ],
+       "confidence": null,
+       "span": {
+        "start": 541,
+        "end": 546
+       },
+       "line": "l1-20"
+      }
+     ],
+     "lines": [
+      {
+       "id": "l1-1",
+       "bbox": [
+        58.92,
+        70.58,
+        195.87,
+        78.13
+       ],
+       "word_ids": [
+        "w1-1",
+        "w1-2"
+       ],
+       "block": "b1-1"
+      },
+      {
+       "id": "l1-2",
+       "bbox": [
+        58.07,
+        87.32,
+        238.41,
+        94.12
+       ],
+       "word_ids": [
+        "w1-3",
+        "w1-4",
+        "w1-5",
+        "w1-6"
+       ],
+       "block": "b1-1"
+      },
+      {
+       "id": "l1-3",
+       "bbox": [
+        58.07,
+        101.72,
+        135.01,
+        108.52
+       ],
+       "word_ids": [
+        "w1-7",
+        "w1-8",
+        "w1-9"
+       ],
+       "block": "b1-1"
+      },
+      {
+       "id": "l1-4",
+       "bbox": [
+        193.49,
+        130.73,
+        400.85,
+        139.79
+       ],
+       "word_ids": [
+        "w1-10",
+        "w1-11"
+       ],
+       "block": "b1-2"
+      },
+      {
+       "id": "l1-5",
+       "bbox": [
+        242.33,
+        151.63,
+        352.84,
+        160.7
+       ],
+       "word_ids": [
+        "w1-12",
+        "w1-13",
+        "w1-14",
+        "w1-15"
+       ],
+       "block": "b1-3"
+      },
+      {
+       "id": "l1-6",
+       "bbox": [
+        58.07,
+        179.5,
+        297.14,
+        188.58
+       ],
+       "word_ids": [
+        "w1-16",
+        "w1-17"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-7",
+       "bbox": [
+        58.88,
+        196.33,
+        277.27,
+        205.41
+       ],
+       "word_ids": [
+        "w1-18",
+        "w1-19",
+        "w1-20"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-8",
+       "bbox": [
+        58.07,
+        213.69,
+        276.69,
+        220.48
+       ],
+       "word_ids": [
+        "w1-21",
+        "w1-22"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-9",
+       "bbox": [
+        58.88,
+        230.0,
+        368.13,
+        239.06
+       ],
+       "word_ids": [
+        "w1-23",
+        "w1-24",
+        "w1-25",
+        "w1-26"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-10",
+       "bbox": [
+        58.07,
+        246.83,
+        358.76,
+        255.9
+       ],
+       "word_ids": [
+        "w1-27",
+        "w1-28",
+        "w1-29",
+        "w1-30",
+        "w1-31"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-11",
+       "bbox": [
+        58.88,
+        263.67,
+        311.83,
+        272.75
+       ],
+       "word_ids": [
+        "w1-32",
+        "w1-33",
+        "w1-34",
+        "w1-35"
+       ],
+       "block": "b1-4"
+      },
+      {
+       "id": "l1-12",
+       "bbox": [
+        58.88,
+        290.6,
+        506.2,
+        299.68
+       ],
+       "word_ids": [
+        "w1-36",
+        "w1-37",
+        "w1-38",
+        "w1-39",
+        "w1-40",
+        "w1-41",
+        "w1-42",
+        "w1-43",
+        "w1-44",
+        "w1-45",
+        "w1-46",
+        "w1-47"
+       ],
+       "block": "b1-5"
+      },
+      {
+       "id": "l1-13",
+       "bbox": [
+        58.07,
+        303.65,
+        100.02,
+        312.71
+       ],
+       "word_ids": [
+        "w1-48"
+       ],
+       "block": "b1-5"
+      },
+      {
+       "id": "l1-14",
+       "bbox": [
+        58.88,
+        325.12,
+        281.9,
+        334.2
+       ],
+       "word_ids": [
+        "w1-49",
+        "w1-50",
+        "w1-51"
+       ],
+       "block": "b1-6"
+      },
+      {
+       "id": "l1-15",
+       "bbox": [
+        58.88,
+        341.95,
+        319.65,
+        351.03
+       ],
+       "word_ids": [
+        "w1-52",
+        "w1-53",
+        "w1-54"
+       ],
+       "block": "b1-6"
+      },
+      {
+       "id": "l1-16",
+       "bbox": [
+        431.69,
+        395.53,
+        464.83,
+        400.06
+       ],
+       "word_ids": [
+        "w1-55"
+       ],
+       "block": "b1-7"
+      },
+      {
+       "id": "l1-17",
+       "bbox": [
+        434.08,
+        403.61,
+        462.99,
+        407.98
+       ],
+       "word_ids": [
+        "w1-56"
+       ],
+       "block": "b1-7"
+      },
+      {
+       "id": "l1-18",
+       "bbox": [
+        440.8,
+        411.53,
+        455.74,
+        416.06
+       ],
+       "word_ids": [
+        "w1-57"
+       ],
+       "block": "b1-7"
+      },
+      {
+       "id": "l1-19",
+       "bbox": [
+        534.86,
+        797.15,
+        537.68,
+        801.89
+       ],
+       "word_ids": [
+        "w1-58"
+       ],
+       "block": "b1-8"
+      },
+      {
+       "id": "l1-20",
+       "bbox": [
+        154.56,
+        809.07,
+        440.69,
+        814.49
+       ],
+       "word_ids": [
+        "w1-59",
+        "w1-60",
+        "w1-61",
+        "w1-62",
+        "w1-63",
+        "w1-64",
+        "w1-65",
+        "w1-66",
+        "w1-67",
+        "w1-68",
+        "w1-69",
+        "w1-70",
+        "w1-71"
+       ],
+       "block": "b1-9"
+      }
+     ],
+     "blocks": [
+      {
+       "id": "b1-1",
+       "bbox": [
+        58.07,
+        70.58,
+        238.41,
+        108.52
+       ],
+       "line_ids": [
+        "l1-1",
+        "l1-2",
+        "l1-3"
+       ]
+      },
+      {
+       "id": "b1-2",
+       "bbox": [
+        193.49,
+        130.73,
+        400.85,
+        139.79
+       ],
+       "line_ids": [
+        "l1-4"
+       ]
+      },
+      {
+       "id": "b1-3",
+       "bbox": [
+        242.33,
+        151.63,
+        352.84,
+        160.7
+       ],
+       "line_ids": [
+        "l1-5"
+       ]
+      },
+      {
+       "id": "b1-4",
+       "bbox": [
+        58.07,
+        179.5,
+        368.13,
+        272.75
+       ],
+       "line_ids": [
+        "l1-6",
+        "l1-7",
+        "l1-8",
+        "l1-9",
+        "l1-10",
+        "l1-11"
+       ]
+      },
+      {
+       "id": "b1-5",
+       "bbox": [
+        58.07,
+        290.6,
+        506.2,
+        312.71
+       ],
+       "line_ids": [
+        "l1-12",
+        "l1-13"
+       ]
+      },
+      {
+       "id": "b1-6",
+       "bbox": [
+        58.88,
+        325.12,
+        319.65,
+        351.03
+       ],
+       "line_ids": [
+        "l1-14",
+        "l1-15"
+       ]
+      },
+      {
+       "id": "b1-7",
+       "bbox": [
+        431.69,
+        395.53,
+        464.83,
+        416.06
+       ],
+       "line_ids": [
+        "l1-16",
+        "l1-17",
+        "l1-18"
+       ]
+      },
+      {
+       "id": "b1-8",
+       "bbox": [
+        534.86,
+        797.15,
+        537.68,
+        801.89
+       ],
+       "line_ids": [
+        "l1-19"
+       ]
+      },
+      {
+       "id": "b1-9",
+       "bbox": [
+        154.56,
+        809.07,
+        440.69,
+        814.49
+       ],
+       "line_ids": [
+        "l1-20"
+       ]
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "stage": "text",
+    "component": "pdfium",
+    "version": "0.2.0",
+    "model_revisions": {
+     "docling_layout_heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+     "docling_tableformer": "fc0f2d45e2218ea24bce5045f58a389aed16dc23"
+    }
+   }
+  },
+  "layout": {
+   "tables": [
+    {
+     "id": "t1",
+     "page": 1,
+     "bbox": [
+      52.58,
+      176.03,
+      542.91,
+      278.46
+     ],
+     "row_count": 6,
+     "column_count": 2,
+     "cells": [
+      {
+       "row": 0,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "bbox": [
+        56.08,
+        178.79,
+        94.93,
+        190.29
+       ],
+       "text": "Αριθμός",
+       "word_ids": [
+        "w1-16"
+       ]
+      },
+      {
+       "row": 0,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "bbox": [
+        225.44,
+        178.93,
+        299.78,
+        190.08
+       ],
+       "text": "68648791/2026",
+       "word_ids": [
+        "w1-17"
+       ]
+      },
+      {
+       "row": 1,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        55.47,
+        196.02,
+        153.84,
+        207.29
+       ],
+       "text": "Ημερομηνία έκδοσης",
+       "word_ids": [
+        "w1-18",
+        "w1-19"
+       ]
+      },
+      {
+       "row": 1,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        225.18,
+        195.99,
+        278.39,
+        207.3
+       ],
+       "text": "13/12/2026",
+       "word_ids": [
+        "w1-20"
+       ]
+      },
+      {
+       "row": 2,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        56.32,
+        212.69,
+        88.39,
+        223.54
+       ],
+       "text": "Α.Φ.Μ.",
+       "word_ids": [
+        "w1-21"
+       ]
+      },
+      {
+       "row": 2,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        224.84,
+        212.72,
+        279.41,
+        223.93
+       ],
+       "text": "423947441",
+       "word_ids": [
+        "w1-22"
+       ]
+      },
+      {
+       "row": 3,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        55.92,
+        229.52,
+        102.29,
+        240.6
+       ],
+       "text": "Επωνυμία",
+       "word_ids": [
+        "w1-23"
+       ]
+      },
+      {
+       "row": 3,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        220.63,
+        229.69,
+        367.59,
+        240.8
+       ],
+       "text": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+       "word_ids": [
+        "w1-24",
+        "w1-25",
+        "w1-26"
+       ]
+      },
+      {
+       "row": 4,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        55.97,
+        246.63,
+        105.4,
+        257.83
+       ],
+       "text": "Διεύθυνση",
+       "word_ids": [
+        "w1-27"
+       ]
+      },
+      {
+       "row": 4,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        222.09,
+        246.62,
+        358.65,
+        257.8
+       ],
+       "text": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+       "word_ids": [
+        "w1-28",
+        "w1-29",
+        "w1-30",
+        "w1-31"
+       ]
+      },
+      {
+       "row": 5,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        55.65,
+        263.73,
+        91.15,
+        274.88
+       ],
+       "text": "Σκοπός",
+       "word_ids": [
+        "w1-32"
+       ]
+      },
+      {
+       "row": 5,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        222.92,
+        263.45,
+        310.76,
+        274.86
+       ],
+       "text": "Κάθε νόμιμη χρήση",
+       "word_ids": [
+        "w1-33",
+        "w1-34",
+        "w1-35"
+       ]
+      }
+     ],
+     "component": "docling-2.159.1"
+    },
+    {
+     "id": "t2",
+     "page": 1,
+     "bbox": [
+      53.22,
+      321.41,
+      543.29,
+      356.9
+     ],
+     "row_count": 2,
+     "column_count": 2,
+     "cells": [
+      {
+       "row": 0,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "bbox": [
+        54.39,
+        323.93,
+        106.08,
+        335.76
+       ],
+       "text": "Ισχύει έως",
+       "word_ids": [
+        "w1-49",
+        "w1-50"
+       ]
+      },
+      {
+       "row": 0,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "bbox": [
+        223.29,
+        323.96,
+        281.54,
+        335.49
+       ],
+       "text": "13/02/2027",
+       "word_ids": [
+        "w1-51"
+       ]
+      },
+      {
+       "row": 1,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        56.32,
+        340.37,
+        160.31,
+        352.28
+       ],
+       "text": "Κωδικός επαλήθευσης",
+       "word_ids": [
+        "w1-52",
+        "w1-53"
+       ]
+      },
+      {
+       "row": 1,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "bbox": [
+        222.33,
+        340.67,
+        319.08,
+        352.25
+       ],
+       "text": "E5E764B81AB34BD1",
+       "word_ids": [
+        "w1-54"
+       ]
+      }
+     ],
+     "component": "docling-2.159.1"
+    }
+   ],
+   "meta": {
+    "stage": "text",
+    "component": "docling",
+    "version": "2.159.1",
+    "model_revisions": {
+     "docling_layout_heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+     "docling_tableformer": "fc0f2d45e2218ea24bce5045f58a389aed16dc23"
+    }
+   }
+  },
+  "classification": {
+   "code": "tax_clearance_certificate",
+   "confidence": 0.9785,
+   "status": "accepted",
+   "alternatives": [
+    {
+     "code": "social_security_clearance_certificate",
+     "confidence": 0.0073
+    },
+    {
+     "code": "gemi_general_certificate",
+     "confidence": 0.0042
+    }
+   ],
+   "pages": [
+    1
+   ],
+   "provenance": {
+    "stage": "classification",
+    "component": "tfidf-logreg",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       0.0,
+       0.0,
+       595.28,
+       791.89
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "stage": "classification",
+    "component": "tfidf-logreg",
+    "version": "0.2.0",
+    "model_revisions": {
+     "doc-type-classifier": "sha256:440aa9be55f244c52007b3352381d6288df0b7f313158ecbb2c9f2160308afd5"
+    }
+   }
+  },
+  "entities": {
+   "entities": [
+    {
+     "element_id": "e-1",
+     "type": "ORGANIZATION",
+     "text": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
+     "normalized_value": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
+     "confidence": 0.75,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules-header",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         58.07,
+         87.32,
+         238.41,
+         94.12
+        ],
+        "text_span": {
+         "start": 20,
+         "end": 51
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-2",
+     "type": "ORGANIZATION",
+     "text": "Δ.Ο.Υ. Α' ΠΕΙΡΑΙΑ",
+     "normalized_value": "Δ.Ο.Υ. Α' ΠΕΙΡΑΙΑ",
+     "confidence": 0.75,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules-header",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         58.07,
+         101.72,
+         135.01,
+         108.52
+        ],
+        "text_span": {
+         "start": 52,
+         "end": 69
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-3",
+     "type": "DOCUMENT_NUMBER",
+     "scheme": "PROTOCOL_NUMBER",
+     "text": "68648791/2026",
+     "normalized_value": "68648791/2026",
+     "confidence": 0.85,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules-label",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.63,
+         180.02,
+         297.14,
+         187.53
+        ],
+        "text_span": {
+         "start": 127,
+         "end": 140
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-4",
+     "type": "DATE",
+     "text": "13/12/2026",
+     "normalized_value": "2026-12-13",
+     "confidence": 0.95,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.99,
+         196.86,
+         277.27,
+         204.36
+        ],
+        "text_span": {
+         "start": 160,
+         "end": 170
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-5",
+     "type": "IDENTIFIER",
+     "scheme": "AFM",
+     "text": "423947441",
+     "normalized_value": "423947441",
+     "confidence": 0.98,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.44,
+         213.69,
+         276.69,
+         220.48
+        ],
+        "text_span": {
+         "start": 178,
+         "end": 187
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-6",
+     "type": "ORGANIZATION",
+     "text": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+     "normalized_value": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+     "confidence": 0.85,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules-label",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         230.52,
+         368.13,
+         237.32
+        ],
+        "text_span": {
+         "start": 197,
+         "end": 223
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-7",
+     "type": "LOCATION",
+     "text": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+     "normalized_value": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+     "confidence": 0.85,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules-label",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         246.83,
+         358.76,
+         255.07
+        ],
+        "text_span": {
+         "start": 234,
+         "end": 258
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "e-8",
+     "type": "DATE",
+     "text": "13/02/2027",
+     "normalized_value": "2027-02-13",
+     "confidence": 0.95,
+     "status": "accepted",
+     "provenance": {
+      "stage": "entities",
+      "component": "rules",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         227.02,
+         325.64,
+         281.9,
+         333.14
+        ],
+        "text_span": {
+         "start": 396,
+         "end": 406
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    }
+   ],
+   "meta": {
+    "stage": "entities",
+    "component": "rules",
+    "version": "0.2.0"
+   }
+  },
+  "fields_tables": {
+   "document_type": "tax_clearance_certificate",
+   "fields": [
+    {
+     "element_id": "f-tax-id",
+     "name": "tax_id",
+     "value_type": "identifier",
+     "value": "423947441",
+     "normalized_value": "423947441",
+     "required": true,
+     "confidence": 0.98,
+     "status": "accepted",
+     "entity_refs": [
+      "e-5"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.44,
+         213.69,
+         276.69,
+         220.48
+        ],
+        "text_span": {
+         "start": 178,
+         "end": 187
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-5"
+      ]
+     }
+    },
+    {
+     "element_id": "f-legal-name",
+     "name": "legal_name",
+     "value_type": "string",
+     "value": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+     "normalized_value": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+     "required": true,
+     "confidence": 0.85,
+     "status": "accepted",
+     "entity_refs": [
+      "e-6"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         230.52,
+         368.13,
+         237.32
+        ],
+        "text_span": {
+         "start": 197,
+         "end": 223
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-6"
+      ]
+     }
+    },
+    {
+     "element_id": "f-issue-date",
+     "name": "issue_date",
+     "value_type": "date",
+     "value": "13/12/2026",
+     "normalized_value": "2026-12-13",
+     "required": true,
+     "confidence": 0.95,
+     "status": "accepted",
+     "entity_refs": [
+      "e-4"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.99,
+         196.86,
+         277.27,
+         204.36
+        ],
+        "text_span": {
+         "start": 160,
+         "end": 170
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-4"
+      ]
+     }
+    },
+    {
+     "element_id": "f-valid-until",
+     "name": "valid_until",
+     "value_type": "date",
+     "value": "13/02/2027",
+     "normalized_value": "2027-02-13",
+     "required": true,
+     "confidence": 0.95,
+     "status": "accepted",
+     "entity_refs": [
+      "e-8"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         227.02,
+         325.64,
+         281.9,
+         333.14
+        ],
+        "text_span": {
+         "start": 396,
+         "end": 406
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-8"
+      ]
+     }
+    },
+    {
+     "element_id": "f-issuing-authority",
+     "name": "issuing_authority",
+     "value_type": "string",
+     "value": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
+     "normalized_value": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
+     "required": false,
+     "confidence": 0.675,
+     "status": "accepted",
+     "entity_refs": [
+      "e-1"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         58.07,
+         87.32,
+         238.41,
+         94.12
+        ],
+        "text_span": {
+         "start": 20,
+         "end": 51
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-1"
+      ]
+     }
+    },
+    {
+     "element_id": "f-certificate-number",
+     "name": "certificate_number",
+     "value_type": "identifier",
+     "value": "68648791/2026",
+     "normalized_value": "68648791/2026",
+     "required": false,
+     "confidence": 0.85,
+     "status": "accepted",
+     "entity_refs": [
+      "e-3"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.63,
+         180.02,
+         297.14,
+         187.53
+        ],
+        "text_span": {
+         "start": 127,
+         "end": 140
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-3"
+      ]
+     }
+    },
+    {
+     "element_id": "f-address",
+     "name": "address",
+     "value_type": "string",
+     "value": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+     "normalized_value": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+     "required": false,
+     "confidence": 0.85,
+     "status": "accepted",
+     "entity_refs": [
+      "e-7"
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         246.83,
+         358.76,
+         255.07
+        ],
+        "text_span": {
+         "start": 234,
+         "end": 258
+        }
+       }
+      ],
+      "basis": "derived",
+      "derived_from": [
+       "e-7"
+      ]
+     }
+    },
+    {
+     "element_id": "f-purpose",
+     "name": "purpose",
+     "value_type": "string",
+     "value": "Κάθε νόμιμη χρήση",
+     "normalized_value": "Κάθε νόμιμη χρήση",
+     "required": false,
+     "confidence": 0.8,
+     "status": "accepted",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         263.67,
+         311.83,
+         272.73
+        ],
+        "text_span": {
+         "start": 266,
+         "end": 283
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "f-verification-code",
+     "name": "verification_code",
+     "value_type": "identifier",
+     "value": "E5E764B81AB34BD1",
+     "normalized_value": "E5E764B81AB34BD1",
+     "required": false,
+     "confidence": 0.8,
+     "status": "accepted",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         226.88,
+         342.47,
+         319.65,
+         349.27
+        ],
+        "text_span": {
+         "start": 427,
+         "end": 443
+        }
+       }
+      ],
+      "basis": "extracted"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "element_id": "t-1",
+     "row_count": 6,
+     "column_count": 2,
+     "cells": [
+      {
+       "element_id": "t-1-c0-0",
+       "row": 0,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "text": "Αριθμός",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           56.08,
+           178.79,
+           94.93,
+           190.29
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c0-1",
+       "row": 0,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "text": "68648791/2026",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           225.44,
+           178.93,
+           299.78,
+           190.08
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c1-0",
+       "row": 1,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Ημερομηνία έκδοσης",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           55.47,
+           196.02,
+           153.84,
+           207.29
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c1-1",
+       "row": 1,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "13/12/2026",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           225.18,
+           195.99,
+           278.39,
+           207.3
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c2-0",
+       "row": 2,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Α.Φ.Μ.",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           56.32,
+           212.69,
+           88.39,
+           223.54
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c2-1",
+       "row": 2,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "423947441",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           224.84,
+           212.72,
+           279.41,
+           223.93
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c3-0",
+       "row": 3,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Επωνυμία",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           55.92,
+           229.52,
+           102.29,
+           240.6
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c3-1",
+       "row": 3,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "ΠΗΓΑΣΟΣ ΣΥΜΒΟΥΛΕΥΤΙΚΗ Ο.Ε.",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           220.63,
+           229.69,
+           367.59,
+           240.8
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c4-0",
+       "row": 4,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Διεύθυνση",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           55.97,
+           246.63,
+           105.4,
+           257.83
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c4-1",
+       "row": 4,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "ΚΟΡΊΝΘΟΥ 21, 10523 ΑΘΗΝΑ",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           222.09,
+           246.62,
+           358.65,
+           257.8
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c5-0",
+       "row": 5,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Σκοπός",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           55.65,
+           263.73,
+           91.15,
+           274.88
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-1-c5-1",
+       "row": 5,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Κάθε νόμιμη χρήση",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           222.92,
+           263.45,
+           310.76,
+           274.86
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      }
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "docling-2.159.1",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         52.58,
+         176.03,
+         542.91,
+         278.46
+        ]
+       }
+      ],
+      "basis": "extracted"
+     }
+    },
+    {
+     "element_id": "t-2",
+     "row_count": 2,
+     "column_count": 2,
+     "cells": [
+      {
+       "element_id": "t-2-c0-0",
+       "row": 0,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "text": "Ισχύει έως",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           54.39,
+           323.93,
+           106.08,
+           335.76
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-2-c0-1",
+       "row": 0,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": true,
+       "text": "13/02/2027",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           223.29,
+           323.96,
+           281.54,
+           335.49
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-2-c1-0",
+       "row": 1,
+       "column": 0,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "Κωδικός επαλήθευσης",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           56.32,
+           340.37,
+           160.31,
+           352.28
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      },
+      {
+       "element_id": "t-2-c1-1",
+       "row": 1,
+       "column": 1,
+       "row_span": 1,
+       "column_span": 1,
+       "is_header": false,
+       "text": "E5E764B81AB34BD1",
+       "provenance": {
+        "stage": "fields",
+        "component": "docling-2.159.1",
+        "regions": [
+         {
+          "page": 1,
+          "bbox": [
+           222.33,
+           340.67,
+           319.08,
+           352.25
+          ]
+         }
+        ],
+        "basis": "extracted"
+       }
+      }
+     ],
+     "provenance": {
+      "stage": "fields",
+      "component": "docling-2.159.1",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         53.22,
+         321.41,
+         543.29,
+         356.9
+        ]
+       }
+      ],
+      "basis": "extracted"
+     }
+    }
+   ],
+   "meta": {
+    "stage": "fields",
+    "component": "template",
+    "version": "0.2.0",
+    "model_revisions": {
+     "template": "tax_clearance_certificate@0.1.0"
+    }
+   }
+  },
+  "personal_data": {
+   "marks": [],
+   "meta": {
+    "stage": "personal_data",
+    "component": "personal-data",
+    "version": "0.2.0"
+   }
+  }
+ }
+}

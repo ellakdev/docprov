@@ -1,0 +1,1060 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai4evidence:schema:output:0.2.0",
+  "title": "AI4Evidence output 0.2.0",
+  "description": "Labelled, traceable data from one supporting document. Every element carries provenance with at least one page region. No file name is stored anywhere.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "application/pdf"
+          ]
+        },
+        "input_media_type": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/tiff"
+          ]
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "text_source": {
+                "type": "string",
+                "enum": [
+                  "text_layer",
+                  "ocr",
+                  "mixed"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "page",
+              "width",
+              "height",
+              "text_source"
+            ]
+          },
+          "minItems": 1
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          }
+        },
+        "client_reference": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "supersedes": {
+          "$ref": "#/$defs/uuid"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "digest",
+        "media_type",
+        "page_count",
+        "pages"
+      ]
+    },
+    "processing": {
+      "type": "object",
+      "properties": {
+        "pipeline_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arrangement": {
+          "type": "string",
+          "enum": [
+            "sequential",
+            "gated",
+            "routed"
+          ]
+        },
+        "config_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "job_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "reference_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "const": "complete"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "intake",
+                  "text",
+                  "classification",
+                  "entities",
+                  "fields",
+                  "personal_data",
+                  "rules",
+                  "mapping",
+                  "assembly"
+                ]
+              },
+              "component": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "artifact_digest": {
+                "type": "string",
+                "pattern": "^(sha256:[0-9a-f]{64}|unknown)$",
+                "description": "digest of the image or artifact bundle that ran the component"
+              },
+              "model_revisions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "component",
+              "version",
+              "artifact_digest"
+            ]
+          },
+          "minItems": 1
+        },
+        "stage_runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "intake",
+                  "text",
+                  "classification",
+                  "entities",
+                  "fields",
+                  "personal_data",
+                  "rules",
+                  "mapping",
+                  "assembly"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "executed",
+                  "skipped",
+                  "escalated"
+                ]
+              },
+              "reason_code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]*$"
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "outcome"
+            ],
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "executed"
+                }
+              }
+            },
+            "then": {},
+            "else": {
+              "required": [
+                "reason_code"
+              ]
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]*$"
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "intake",
+                  "text",
+                  "classification",
+                  "entities",
+                  "fields",
+                  "personal_data",
+                  "rules",
+                  "mapping",
+                  "assembly"
+                ]
+              },
+              "message": {
+                "$ref": "#/$defs/message"
+              },
+              "element_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/element_id"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]*$"
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "intake",
+                  "text",
+                  "classification",
+                  "entities",
+                  "fields",
+                  "personal_data",
+                  "rules",
+                  "mapping",
+                  "assembly"
+                ]
+              },
+              "message": {
+                "$ref": "#/$defs/message"
+              },
+              "element_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/element_id"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pipeline_version",
+        "arrangement",
+        "config_digest",
+        "started_at",
+        "completed_at",
+        "status",
+        "components"
+      ]
+    },
+    "document_type": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "maxLength": 64
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "maxLength": 64
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidence"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "confidence"
+            ]
+          },
+          "maxItems": 3
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "standard_mapping": {
+          "$ref": "#/$defs/standard_mapping"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "confidence",
+        "status",
+        "provenance"
+      ]
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "personal_data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/personal_data_mark"
+      }
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validation_result"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document",
+    "processing",
+    "document_type",
+    "fields",
+    "tables",
+    "entities",
+    "personal_data",
+    "validation"
+  ],
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x0, y0, x1, y1] in PDF points, origin at the top-left of the page"
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "$ref": "#/$defs/element_id"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column_span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "is_header": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "row",
+        "column",
+        "row_span",
+        "column_span",
+        "is_header",
+        "text",
+        "provenance"
+      ],
+      "dependentRequired": {
+        "confidence": [
+          "status"
+        ]
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "digest": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32,128}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "$ref": "#/$defs/element_id"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "PERSON",
+            "ORGANIZATION",
+            "LOCATION",
+            "DATE",
+            "MONETARY_AMOUNT",
+            "DOCUMENT_NUMBER",
+            "IDENTIFIER"
+          ]
+        },
+        "scheme": {
+          "type": "string",
+          "enum": [
+            "AFM",
+            "AMKA",
+            "ADT",
+            "IBAN",
+            "ADA",
+            "PROTOCOL_NUMBER",
+            "GEMI"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "normalized_value": {
+          "$ref": "#/$defs/field_value"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "standard_mapping": {
+          "$ref": "#/$defs/standard_mapping"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "type",
+        "text",
+        "confidence",
+        "status",
+        "provenance"
+      ],
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "DOCUMENT_NUMBER",
+              "IDENTIFIER"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "scheme"
+        ]
+      }
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "$ref": "#/$defs/element_id"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.\\[\\]]*$",
+          "maxLength": 128
+        },
+        "value_type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "date",
+            "monetary_amount",
+            "identifier"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/field_value"
+        },
+        "normalized_value": {
+          "$ref": "#/$defs/field_value"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "entity_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          }
+        },
+        "standard_mapping": {
+          "$ref": "#/$defs/standard_mapping"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "name",
+        "value_type",
+        "value",
+        "provenance"
+      ],
+      "dependentRequired": {
+        "confidence": [
+          "status"
+        ]
+      }
+    },
+    "field_value": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "vocabulary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vocabulary_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "term_uri": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "match_type": {
+          "type": "string",
+          "enum": [
+            "exactMatch",
+            "closeMatch",
+            "broadMatch",
+            "narrowMatch",
+            "relatedMatch"
+          ]
+        },
+        "mapping_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "vocabulary",
+        "vocabulary_version",
+        "term_uri",
+        "match_type",
+        "mapping_ref"
+      ]
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "el": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "el",
+        "en"
+      ]
+    },
+    "personal_data_mark": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "$ref": "#/$defs/element_id"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "name",
+            "national_identifier",
+            "tax_identifier",
+            "social_security_number",
+            "contact",
+            "address",
+            "financial_account",
+            "date_of_birth",
+            "health"
+          ]
+        },
+        "special_category": {
+          "type": "boolean"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "category",
+        "special_category",
+        "targets",
+        "provenance"
+      ],
+      "dependentRequired": {
+        "confidence": [
+          "status"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "text",
+            "classification",
+            "entities",
+            "fields",
+            "personal_data",
+            "rules",
+            "mapping",
+            "assembly"
+          ]
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/region"
+          },
+          "minItems": 1
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          }
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "extracted",
+            "derived",
+            "searched"
+          ],
+          "description": "searched: no value was found; regions show where it was looked for"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "component",
+        "regions"
+      ]
+    },
+    "region": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "text_span": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "bbox"
+      ]
+    },
+    "standard_mapping": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "mapped",
+            "no_match",
+            "not_applicable",
+            "pending"
+          ]
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "const": "mapped"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mappings"
+        ],
+        "properties": {
+          "mappings": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "below_threshold"
+      ]
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "$ref": "#/$defs/element_id"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "row_count",
+        "column_count",
+        "cells",
+        "provenance"
+      ],
+      "dependentRequired": {
+        "confidence": [
+          "status"
+        ]
+      }
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "validation_result": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "validity",
+            "completeness",
+            "consistency"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive",
+            "not_applicable",
+            "error"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "element_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_id"
+          }
+        },
+        "message": {
+          "$ref": "#/$defs/message"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "result",
+        "severity",
+        "element_refs"
+      ]
+    }
+  }
+}

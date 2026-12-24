@@ -1,0 +1,14 @@
+{
+ "case": "b",
+ "description": "Low confidence: case A with the expiry date smudged.",
+ "command": "ai4evidence run fixtures/reference/case-b.pdf --reference-date 2026-12-17 --out <dir>",
+ "exit_code": 0,
+ "file": "result.json",
+ "expect": {
+  "processing.status": "complete",
+  "document.pages.text_source": ["ocr"],
+  "fields.valid_until.status": "below_threshold",
+  "fields.valid_until.entities_status": "below_threshold",
+  "validation": {"R-CERT-VALID-ON-REFDATE": "inconclusive"}
+ }
+}

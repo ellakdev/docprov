@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Document types the classifier can return and the field template each one uses.
+# `unknown` is returned when no type clears its threshold (config/thresholds.yaml).
+version: 0.1.0
+types:
+  tax_clearance_certificate:
+    label: {el: Αποδεικτικό ενημερότητας (φορολογική), en: Tax clearance certificate}
+    template: templates/tax_clearance_certificate.yaml
+  social_security_clearance_certificate:
+    label: {el: Αποδεικτικό ασφαλιστικής ενημερότητας, en: Social security clearance certificate}
+    template: templates/social_security_clearance_certificate.yaml
+  gemi_general_certificate:
+    label: {el: Γενικό πιστοποιητικό ΓΕΜΗ, en: GEMI general certificate}
+    template: templates/gemi_general_certificate.yaml
+  representation_certificate:
+    label: {el: Πιστοποιητικό εκπροσώπησης, en: Certificate of representation}
+    template: templates/representation_certificate.yaml
+  solemn_declaration:
+    label: {el: Υπεύθυνη δήλωση, en: Solemn declaration}
+    template: templates/solemn_declaration.yaml

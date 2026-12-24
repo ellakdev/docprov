@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Synthetic label field name → template field name, per document type. `[*]` matches any index.
+# Every template field that has a counterpart in the labels is listed here.
+tax_clearance_certificate:
+  afm: tax_id
+  legal_name: legal_name
+  issue_date: issue_date
+  valid_until: valid_until
+  certificate_number: certificate_number
+  address: address
+  purpose: purpose
+  verification_code: verification_code
+social_security_clearance_certificate:
+  afm: tax_id
+  legal_name: legal_name
+  issue_date: issue_date
+  valid_until: valid_until
+  validity_code: validity_code
+  employer_registry_number: employer_registry_number
+  address: address
+  purpose: purpose
+gemi_general_certificate:
+  afm: tax_id
+  legal_name: legal_name
+  gemi_number: gemi_number
+  issue_date: issue_date
+  protocol_number: protocol_number
+  distinctive_title: distinctive_title
+  legal_form: legal_form
+  address: address
+  registration_date: registration_date
+  capital: capital
+  status: status
+representation_certificate:
+  afm: tax_id
+  legal_name: legal_name
+  gemi_number: gemi_number
+  issue_date: issue_date
+  protocol_number: protocol_number
+  "representatives[*].name": "representatives[*].name"
+  "representatives[*].role": "representatives[*].role"
+  "representatives[*].afm": "representatives[*].tax_id"
+  "representatives[*].from": "representatives[*].from"
+solemn_declaration:
+  recipient: recipient
+  declarant.first_name: declarant.first_name
+  declarant.surname: declarant.surname
+  declarant.father_name: declarant.father_name
+  declarant.mother_name: declarant.mother_name
+  declarant.birth_date: declarant.birth_date
+  declarant.birth_place: declarant.birth_place
+  declarant.id_card: declarant.id_card
+  declarant.afm: declarant.tax_id
+  declarant.amka: declarant.amka
+  declarant.address: declarant.address
+  declarant.email: declarant.email
+  declarant.iban: declarant.iban
+  declaration_text: declaration_text
+  declaration_date: declaration_date

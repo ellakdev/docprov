@@ -1,0 +1,20 @@
+{
+ "case": "a",
+ "description": "Accepted: scanned tax clearance for the reference company, valid on 2026-12-17.",
+ "command": "ai4evidence run fixtures/reference/case-a.pdf --reference-date 2026-12-17 --out <dir>",
+ "exit_code": 0,
+ "file": "result.json",
+ "expect": {
+  "processing.status": "complete",
+  "document.pages.text_source": ["ocr"],
+  "document_type.code": "tax_clearance_certificate",
+  "document_type.status": "accepted",
+  "document_type.standard_mapping.status": "pending",
+  "entities.min_count": 4,
+  "fields.with_value": ["tax_id", "legal_name", "issue_date", "valid_until"],
+  "fields.tax_id.normalized_value": "998877666",
+  "personal_data": [],
+  "validation": {"R-AFM-CHECKDIGIT": "pass", "R-CERT-VALID-ON-REFDATE": "pass", "R-REQUIRED-FIELDS": "pass"},
+  "standard_mapping": {"tax_id": "mapped", "legal_name": "mapped", "issue_date": "no_match", "valid_until": "no_match"}
+ }
+}

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Rules stage. Either `rules_file:` (relative to the config directory) or an inline `rules:` list.
+stage: rules
+rules_file: rules.yaml

@@ -1,0 +1,562 @@
+{
+ "schema_version": "0.2.0",
+ "document": {
+  "document_id": "6f1c2b0e-8d0a-4c55-9a43-2f9d6a1e7b10",
+  "digest": {
+   "algorithm": "sha256",
+   "value": "4b2d1c0f9e8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c"
+  },
+  "media_type": "application/pdf",
+  "input_media_type": "application/pdf",
+  "page_count": 1,
+  "pages": [
+   {
+    "page": 1,
+    "width": 595.28,
+    "height": 841.89,
+    "text_source": "ocr"
+   }
+  ],
+  "languages": [
+   "el"
+  ],
+  "client_reference": "TENDER-2026-001"
+ },
+ "processing": {
+  "pipeline_version": "0.2.0",
+  "arrangement": "sequential",
+  "config_digest": {
+   "algorithm": "sha256",
+   "value": "0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e"
+  },
+  "job_id": "a3e5c7d9-1b2f-4a6c-8e0d-5f7a9b1c3d5e",
+  "reference_date": "2026-12-17",
+  "started_at": "2026-12-17T09:00:00Z",
+  "completed_at": "2026-12-17T09:00:41Z",
+  "status": "complete",
+  "components": [
+   {
+    "stage": "intake",
+    "component": "intake",
+    "version": "0.2.0",
+    "artifact_digest": "unknown"
+   },
+   {
+    "stage": "text",
+    "component": "tesseract",
+    "version": "5.5.0",
+    "artifact_digest": "unknown",
+    "model_revisions": {
+     "tessdata_best/ell": "sha256:9e5c1d2b"
+    }
+   },
+   {
+    "stage": "classification",
+    "component": "tfidf-logreg",
+    "version": "0.2.0",
+    "artifact_digest": "unknown",
+    "model_revisions": {
+     "classifier": "sha256:1f2e3d4c"
+    }
+   }
+  ],
+  "stage_runs": [
+   {
+    "stage": "intake",
+    "outcome": "executed"
+   },
+   {
+    "stage": "text",
+    "outcome": "executed"
+   },
+   {
+    "stage": "classification",
+    "outcome": "executed"
+   },
+   {
+    "stage": "entities",
+    "outcome": "executed"
+   },
+   {
+    "stage": "fields",
+    "outcome": "executed"
+   },
+   {
+    "stage": "personal_data",
+    "outcome": "executed"
+   },
+   {
+    "stage": "rules",
+    "outcome": "executed"
+   },
+   {
+    "stage": "mapping",
+    "outcome": "executed"
+   },
+   {
+    "stage": "assembly",
+    "outcome": "executed"
+   }
+  ],
+  "warnings": [
+   {
+    "code": "THRESHOLD-DEFAULT",
+    "stage": "assembly",
+    "message": {
+     "el": "Χρησιμοποιήθηκε το προεπιλεγμένο όριο για τους πίνακες.",
+     "en": "The default threshold was used for tables."
+    }
+   }
+  ]
+ },
+ "document_type": {
+  "code": "tax_clearance_certificate",
+  "confidence": 0.97,
+  "status": "accepted",
+  "alternatives": [
+   {
+    "code": "social_security_clearance_certificate",
+    "confidence": 0.02
+   }
+  ],
+  "pages": [
+   1
+  ],
+  "standard_mapping": {
+   "status": "pending",
+   "reason": "The OOTS evidence type version is not fixed yet."
+  },
+  "provenance": {
+   "stage": "classification",
+   "component": "tfidf-logreg",
+   "regions": [
+    {
+     "page": 1,
+     "bbox": [
+      0,
+      0,
+      595.28,
+      791.89
+     ]
+    }
+   ]
+  }
+ },
+ "fields": [
+  {
+   "element_id": "f-tax-id",
+   "name": "tax_id",
+   "value_type": "identifier",
+   "value": "998877666",
+   "normalized_value": "998877666",
+   "required": true,
+   "confidence": 0.98,
+   "status": "accepted",
+   "entity_refs": [
+    "e-afm-1"
+   ],
+   "standard_mapping": {
+    "status": "mapped",
+    "mappings": [
+     {
+      "vocabulary": "SEMIC Core Business Vocabulary",
+      "vocabulary_version": "2.2.0",
+      "term_uri": "http://www.w3.org/ns/legal#legalIdentifier",
+      "match_type": "closeMatch",
+      "mapping_ref": "map-tax-id"
+     }
+    ]
+   },
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       248.3,
+       290.7,
+       259.6
+      ],
+      "text_span": {
+       "start": 120,
+       "end": 129
+      }
+     }
+    ],
+    "derived_from": [
+     "e-afm-1"
+    ],
+    "basis": "derived"
+   }
+  },
+  {
+   "element_id": "f-legal-name",
+   "name": "legal_name",
+   "value_type": "string",
+   "value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+   "normalized_value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+   "required": true,
+   "confidence": 0.93,
+   "status": "accepted",
+   "entity_refs": [
+    "e-org-1"
+   ],
+   "standard_mapping": {
+    "status": "mapped",
+    "mappings": [
+     {
+      "vocabulary": "SEMIC Core Business Vocabulary",
+      "vocabulary_version": "2.2.0",
+      "term_uri": "http://www.w3.org/ns/legal#legalName",
+      "match_type": "exactMatch",
+      "mapping_ref": "map-legal-name"
+     }
+    ]
+   },
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       266.0,
+       420.4,
+       277.3
+      ],
+      "text_span": {
+       "start": 138,
+       "end": 169
+      }
+     }
+    ],
+    "derived_from": [
+     "e-org-1"
+    ],
+    "basis": "derived"
+   }
+  },
+  {
+   "element_id": "f-valid-until",
+   "name": "valid_until",
+   "value_type": "date",
+   "value": "16/01/2027",
+   "normalized_value": "2027-01-16",
+   "required": true,
+   "confidence": 0.62,
+   "status": "below_threshold",
+   "entity_refs": [
+    "e-date-2"
+   ],
+   "standard_mapping": {
+    "status": "no_match",
+    "reason": "No Core Vocabulary term for a certificate's validity end date."
+   },
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       380.2,
+       290.0,
+       391.5
+      ],
+      "text_span": {
+       "start": 260,
+       "end": 270
+      }
+     }
+    ],
+    "derived_from": [
+     "e-date-2"
+    ],
+    "basis": "derived"
+   }
+  },
+  {
+   "element_id": "f-issuing-authority",
+   "name": "issuing_authority",
+   "value_type": "string",
+   "value": null,
+   "required": false,
+   "standard_mapping": {
+    "status": "not_applicable",
+    "reason": "No value was found."
+   },
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       595.28,
+       841.89
+      ]
+     }
+    ],
+    "basis": "searched"
+   }
+  }
+ ],
+ "tables": [
+  {
+   "element_id": "t-1",
+   "row_count": 1,
+   "column_count": 2,
+   "confidence": 0.9,
+   "status": "accepted",
+   "provenance": {
+    "stage": "fields",
+    "component": "template",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       56.7,
+       300.0,
+       538.6,
+       320.0
+      ]
+     }
+    ]
+   },
+   "cells": [
+    {
+     "element_id": "t-1-r0-c0",
+     "row": 0,
+     "column": 0,
+     "row_span": 1,
+     "column_span": 1,
+     "is_header": true,
+     "text": "Α.Φ.Μ.",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         56.7,
+         300.0,
+         297.6,
+         320.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "element_id": "t-1-r0-c1",
+     "row": 0,
+     "column": 1,
+     "row_span": 1,
+     "column_span": 1,
+     "is_header": false,
+     "text": "998877666",
+     "provenance": {
+      "stage": "fields",
+      "component": "template",
+      "regions": [
+       {
+        "page": 1,
+        "bbox": [
+         297.6,
+         300.0,
+         538.6,
+         320.0
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "element_id": "e-afm-1",
+   "type": "IDENTIFIER",
+   "scheme": "AFM",
+   "text": "998877666",
+   "normalized_value": "998877666",
+   "confidence": 0.98,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       248.3,
+       290.7,
+       259.6
+      ],
+      "text_span": {
+       "start": 120,
+       "end": 129
+      }
+     }
+    ]
+   }
+  },
+  {
+   "element_id": "e-org-1",
+   "type": "ORGANIZATION",
+   "text": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+   "normalized_value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+   "confidence": 0.93,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       266.0,
+       420.4,
+       277.3
+      ],
+      "text_span": {
+       "start": 138,
+       "end": 169
+      }
+     }
+    ]
+   }
+  },
+  {
+   "element_id": "e-date-1",
+   "type": "DATE",
+   "text": "17/12/2026",
+   "normalized_value": "2026-12-17",
+   "confidence": 0.95,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       230.6,
+       290.0,
+       241.9
+      ],
+      "text_span": {
+       "start": 100,
+       "end": 110
+      }
+     }
+    ]
+   }
+  },
+  {
+   "element_id": "e-date-2",
+   "type": "DATE",
+   "text": "16/01/2027",
+   "normalized_value": "2027-01-16",
+   "confidence": 0.62,
+   "status": "below_threshold",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       380.2,
+       290.0,
+       391.5
+      ],
+      "text_span": {
+       "start": 260,
+       "end": 270
+      }
+     }
+    ]
+   }
+  },
+  {
+   "element_id": "e-amount-1",
+   "type": "MONETARY_AMOUNT",
+   "text": "100.000,00 €",
+   "normalized_value": "100000.00",
+   "currency": "EUR",
+   "confidence": 0.9,
+   "status": "accepted",
+   "provenance": {
+    "stage": "entities",
+    "component": "rules",
+    "regions": [
+     {
+      "page": 1,
+      "bbox": [
+       236.1,
+       400.0,
+       300.0,
+       411.0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "personal_data": [],
+ "validation": [
+  {
+   "rule_id": "R-AFM-CHECKDIGIT",
+   "rule_version": "1",
+   "kind": "validity",
+   "result": "pass",
+   "severity": "error",
+   "element_refs": [
+    "f-tax-id"
+   ],
+   "message": {
+    "el": "Ο Α.Φ.Μ. έχει σωστό ψηφίο ελέγχου.",
+    "en": "The tax ID has a valid check digit."
+   }
+  },
+  {
+   "rule_id": "R-CERT-VALID-ON-REFDATE",
+   "rule_version": "1",
+   "kind": "validity",
+   "result": "inconclusive",
+   "severity": "error",
+   "element_refs": [
+    "f-valid-until"
+   ],
+   "message": {
+    "el": "Η ημερομηνία λήξης είναι κάτω από το όριο εμπιστοσύνης.",
+    "en": "The expiry date is below its confidence threshold."
+   }
+  },
+  {
+   "rule_id": "R-REQUIRED-FIELDS",
+   "rule_version": "1",
+   "kind": "completeness",
+   "result": "pass",
+   "severity": "error",
+   "element_refs": [
+    "f-tax-id",
+    "f-legal-name",
+    "f-valid-until"
+   ]
+  }
+ ]
+}

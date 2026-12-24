@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Text and layout stage. A page uses its embedded text when every quality limit passes,
+# otherwise it is OCRed. Limits per detected language override the defaults.
+stage: text
+ocr:
+  engine: tesseract
+  languages: ell+eng
+  dpi: 300
+  psm: 3
+  oem: 1
+  remove_rules: true          # paint ruling lines white before OCR (boxed form rows)
+quality:
+  default:
+    min_chars: 20               # non-space characters on the page
+    min_chars_per_kpt2: 0.02    # per 1000 square points
+    min_letter_share: 0.35      # Greek + Latin letters / characters
+    max_garbage_share: 0.05     # replacement, control, private-use characters (glossAPI)
+    max_mojibake_share: 0.3     # Latin-1 residue of mis-decoded Greek (glossAPI)
+  el:
+    max_mojibake_share: 0.2
+  en: {}
+tables:
+  enabled: true
+  engine: docling
+  mode: fast
