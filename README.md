@@ -37,6 +37,14 @@ make check                    # lint, type check, licence checks, commit checks,
 Installation, the release image and verification are described in `docs/INSTALL.md`; contribution rules
 are in `CONTRIBUTING.md`.
 
+## Documentation
+
+- [Architecture and design](docs/architecture/README.md): the stages, the working document, the output
+  schema with its confidence and provenance fields, configuration, build and reproducibility, how to
+  extend the pipeline, and open questions.
+- [Architecture decision records](docs/adr/README.md).
+- [Installing, running and verifying](docs/INSTALL.md).
+
 ## Usage
 
 ```sh
