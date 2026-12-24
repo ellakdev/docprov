@@ -11,10 +11,24 @@
   "page_count": 1,
   "pages": [
    {
-    "page": 1,
+    "number": 1,
     "width": 595.28,
     "height": 841.89,
-    "text_source": "ocr"
+    "text_source": "ocr",
+    "language": "el",
+    "quality": {
+     "chars": 485,
+     "chars_per_kpt2": 0.9678,
+     "greek_share": 0.7402,
+     "latin_share": 0.0887,
+     "letter_share": 0.8289,
+     "digit_share": 0.1278,
+     "garbage_share": 0.0,
+     "mojibake_share": 0.0,
+     "glossapi": true,
+     "embedded_chars": 0,
+     "ocr_mean_word_confidence": 0.9092
+    }
    }
   ],
   "languages": [
@@ -24,11 +38,8 @@
  },
  "processing": {
   "pipeline_version": "0.2.0",
-  "arrangement": "sequential",
-  "config_digest": {
-   "algorithm": "sha256",
-   "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  },
+  "arrangement": "D1",
+  "config_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
   "job_id": "22222222-2222-4222-8222-222222222222",
   "reference_date": "2026-12-17",
   "started_at": "2026-12-17T09:00:00Z",
@@ -36,66 +47,81 @@
   "status": "complete",
   "components": [
    {
-    "stage": "intake",
+    "stage": "S0",
     "component": "intake",
     "version": "0.2.0",
     "artifact_digest": "unknown"
    },
    {
-    "stage": "text",
+    "stage": "S1",
     "component": "pdfium+tesseract",
     "version": "0.2.0+tesseract-5.5.0",
     "artifact_digest": "unknown",
-    "model_revisions": {
-     "docling_layout_heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
-     "docling_tableformer": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
-     "tessdata_best": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
-    }
+    "model_revisions": [
+     {
+      "model": "docling_layout_heron",
+      "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+     },
+     {
+      "model": "docling_tableformer",
+      "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23"
+     },
+     {
+      "model": "tessdata_best",
+      "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+     }
+    ]
    },
    {
-    "stage": "classification",
+    "stage": "S2",
     "component": "tfidf-logreg",
     "version": "0.2.0",
     "artifact_digest": "unknown",
-    "model_revisions": {
-     "doc-type-classifier": "sha256:72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae"
-    }
+    "model_revisions": [
+     {
+      "model": "doc-type-classifier",
+      "revision": "sha256:72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae"
+     }
+    ]
    },
    {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules",
     "version": "0.2.0",
     "artifact_digest": "unknown"
    },
    {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "version": "0.2.0",
     "artifact_digest": "unknown",
-    "model_revisions": {
-     "template": "tax_clearance_certificate@0.1.0"
-    }
+    "model_revisions": [
+     {
+      "model": "template",
+      "revision": "tax_clearance_certificate@0.1.0"
+     }
+    ]
    },
    {
-    "stage": "personal_data",
+    "stage": "S5",
     "component": "personal-data",
     "version": "0.2.0",
     "artifact_digest": "unknown"
    },
    {
-    "stage": "rules",
+    "stage": "S6",
     "component": "rules",
     "version": "0.2.0",
     "artifact_digest": "unknown"
    },
    {
-    "stage": "mapping",
+    "stage": "S7",
     "component": "mapping-table",
     "version": "0.2.0",
     "artifact_digest": "unknown"
    },
    {
-    "stage": "assembly",
+    "stage": "S8",
     "component": "assembly",
     "version": "0.2.0",
     "artifact_digest": "unknown"
@@ -103,39 +129,39 @@
   ],
   "stage_runs": [
    {
-    "stage": "intake",
+    "stage": "S0",
     "outcome": "executed"
    },
    {
-    "stage": "text",
+    "stage": "S1",
     "outcome": "executed"
    },
    {
-    "stage": "classification",
+    "stage": "S2",
     "outcome": "executed"
    },
    {
-    "stage": "entities",
+    "stage": "S3",
     "outcome": "executed"
    },
    {
-    "stage": "fields",
+    "stage": "S4",
     "outcome": "executed"
    },
    {
-    "stage": "personal_data",
+    "stage": "S5",
     "outcome": "executed"
    },
    {
-    "stage": "rules",
+    "stage": "S6",
     "outcome": "executed"
    },
    {
-    "stage": "mapping",
+    "stage": "S7",
     "outcome": "executed"
    },
    {
-    "stage": "assembly",
+    "stage": "S8",
     "outcome": "executed"
    }
   ]
@@ -154,11 +180,8 @@
     "confidence": 0.003
    }
   ],
-  "pages": [
-   1
-  ],
   "provenance": {
-   "stage": "classification",
+   "stage": "S2",
    "component": "tfidf-logreg",
    "regions": [
     {
@@ -184,14 +207,13 @@
    "value_type": "identifier",
    "value": "998877666",
    "normalized_value": "998877666",
-   "required": true,
    "confidence": 0.9604,
    "status": "accepted",
    "entity_refs": [
     "e-5"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -232,14 +254,13 @@
    "value_type": "string",
    "value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
    "normalized_value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
-   "required": true,
    "confidence": 0.7208,
    "status": "accepted",
    "entity_refs": [
     "e-6"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -280,14 +301,13 @@
    "value_type": "date",
    "value": "07/12/2026",
    "normalized_value": "2026-12-07",
-   "required": true,
    "confidence": 0.8997,
    "status": "accepted",
    "entity_refs": [
     "e-4"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -320,14 +340,13 @@
    "value_type": "date",
    "value": "0702/2027",
    "normalized_value": "2027-02-07",
-   "required": true,
    "confidence": 0.7592,
    "status": "below_threshold",
    "entity_refs": [
     "e-8"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -360,14 +379,13 @@
    "value_type": "string",
    "value": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
    "normalized_value": "ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ",
-   "required": false,
    "confidence": 0.6447,
    "status": "accepted",
    "entity_refs": [
     "e-1"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -400,14 +418,13 @@
    "value_type": "identifier",
    "value": "37468685/2026",
    "normalized_value": "37468685/2026",
-   "required": false,
    "confidence": 0.8118,
    "status": "accepted",
    "entity_refs": [
     "e-3"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -440,14 +457,13 @@
    "value_type": "string",
    "value": "ΟΔΟΣ ΔΟΚΙΜΩΝ 1, 10000 ΑΘΗΝΑ",
    "normalized_value": "ΟΔΟΣ ΔΟΚΙΜΩΝ 1, 10000 ΑΘΗΝΑ",
-   "required": false,
    "confidence": 0.8033,
    "status": "accepted",
    "entity_refs": [
     "e-7"
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -480,11 +496,10 @@
    "value_type": "string",
    "value": "Κάθε νόμιμη χρήση",
    "normalized_value": "Κάθε νόμιμη χρήση",
-   "required": false,
    "confidence": 0.7328,
    "status": "accepted",
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -514,11 +529,10 @@
    "value_type": "identifier",
    "value": "ED16BE61F674AF01",
    "normalized_value": "ED16BE61F674AF01",
-   "required": false,
    "confidence": 0.7688,
    "status": "accepted",
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "template",
     "regions": [
      {
@@ -558,7 +572,7 @@
      "is_header": false,
      "text": "Αριθμός",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -583,7 +597,7 @@
      "is_header": false,
      "text": "37468685/2026",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -608,7 +622,7 @@
      "is_header": false,
      "text": "ἨἩμερομηνία έκδοσης",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -633,7 +647,7 @@
      "is_header": false,
      "text": "07/12/2026",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -658,7 +672,7 @@
      "is_header": false,
      "text": "Α.Φ.Μ.",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -683,7 +697,7 @@
      "is_header": false,
      "text": "998877666",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -708,7 +722,7 @@
      "is_header": false,
      "text": "Επωνυμία",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -733,7 +747,7 @@
      "is_header": false,
      "text": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -758,7 +772,7 @@
      "is_header": false,
      "text": "Διεύθυνση",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -783,7 +797,7 @@
      "is_header": false,
      "text": "ΟΔΟΣ ΔΟΚΙΜΩΝ 1, 10000 ΑΘΗΝΑ",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -808,7 +822,7 @@
      "is_header": false,
      "text": "Σκοπός",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -833,7 +847,7 @@
      "is_header": false,
      "text": "Κάθε νόμιμη χρήση",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -851,7 +865,7 @@
     }
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "docling-2.159.1",
     "regions": [
      {
@@ -881,7 +895,7 @@
      "is_header": false,
      "text": "Ισχύει έως",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -906,7 +920,7 @@
      "is_header": false,
      "text": "0702/2027",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -931,7 +945,7 @@
      "is_header": false,
      "text": "Κωδικός επαλήθευσης",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -956,7 +970,7 @@
      "is_header": false,
      "text": "ED16BE61F674AF01",
      "provenance": {
-      "stage": "fields",
+      "stage": "S4",
       "component": "docling-2.159.1",
       "regions": [
        {
@@ -974,7 +988,7 @@
     }
    ],
    "provenance": {
-    "stage": "fields",
+    "stage": "S4",
     "component": "docling-2.159.1",
     "regions": [
      {
@@ -1000,7 +1014,7 @@
    "confidence": 0.7163,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules-header",
     "regions": [
      {
@@ -1032,7 +1046,7 @@
    "confidence": 0.7087,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules-header",
     "regions": [
      {
@@ -1065,7 +1079,7 @@
    "confidence": 0.8118,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules-label",
     "regions": [
      {
@@ -1097,7 +1111,7 @@
    "confidence": 0.9262,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules",
     "regions": [
      {
@@ -1130,7 +1144,7 @@
    "confidence": 0.9604,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules",
     "regions": [
      {
@@ -1162,7 +1176,7 @@
    "confidence": 0.7097,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules-label",
     "regions": [
      {
@@ -1194,7 +1208,7 @@
    "confidence": 0.8033,
    "status": "accepted",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules-label",
     "regions": [
      {
@@ -1226,7 +1240,7 @@
    "confidence": 0.549,
    "status": "below_threshold",
    "provenance": {
-    "stage": "entities",
+    "stage": "S3",
     "component": "rules",
     "regions": [
      {

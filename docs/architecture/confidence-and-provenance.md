@@ -9,7 +9,7 @@ provenance leads to rejection, and how a person is pointed to what needs review.
 
 See [output-schema.md](output-schema.md) for the fields themselves and
 [ADR-0009](../adr/0009-provenance-and-confidence.md) and
-[ADR-0010](../adr/0010-output-and-problem-schemas.md) for the decisions.
+[ADR-0020](../adr/0020-output-aligned-with-reference-schemas.md) for the decisions.
 
 ## Confidence
 
@@ -85,15 +85,14 @@ are set by evaluation on a labelled set.
 | `entities` | `default` | 0.6 | `per_type.<TYPE>.<SCHEME>`, else `per_type.<TYPE>.default`, else `default` |
 | `entities` | `per_type` | `IDENTIFIER` 0.35, `DOCUMENT_NUMBER` 0.6, `DATE` 0.8, `MONETARY_AMOUNT` 0.7, `PERSON`/`ORGANIZATION`/`LOCATION` 0.6 | |
 | `fields` | `default` | 0.6 | `per_field.<document_type>.<name>`, else `per_field.<name>`, else `default` |
-| `tables` | `default` | 0.6 | Applies to tables and cells that carry a confidence (none at this version) |
+| `tables` | `default` | 0.6 | Applies to tables that carry a confidence (none at this version) |
 | `personal_data` | `default` | 0.5 | `per_category.<category>`, else `default` |
 
 `status` is `accepted` when confidence ≥ threshold and `below_threshold` otherwise
 (`src/ai4evidence/thresholds.py`).
 
-If a section is missing from the file, the code default for that section is used and the output gets a
-`THRESHOLD-DEFAULT` warning in `processing.warnings`, so a result produced with built-in defaults is
-visible as such.
+If a section is missing from the file, the code default for that section is used and the orchestrator logs
+`THRESHOLD-DEFAULT` with the section's name.
 
 The personal-data stage also has its own `mark_threshold` (0.5, `config/stages/personal_data.yaml`) for
 the status it writes in its layer. The assembly stage recomputes every status from
@@ -169,7 +168,7 @@ flowchart TD
 
 A rejection writes a problem report with `outcome: rejected`, HTTP status 422, type
 `urn:ai4evidence:problem:provenance-missing`, and one violation per element: rule, stage, component and
-version, element type, ID and bilingual label, JSON pointer, and a bilingual message. It never contains
+version, element type and bilingual label, JSON pointer, and a bilingual message. It never contains
 document text. Reference case C (`fixtures/reference/`) exercises this path with a test hook that drops
 positions from the fields stage.
 
@@ -187,7 +186,7 @@ There is no review interface at this version. The output tells a reviewer where 
 | `value: null`, `basis: searched` | A template field was not found on the searched pages | Look for it on the page; it may be absent or unreadable |
 | Validation `inconclusive` | A rule could not be decided on confident data | Decide the rule by hand |
 | Validation `fail` | A rule failed on confident data | Check the evidence; this is the case the rule exists for |
-| `processing.warnings` `THRESHOLD-DEFAULT` | Built-in thresholds were used | Check the deployment's configuration |
+| `THRESHOLD-DEFAULT` in the log | Built-in thresholds were used | Check the deployment's configuration |
 | `problem.json` with `outcome: rejected` | Output withheld for missing provenance | Report to operators; the document can be re-submitted after a fix |
 
 A review queue, the routing of low-confidence documents to a stronger model ("escalated" stage runs) and

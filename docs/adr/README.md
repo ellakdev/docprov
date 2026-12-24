@@ -39,9 +39,10 @@ architecture documentation describes the code, and these differences apply:
 
 | ADR | The record says | The code at this version |
 |---|---|---|
-| [0004](0004-stage-commands-and-working-document.md) | `ai4evidence stage <s0..s8> …` | Stages are addressed by name: `intake`, `text`, `classification`, `entities`, `fields`, `personal_data`, `rules`, `mapping`, `assembly` (see [pipeline.md](../architecture/pipeline.md)) |
-| [0005](0005-sequential-layout-first.md) | Layout in `config/layouts/D1.yaml`; output records `arrangement: D1` | Layout in `config/pipeline.yaml`; output records `arrangement: sequential` (`gated` and `routed` are reserved) |
+| [0004](0004-stage-commands-and-working-document.md) | `ai4evidence stage <s0..s8> …` | Stages are addressed by name: `intake`, `text`, `classification`, `entities`, `fields`, `personal_data`, `rules`, `mapping`, `assembly`; the output records them as `S0` to `S8` (see [pipeline.md](../architecture/pipeline.md)) |
+| [0005](0005-sequential-layout-first.md) | Layout in `config/layouts/D1.yaml`; output records `arrangement: D1` | Layout in `config/pipeline.yaml`; output records `arrangement: D1` (`D2` and `D3` are reserved) |
 | [0009](0009-provenance-and-confidence.md) | Placeholder thresholds such as 0.80 | Provisional per-kind thresholds between 0.35 and 0.8 in `config/thresholds.yaml` (see [confidence-and-provenance.md](../architecture/confidence-and-provenance.md#thresholds)) |
+| [0010](0010-output-and-problem-schemas.md) | Schemas written before the reference schemas arrived | Aligned with the reference schemas, with declared optional fields ([ADR-0020](0020-output-aligned-with-reference-schemas.md), proposed) |
 | [0014](0014-no-network-pinned-models.md) | OS isolation (`unshare -rn`) in development where available; an NER model among the pinned models | Only the in-process network guard in development, `--network none` in the release image. There is no NER model; the classifier is a committed JSON model checked by SHA-256 rather than an entry in `models.lock` |
 | [0014](0014-no-network-pinned-models.md) | Byte-identical output apart from timestamps and job IDs | Also apart from `document_id`, which is a new UUID per run |
 

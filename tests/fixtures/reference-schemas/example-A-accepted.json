@@ -1,0 +1,481 @@
+{
+  "schema_version": "0.2.0-draft",
+  "document": {
+    "document_id": "3f9d2c1e-8a47-4b6e-9f21-5c0d7e4a9b12",
+    "client_reference": "AIT-2026-000123",
+    "digest": {
+      "algorithm": "sha256",
+      "value": "bb82ce06838786c498e19441b28b3c3e61d10a86713adf926578e6ff00af54e9"
+    },
+    "media_type": "application/pdf",
+    "page_count": 1,
+    "languages": [
+      "el"
+    ],
+    "pages": [
+      {
+        "number": 1,
+        "width": 595.28,
+        "height": 841.89,
+        "text_source": "ocr",
+        "language": "el",
+        "quality": {
+          "ocr_mean_word_confidence": 0.91,
+          "skew_degrees": 0.8
+        }
+      }
+    ]
+  },
+  "processing": {
+    "pipeline_version": "0.1.0-example",
+    "arrangement": "D1",
+    "config_digest": "sha256:5314323dcebe02ffc76973b2c6accf0d106e40f58d26d792433514b1a74b3ebb",
+    "started_at": "2026-11-20T10:15:02Z",
+    "completed_at": "2026-11-20T10:15:41Z",
+    "status": "complete",
+    "components": [
+      {
+        "stage": "S0",
+        "component": "ingest",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:6eb7f2ea8ffbb37f44d41bdc3382d193c3de752f89d5bafe7b85afc93a65c32b"
+      },
+      {
+        "stage": "S1",
+        "component": "ocr-extractor",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:1f98e62d867c30666bb030f32c6752121a29c23682d7a451aee207020be40158"
+      },
+      {
+        "stage": "S2",
+        "component": "doc-classifier",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:915dd75a06f0527a8ffd5ad2cd77e9f33969ff77ed5cb4d296966119f8ec4caf"
+      },
+      {
+        "stage": "S3",
+        "component": "entity-recognizer",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:b1f28c5fa97a35cc85f26a2efc5eb5981ea654321568e7405ba98ec3aec788a0"
+      },
+      {
+        "stage": "S4",
+        "component": "field-extractor",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:d752baa6b284932f100d871b2e2ae95b20d7d901e62d90f46ed4fdda3e324a31"
+      },
+      {
+        "stage": "S5",
+        "component": "pii-marker",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:74718738ec79d2f3613983771524e9e63a1fa9fd16523cb6e41b833a0cc5d257"
+      },
+      {
+        "stage": "S6",
+        "component": "rule-engine",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:04a6bbbd51ade0f0c80efb5f9b8902feda67354f4a78cea4795ca035b1bc4ed7"
+      },
+      {
+        "stage": "S7",
+        "component": "standards-mapper",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:62748fb7691e2b68df6de5b962d64e175521ee4aa27e45e315ec19780ed6cb9b"
+      },
+      {
+        "stage": "S8",
+        "component": "assembler",
+        "version": "0.1.0",
+        "artifact_digest": "sha256:1ca89e861e514f1a2cdde83f8ed49a69b1c19a76dd2c3bd76bd7ffe36364bd11"
+      }
+    ],
+    "stage_runs": [
+      {
+        "stage": "S0",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S1",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S2",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S3",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S4",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S5",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S6",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S7",
+        "outcome": "executed"
+      },
+      {
+        "stage": "S8",
+        "outcome": "executed"
+      }
+    ]
+  },
+  "document_type": {
+    "code": "tax_clearance_certificate",
+    "confidence": 0.97,
+    "status": "accepted",
+    "alternatives": [
+      {
+        "code": "social_security_clearance_certificate",
+        "confidence": 0.02
+      }
+    ],
+    "standard_mapping": {
+      "status": "pending",
+      "reason": "Η έκδοση της σημασιολογίας τεκμηρίων του OOTS οριστικοποιείται κατά το Ε13."
+    },
+    "provenance": {
+      "stage": "S2",
+      "component": "doc-classifier",
+      "regions": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            595.28,
+            841.89
+          ]
+        }
+      ]
+    }
+  },
+  "fields": [
+    {
+      "element_id": "f-legal-name",
+      "name": "legal_name",
+      "value_type": "string",
+      "value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+      "normalized_value": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+      "confidence": 0.93,
+      "status": "accepted",
+      "entity_refs": [
+        "e-org"
+      ],
+      "standard_mapping": {
+        "status": "mapped",
+        "mappings": [
+          {
+            "vocabulary": "SEMIC Core Business Vocabulary",
+            "vocabulary_version": "2.2.0",
+            "term_uri": "http://www.w3.org/ns/legal#legalName",
+            "match_type": "exactMatch",
+            "mapping_ref": "map-0001"
+          }
+        ]
+      },
+      "provenance": {
+        "stage": "S4",
+        "component": "field-extractor",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              148.2,
+              262.5,
+              401.7,
+              276.9
+            ],
+            "text_span": {
+              "start": 212,
+              "end": 244
+            }
+          }
+        ],
+        "derived_from": [
+          "e-org"
+        ]
+      }
+    },
+    {
+      "element_id": "f-tax-id",
+      "name": "tax_id",
+      "value_type": "identifier",
+      "value": "998 877 666",
+      "normalized_value": "998877666",
+      "confidence": 0.99,
+      "status": "accepted",
+      "entity_refs": [
+        "e-afm"
+      ],
+      "standard_mapping": {
+        "status": "mapped",
+        "mappings": [
+          {
+            "vocabulary": "SEMIC Core Business Vocabulary",
+            "vocabulary_version": "2.2.0",
+            "term_uri": "http://www.w3.org/ns/legal#legalIdentifier",
+            "match_type": "closeMatch",
+            "mapping_ref": "map-0002"
+          }
+        ]
+      },
+      "provenance": {
+        "stage": "S4",
+        "component": "field-extractor",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              148.2,
+              284.1,
+              231.6,
+              298.4
+            ],
+            "text_span": {
+              "start": 255,
+              "end": 266
+            }
+          }
+        ],
+        "derived_from": [
+          "e-afm"
+        ]
+      }
+    },
+    {
+      "element_id": "f-issue-date",
+      "name": "issue_date",
+      "value_type": "date",
+      "value": "15/11/2026",
+      "normalized_value": "2026-11-15",
+      "confidence": 0.95,
+      "status": "accepted",
+      "entity_refs": [
+        "e-date-issue"
+      ],
+      "standard_mapping": {
+        "status": "no_match",
+        "reason": "Τα SEMIC Core Vocabularies δεν ορίζουν όρο για την ημερομηνία έκδοσης δικαιολογητικού· εξετάζεται μαζί με τη σημασιολογία τεκμηρίων του OOTS (Ε13)."
+      },
+      "provenance": {
+        "stage": "S4",
+        "component": "field-extractor",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              402.3,
+              148.0,
+              468.9,
+              161.2
+            ],
+            "text_span": {
+              "start": 88,
+              "end": 98
+            }
+          }
+        ],
+        "derived_from": [
+          "e-date-issue"
+        ]
+      }
+    },
+    {
+      "element_id": "f-valid-until",
+      "name": "valid_until",
+      "value_type": "date",
+      "value": "15/12/2026",
+      "normalized_value": "2026-12-15",
+      "confidence": 0.94,
+      "status": "accepted",
+      "entity_refs": [
+        "e-date-valid"
+      ],
+      "standard_mapping": {
+        "status": "no_match",
+        "reason": "Τα SEMIC Core Vocabularies δεν ορίζουν όρο για τη λήξη ισχύος δικαιολογητικού· εξετάζεται μαζί με τη σημασιολογία τεκμηρίων του OOTS (Ε13)."
+      },
+      "provenance": {
+        "stage": "S4",
+        "component": "field-extractor",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              318.4,
+              512.6,
+              385.0,
+              526.1
+            ],
+            "text_span": {
+              "start": 731,
+              "end": 741
+            }
+          }
+        ],
+        "derived_from": [
+          "e-date-valid"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "entities": [
+    {
+      "element_id": "e-org",
+      "type": "ORGANIZATION",
+      "text": "ΣΥΝΘΕΤΙΚΗ ΕΤΑΙΡΕΙΑ ΔΟΚΙΜΩΝ Α.Ε.",
+      "confidence": 0.92,
+      "status": "accepted",
+      "provenance": {
+        "stage": "S3",
+        "component": "entity-recognizer",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              148.2,
+              262.5,
+              401.7,
+              276.9
+            ],
+            "text_span": {
+              "start": 212,
+              "end": 244
+            }
+          }
+        ]
+      }
+    },
+    {
+      "element_id": "e-afm",
+      "type": "IDENTIFIER",
+      "scheme": "AFM",
+      "text": "998 877 666",
+      "normalized_value": "998877666",
+      "confidence": 0.99,
+      "status": "accepted",
+      "provenance": {
+        "stage": "S3",
+        "component": "entity-recognizer",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              148.2,
+              284.1,
+              231.6,
+              298.4
+            ],
+            "text_span": {
+              "start": 255,
+              "end": 266
+            }
+          }
+        ]
+      }
+    },
+    {
+      "element_id": "e-date-issue",
+      "type": "DATE",
+      "text": "15/11/2026",
+      "normalized_value": "2026-11-15",
+      "confidence": 0.96,
+      "status": "accepted",
+      "provenance": {
+        "stage": "S3",
+        "component": "entity-recognizer",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              402.3,
+              148.0,
+              468.9,
+              161.2
+            ],
+            "text_span": {
+              "start": 88,
+              "end": 98
+            }
+          }
+        ]
+      }
+    },
+    {
+      "element_id": "e-date-valid",
+      "type": "DATE",
+      "text": "15/12/2026",
+      "normalized_value": "2026-12-15",
+      "confidence": 0.95,
+      "status": "accepted",
+      "provenance": {
+        "stage": "S3",
+        "component": "entity-recognizer",
+        "regions": [
+          {
+            "page": 1,
+            "bbox": [
+              318.4,
+              512.6,
+              385.0,
+              526.1
+            ],
+            "text_span": {
+              "start": 731,
+              "end": 741
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "personal_data": [],
+  "validation": [
+    {
+      "rule_id": "R-AFM-CHECKDIGIT",
+      "rule_version": "1.0",
+      "kind": "validity",
+      "result": "pass",
+      "severity": "error",
+      "message": "Ο ΑΦΜ περνά τον έλεγχο ψηφίου ελέγχου.",
+      "element_refs": [
+        "f-tax-id"
+      ]
+    },
+    {
+      "rule_id": "R-CERT-VALID-ON-REFDATE",
+      "rule_version": "1.0",
+      "kind": "validity",
+      "result": "pass",
+      "severity": "error",
+      "message": "Το πιστοποιητικό ισχύει κατά την ημερομηνία αναφοράς 2026-11-20.",
+      "element_refs": [
+        "f-valid-until"
+      ]
+    },
+    {
+      "rule_id": "R-REQUIRED-FIELDS",
+      "rule_version": "1.0",
+      "kind": "completeness",
+      "result": "pass",
+      "severity": "error",
+      "message": "Υπάρχουν όλα τα υποχρεωτικά πεδία του προτύπου.",
+      "element_refs": [
+        "f-legal-name",
+        "f-tax-id",
+        "f-issue-date",
+        "f-valid-until"
+      ]
+    }
+  ]
+}

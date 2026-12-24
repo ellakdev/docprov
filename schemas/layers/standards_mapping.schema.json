@@ -173,7 +173,12 @@
       "else": {
         "required": [
           "reason"
-        ]
+        ],
+        "properties": {
+          "mappings": {
+            "maxItems": 0
+          }
+        }
       }
     }
   }

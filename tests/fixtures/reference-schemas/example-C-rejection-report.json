@@ -1,0 +1,35 @@
+{
+  "type": "urn:ai4evidence:problem:provenance-missing",
+  "title": "Η έξοδος απορρίφθηκε: στοιχείο χωρίς προέλευση",
+  "status": 422,
+  "detail": "Ένα ή περισσότερα στοιχεία δεν συνδέονται με περιοχή του πρωτοτύπου. Η έξοδος δεν παραδόθηκε.",
+  "instance": "/v1/documents/3f9d2c1e-8a47-4b6e-9f21-5c0d7e4a9b12/rejection-report",
+  "document_id": "3f9d2c1e-8a47-4b6e-9f21-5c0d7e4a9b12",
+  "job_id": "b81e4a07-2c5d-4f39-a6e8-0d93f1c7a254",
+  "client_reference": "AIT-2026-000123",
+  "digest": {
+    "algorithm": "sha256",
+    "value": "bb82ce06838786c498e19441b28b3c3e61d10a86713adf926578e6ff00af54e9"
+  },
+  "outcome": "rejected",
+  "pipeline_version": "0.1.0-example",
+  "config_digest": "sha256:5314323dcebe02ffc76973b2c6accf0d106e40f58d26d792433514b1a74b3ebb",
+  "violations": [
+    {
+      "rule_id": "PROV-001",
+      "stage": "S4",
+      "component": "vlm-field-extractor 0.2.0",
+      "element_type": "field",
+      "element_label": {
+        "el": "πεδίο: Εκδούσα αρχή",
+        "en": "field: Issuing authority"
+      },
+      "element_path": "/fields/4",
+      "page": 1,
+      "message": {
+        "el": "Το πεδίο «Εκδούσα αρχή» δεν συνδέεται με περιοχή του πρωτοτύπου, επειδή το συστατικό εξαγωγής δεν έδωσε θέσεις λέξεων.",
+        "en": "The field 'Issuing authority' is not linked to a region of the source document because the extraction component returned no word positions."
+      }
+    }
+  ]
+}

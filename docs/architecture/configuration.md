@@ -54,7 +54,7 @@ stages:
 
 Stages run in file order. Before any document is processed, the orchestrator checks that every stage
 comes after the stages that write its input layers; a layout that fails the check stops the run with
-exit code 6. See [pipeline.md](pipeline.md#the-sequential-layout). Only `sequential` is implemented; there is
+exit code 6. See [pipeline.md](pipeline.md#the-sequential-layout). Only `sequential` is implemented (`D1` in the output); there is
 no `config/layouts/` directory at this version.
 
 ## Stage files
@@ -117,7 +117,7 @@ fields:
 | `draft` | Informational: `true` marks a template not yet checked against real layouts. The code does not read it |
 | `name` | Field name, `[a-z][a-z0-9_.]*`; `[]` marks a repeating group (`representatives[].name`), numbered in the output (`representatives[0].name`) |
 | `value_type` | `string`, `number`, `integer`, `boolean`, `date`, `monetary_amount`, `identifier`; decides normalisation (ISO date, compact identifier, collapsed whitespace) |
-| `required` | Copied to the output; checked by completeness rules with input `*required` |
+| `required` | Copied to the working document; checked by completeness rules with input `*required` |
 | `labels` | Label texts in Greek and English. The value is the text to the right of the label on the same line. Labels are compared after normalisation over the first six words; labels of six characters or more also match fuzzily (similarity ≥ 0.88) |
 | `entity` | `{type, scheme}` (type may be a list). If an entity of that type is on the value's line, it supplies the value and is linked through `entity_refs` |
 | `fallback: entity` | If no label is found, take the best entity of the type anywhere in the document (confidence × 0.9) |
@@ -132,7 +132,7 @@ A template field that is not found is still written, with `value: null` and `bas
 `thresholds.yaml` has one section per kind of element (`document_type`, `entities`, `fields`, `tables`,
 `personal_data`) with a `default` and per-type, per-field or per-category overrides. The values and the
 lookup order are in [confidence-and-provenance.md](confidence-and-provenance.md#thresholds). A missing
-section falls back to the code default and adds a `THRESHOLD-DEFAULT` warning to the output.
+section falls back to the code default and logs `THRESHOLD-DEFAULT`.
 
 Per-field overrides are keyed `<document_type>.<field>` or `<field>`:
 
@@ -180,7 +180,7 @@ rules:
 | `applies_to` | Document type codes; other types get `not_applicable` |
 | `inputs` | Field names; `*required` expands to every required field of the template |
 | `check` | One of a closed set (below) |
-| `severity` | `error` or `warning` |
+| `severity` | `info`, `warning` or `error` |
 | `message` | Bilingual; shown only when the rule fails. Must not contain values |
 
 | Check | Parameters | Passes when |

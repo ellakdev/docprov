@@ -1,0 +1,22 @@
+{
+  "type": "urn:ai4evidence:problem:file-unreadable",
+  "title": "Το αρχείο δεν ανοίγει",
+  "status": 422,
+  "instance": "/v1/jobs/b81e4a07-2c5d-4f39-a6e8-0d93f1c7a254",
+  "document_id": "3f9d2c1e-8a47-4b6e-9f21-5c0d7e4a9b12",
+  "job_id": "b81e4a07-2c5d-4f39-a6e8-0d93f1c7a254",
+  "client_reference": "AIT-2026-000123",
+  "digest": {
+    "algorithm": "sha256",
+    "value": "bb82ce06838786c498e19441b28b3c3e61d10a86713adf926578e6ff00af54e9"
+  },
+  "outcome": "failed",
+  "failure": {
+    "reason_code": "FILE-CORRUPT",
+    "stage": "S0",
+    "message": {
+      "el": "Το αρχείο PDF είναι κατεστραμμένο και δεν μπορεί να ανοιχτεί. Υποβάλετε ξανά το αρχείο από την πηγή του ή νέα σάρωση.",
+      "en": "The PDF file is corrupted and cannot be opened. Resubmit the file from its source or a new scan."
+    }
+  }
+}

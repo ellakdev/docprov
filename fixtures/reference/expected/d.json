@@ -6,9 +6,9 @@
  "file": "problem.json",
  "expect": {
   "outcome": "failed",
-  "failure.stage": "intake",
+  "failure.stage": "S0",
   "failure.reason_code": "FILE-CORRUPT",
-  "has": ["document_id", "job_id", "document_digest"],
+  "has": ["document_id", "job_id", "digest"],
   "has_not": ["violations"]
  }
 }

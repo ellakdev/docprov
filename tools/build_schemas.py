@@ -22,6 +22,8 @@ DRAFT = "https://json-schema.org/draft/2020-12/schema"
 BASE_ID = "urn:ai4evidence:schema:"
 
 STAGES = ["intake", "text", "classification", "entities", "fields", "personal_data", "rules", "mapping", "assembly"]
+# The output and the problem report name the stages by code, S0 (intake) to S8 (assembly)
+STAGE_CODE = {"type": "string", "enum": [f"S{i}" for i in range(len(STAGES))]}
 DOC_TYPE_CODE = {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 64}
 ELEMENT_ID = {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "minLength": 1, "maxLength": 64}
 UUID = {"type": "string", "format": "uuid", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}
@@ -133,7 +135,7 @@ DEFS: dict[str, Any] = {
         ),
         "if": {"properties": {"status": {"const": "mapped"}}},
         "then": {"required": ["mappings"], "properties": {"mappings": {"minItems": 1}}},
-        "else": {"required": ["reason"]},
+        "else": {"required": ["reason"], "properties": {"mappings": {"maxItems": 0}}},
     },
     "field_value": {"type": ["string", "number", "integer", "boolean", "null"]},
     "field": obj(
@@ -163,12 +165,9 @@ DEFS: dict[str, Any] = {
             "column_span": {"type": "integer", "minimum": 1},
             "is_header": {"type": "boolean"},
             "text": {"type": "string"},
-            "confidence": ref("confidence"),
-            "status": ref("status"),
             "provenance": ref("provenance"),
         },
         ["element_id", "row", "column", "row_span", "column_span", "is_header", "text", "provenance"],
-        dependentRequired={"confidence": ["status"]},
     ),
     "table": obj(
         {
@@ -228,7 +227,7 @@ DEFS: dict[str, Any] = {
             "rule_version": {"type": "string"},
             "kind": {"type": "string", "enum": ["validity", "completeness", "consistency"]},
             "result": {"type": "string", "enum": RESULTS},
-            "severity": {"type": "string", "enum": ["error", "warning"]},
+            "severity": {"type": "string", "enum": ["info", "warning", "error"]},
             "element_refs": arr(ref("element_id")),
             "message": ref("message"),
         },
@@ -246,7 +245,7 @@ DEFS: dict[str, Any] = {
 }
 
 
-def deps(*names: str) -> dict[str, Any]:
+def deps(defs: dict[str, Any], *names: str) -> dict[str, Any]:
     """Shared definitions needed by `names`, transitively."""
     out: dict[str, Any] = {}
     todo = list(names)
@@ -254,20 +253,22 @@ def deps(*names: str) -> dict[str, Any]:
         n = todo.pop()
         if n in out:
             continue
-        out[n] = copy.deepcopy(DEFS[n])
+        out[n] = copy.deepcopy(defs[n])
         text = json.dumps(out[n])
-        todo += [d for d in DEFS if f'"#/$defs/{d}"' in text and d not in out]
+        todo += [d for d in defs if f'"#/$defs/{d}"' in text and d not in out]
     return dict(sorted(out.items()))
 
 
-def schema(name: str, title: str, body: dict[str, Any], defs: list[str], description: str = "") -> dict[str, Any]:
+def schema(
+    name: str, title: str, body: dict[str, Any], description: str = "", defs: dict[str, Any] = DEFS
+) -> dict[str, Any]:
     s: dict[str, Any] = {"$schema": DRAFT, "$id": f"{BASE_ID}{name}", "title": title}
     if description:
         s["description"] = description
     s.update(body)
-    used = [d for d in DEFS if f'"#/$defs/{d}"' in json.dumps(body)] + defs
+    used = [d for d in defs if f'"#/$defs/{d}"' in json.dumps(body)]
     if used:
-        s["$defs"] = deps(*used)
+        s["$defs"] = deps(defs, *used)
     return s
 
 
@@ -438,7 +439,7 @@ LAYERS: dict[str, tuple[str, dict[str, Any]]] = {
 def build() -> dict[Path, dict[str, Any]]:
     out: dict[Path, dict[str, Any]] = {}
     for name, (title, body) in LAYERS.items():
-        out[SCHEMAS / "layers" / f"{name}.schema.json"] = schema(f"layer:{name}", title, body, [])
+        out[SCHEMAS / "layers" / f"{name}.schema.json"] = schema(f"layer:{name}", title, body)
     out.update(extra_schemas())
     return out
 
@@ -447,9 +448,29 @@ def build() -> dict[Path, dict[str, Any]]:
 OUTPUT_VERSION = "0.2.0"
 PROBLEM_VERSION = "0.1.0"
 DATE_TIME = {"type": "string", "format": "date-time"}
+CONFIG_DIGEST = {
+    "type": "string",
+    "pattern": "^sha256:[0-9a-f]{64}$",
+    "description": "digest of the whole configuration used by the run",
+}
+PAGE = obj(
+    {
+        "number": {"type": "integer", "minimum": 1},
+        "width": {"type": "number", "exclusiveMinimum": 0, "description": "PDF points"},
+        "height": {"type": "number", "exclusiveMinimum": 0, "description": "PDF points"},
+        "text_source": {"type": "string", "enum": TEXT_SOURCES},
+        "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+        "quality": {
+            "type": "object",
+            "additionalProperties": {"type": ["number", "boolean", "string", "null"]},
+            "description": "text quality signals of the page, never text",
+        },
+    },
+    ["number", "text_source"],
+)
 COMPONENT = obj(
     {
-        "stage": {"type": "string", "enum": STAGES},
+        "stage": STAGE_CODE,
         "component": {"type": "string", "minLength": 1, "maxLength": 128},
         "version": {"type": "string", "minLength": 1, "maxLength": 64},
         "artifact_digest": {
@@ -457,27 +478,31 @@ COMPONENT = obj(
             "pattern": "^(sha256:[0-9a-f]{64}|unknown)$",
             "description": "digest of the image or artifact bundle that ran the component",
         },
-        "model_revisions": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "model_revisions": arr(
+            obj(
+                {"model": {"type": "string", "minLength": 1}, "revision": {"type": "string", "minLength": 1}},
+                ["model", "revision"],
+            )
+        ),
     },
     ["stage", "component", "version", "artifact_digest"],
 )
-NOTICE = obj(
+ERROR = obj(
     {
+        "stage": STAGE_CODE,
         "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]*$"},
-        "stage": {"type": "string", "enum": STAGES},
-        "message": ref("message"),
-        "element_refs": arr(ref("element_id")),
+        "message": {"type": "string", "minLength": 1, "maxLength": 500},
     },
-    ["code", "message"],
+    ["stage", "code", "message"],
 )
 STAGE_RUN = {
     **obj(
         {
-            "stage": {"type": "string", "enum": STAGES},
+            "stage": STAGE_CODE,
             "outcome": {"type": "string", "enum": ["executed", "skipped", "escalated"]},
             "reason_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]*$"},
+            "component": {"type": "string", "minLength": 1, "maxLength": 128},
             "scope": arr({"type": "integer", "minimum": 1}),
-            "duration_ms": {"type": "integer", "minimum": 0},
         },
         ["stage", "outcome"],
     ),
@@ -485,6 +510,23 @@ STAGE_RUN = {
     "then": {},
     "else": {"required": ["reason_code"]},
 }
+# The output's shared definitions: those of the layers, with stage codes and one-language rule messages,
+# without the fields that only the working document has
+OUTPUT_DEFS = copy.deepcopy(DEFS)
+del OUTPUT_DEFS["field"]["properties"]["required"]
+del OUTPUT_DEFS["field"]["properties"]["currency"]
+del OUTPUT_DEFS["entity"]["properties"]["currency"]
+OUTPUT_DEFS["provenance"]["properties"]["stage"] = STAGE_CODE
+OUTPUT_DEFS["entity"]["properties"]["normalized_value"] = {"type": ["string", "number", "null"]}
+OUTPUT_DEFS["validation_result"]["properties"]["message"] = {"type": "string", "minLength": 1, "maxLength": 500}
+OUTPUT_DEFS["validation_result"]["required"] = [
+    "rule_id",
+    "rule_version",
+    "kind",
+    "result",
+    "severity",
+    "element_refs",
+]
 OUTPUT_BODY = obj(
     {
         "schema_version": {"const": OUTPUT_VERSION},
@@ -498,18 +540,7 @@ OUTPUT_BODY = obj(
                     "enum": ["application/pdf", "image/jpeg", "image/png", "image/tiff"],
                 },
                 "page_count": {"type": "integer", "minimum": 1},
-                "pages": arr(
-                    obj(
-                        {
-                            "page": {"type": "integer", "minimum": 1},
-                            "width": {"type": "number", "exclusiveMinimum": 0},
-                            "height": {"type": "number", "exclusiveMinimum": 0},
-                            "text_source": {"type": "string", "enum": TEXT_SOURCES},
-                        },
-                        ["page", "width", "height", "text_source"],
-                    ),
-                    minItems=1,
-                ),
+                "pages": arr(PAGE, minItems=1),
                 "languages": arr({"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"}),
                 "client_reference": {"type": "string", "maxLength": 128},
                 "supersedes": ref("uuid"),
@@ -519,8 +550,8 @@ OUTPUT_BODY = obj(
         "processing": obj(
             {
                 "pipeline_version": {"type": "string", "minLength": 1},
-                "arrangement": {"type": "string", "enum": ["sequential", "gated", "routed"]},
-                "config_digest": ref("digest"),
+                "arrangement": {"type": "string", "enum": ["D1", "D2", "D3"]},
+                "config_digest": CONFIG_DIGEST,
                 "job_id": ref("uuid"),
                 "reference_date": {"type": "string", "format": "date"},
                 "started_at": DATE_TIME,
@@ -528,8 +559,7 @@ OUTPUT_BODY = obj(
                 "status": {"const": "complete"},
                 "components": arr(COMPONENT, minItems=1),
                 "stage_runs": arr(STAGE_RUN),
-                "errors": arr(NOTICE),
-                "warnings": arr(NOTICE),
+                "errors": arr(ERROR),
             },
             ["pipeline_version", "arrangement", "config_digest", "started_at", "completed_at", "status", "components"],
         ),
@@ -539,7 +569,6 @@ OUTPUT_BODY = obj(
                 "confidence": ref("confidence"),
                 "status": ref("status"),
                 "alternatives": arr(alternative, maxItems=3),
-                "pages": arr({"type": "integer", "minimum": 1}),
                 "standard_mapping": ref("standard_mapping"),
                 "provenance": ref("provenance"),
             },
@@ -568,14 +597,12 @@ OUTPUT_BODY = obj(
 VIOLATION = obj(
     {
         "rule_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]*$"},
-        "stage": {"type": "string", "enum": STAGES},
-        "component": {"type": "string", "minLength": 1},
-        "component_version": {"type": "string", "minLength": 1},
+        "stage": STAGE_CODE,
+        "component": {"type": "string", "minLength": 1, "description": "name and version"},
         "element_type": {
             "type": "string",
             "enum": ["document_type", "field", "table", "cell", "entity", "personal_data"],
         },
-        "element_id": ref("element_id"),
         "element_label": ref("message"),
         "element_path": {"type": "string", "pattern": "^(/([^/~]|~[01])*)+$", "description": "JSON Pointer"},
         "page": {"type": ["integer", "null"], "minimum": 1},
@@ -585,7 +612,6 @@ VIOLATION = obj(
         "rule_id",
         "stage",
         "component",
-        "component_version",
         "element_type",
         "element_label",
         "element_path",
@@ -596,7 +622,7 @@ VIOLATION = obj(
 FAILURE = obj(
     {
         "reason_code": {"type": "string", "enum": REASON_CODES},
-        "stage": {"type": "string", "enum": STAGES},
+        "stage": STAGE_CODE,
         "message": ref("message"),
     },
     ["reason_code", "stage", "message"],
@@ -604,20 +630,18 @@ FAILURE = obj(
 PROBLEM_BODY = {
     **obj(
         {
-            "type": {"type": "string", "pattern": "^urn:ai4evidence:problem:[a-z0-9-]+$"},
+            "type": {"type": "string", "format": "uri", "pattern": "^urn:ai4evidence:problem:[a-z0-9-]+$"},
             "title": {"type": "string", "minLength": 1, "maxLength": 200},
-            "title_el": {"type": "string", "minLength": 1, "maxLength": 200},
             "status": {"type": "integer", "enum": [422, 500]},
             "detail": {"type": "string", "maxLength": 500},
-            "instance": {"type": "string", "pattern": "^urn:uuid:"},
-            "schema_version": {"const": PROBLEM_VERSION},
+            "instance": {"type": "string", "format": "uri-reference", "minLength": 1},
             "document_id": ref("uuid"),
             "job_id": ref("uuid"),
             "client_reference": {"type": "string", "maxLength": 128},
-            "document_digest": ref("digest"),
+            "digest": ref("digest"),
             "outcome": {"type": "string", "enum": ["rejected", "failed"]},
             "pipeline_version": {"type": "string"},
-            "occurred_at": DATE_TIME,
+            "config_digest": CONFIG_DIGEST,
             "violations": arr(VIOLATION, minItems=1),
             "failure": FAILURE,
         },
@@ -646,15 +670,14 @@ def extra_schemas() -> dict[Path, dict[str, Any]]:
             f"output:{OUTPUT_VERSION}",
             f"AI4Evidence output {OUTPUT_VERSION}",
             OUTPUT_BODY,
-            [],
             "Labelled, traceable data from one supporting document. Every element carries provenance with at "
             "least one page region. No file name is stored anywhere.",
+            OUTPUT_DEFS,
         ),
         SCHEMAS / f"ai4evidence-problem.schema.{PROBLEM_VERSION}.json": schema(
             f"problem:{PROBLEM_VERSION}",
             f"AI4Evidence problem report {PROBLEM_VERSION} (RFC 9457 problem details)",
             PROBLEM_BODY,
-            [],
             "A rejected (HTTP 422, provenance or schema violations) or failed (reason code) document. Messages never "
             "contain document text.",
         ),

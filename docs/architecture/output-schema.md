@@ -26,6 +26,19 @@ The output is designed around three properties:
 The tables below come straight from the schema files. "Required: no" means the property may be absent;
 "No other properties are allowed" means `additionalProperties: false`.
 
+Names and types follow the reference schemas of Π1 (Annex A). The few fields this version adds are
+optional and are listed in [ADR-0020](../adr/0020-output-aligned-with-reference-schemas.md);
+`tests/test_output_schemas.py` checks both directions.
+
+The output and the problem report name the stages by code. The code, the configuration and the logs use
+names:
+
+| Code | Stage | Code | Stage | Code | Stage |
+|---|---|---|---|---|---|
+| `S0` | `intake` | `S3` | `entities` | `S6` | `rules` |
+| `S1` | `text` | `S4` | `fields` | `S7` | `mapping` |
+| `S2` | `classification` | `S5` | `personal_data` | `S8` | `assembly` |
+
 ## Contents
 
 - [Top level](#top-level)
@@ -91,14 +104,20 @@ No other properties are allowed.
 is always `application/pdf`. Each entry of `pages` gives the page size in PDF points and `text_source`,
 where the page's text came from: `text_layer` (the PDF's own text) or `ocr`; `mixed` is reserved for pages
 that combine both and is not produced yet. All bounding boxes in the output are relative to these sizes.
+`width` and `height` are optional in the schema; the pipeline always writes them. `language` is the page's
+main language, when it was recognised. `quality` holds the signals that decided between the text layer and
+OCR (character counts and shares, `embedded_chars`) and, for OCR pages, `ocr_mean_word_confidence`; it never
+holds text.
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/document/properties/pages/items -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
-| `page` | integer | yes | minimum 1 |
-| `width` | number | yes | exclusiveMinimum 0 |
-| `height` | number | yes | exclusiveMinimum 0 |
+| `number` | integer | yes | minimum 1 |
+| `width` | number | no | exclusiveMinimum 0; PDF points |
+| `height` | number | no | exclusiveMinimum 0; PDF points |
 | `text_source` | enum: `"text_layer"`, `"ocr"`, `"mixed"` | yes |  |
+| `language` | string | no | pattern "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" |
+| `quality` | object | no | text quality signals of the page, never text |
 
 No other properties are allowed.
 <!-- /schema-table -->
@@ -111,8 +130,8 @@ Records how the output was produced, so that a result can be reproduced and audi
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
 | `pipeline_version` | string | yes | minLength 1 |
-| `arrangement` | enum: `"sequential"`, `"gated"`, `"routed"` | yes |  |
-| `config_digest` | `digest` | yes |  |
+| `arrangement` | enum: `"D1"`, `"D2"`, `"D3"` | yes |  |
+| `config_digest` | string | yes | pattern "^sha256:[0-9a-f]{64}$"; digest of the whole configuration used by the run |
 | `job_id` | `uuid` | no |  |
 | `reference_date` | string | no | format "date" |
 | `started_at` | string | yes | format "date-time" |
@@ -121,13 +140,12 @@ Records how the output was produced, so that a result can be reproduced and audi
 | `components` | array of object | yes | minItems 1 |
 | `stage_runs` | array of object | no |  |
 | `errors` | array of object | no |  |
-| `warnings` | array of object | no |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
-`arrangement` names the stage layout. At this version only `sequential` is implemented; `gated` and
-`routed` are reserved values (see [pipeline.md](pipeline.md#the-sequential-layout)). `config_digest` is the
+`arrangement` names the stage layout: `D1` sequential, `D2` gated, `D3` routed. At this version only `D1` is
+implemented (see [pipeline.md](pipeline.md#the-sequential-layout)). `config_digest` is `sha256:` and the
 SHA-256 of the configuration actually used, so two outputs with the same digest were produced with the
 same document types, templates, rules, thresholds and mappings. `reference_date` is the date that
 date rules were evaluated against (`--reference-date`, default: the run date).
@@ -137,16 +155,25 @@ Each component that ran is listed once:
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/processing/properties/components/items -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | yes |  |
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
 | `component` | string | yes | minLength 1; maxLength 128 |
 | `version` | string | yes | minLength 1; maxLength 64 |
 | `artifact_digest` | string | yes | pattern "^(sha256:[0-9a-f]{64}\|unknown)$"; digest of the image or artifact bundle that ran the component |
-| `model_revisions` | object | no |  |
+| `model_revisions` | array of object | no |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
-`model_revisions` maps a model name to the revision that was loaded, for example the Docling layout and
+<!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/processing/properties/components/items/properties/model_revisions/items -->
+| Field | Type | Required | Constraints and notes |
+|---|---|---|---|
+| `model` | string | yes | minLength 1 |
+| `revision` | string | yes | minLength 1 |
+
+No other properties are allowed.
+<!-- /schema-table -->
+
+`model_revisions` lists each model with the revision that was loaded, for example the Docling layout and
 table models (revisions from `models.lock`) or the document-type classifier (`sha256:` of its model
 file). `artifact_digest` is the image digest when the run happens inside the release image
 (`AI4E_IMAGE_DIGEST`) and `unknown` otherwise.
@@ -154,37 +181,34 @@ file). `artifact_digest` is the image digest when the run happens inside the rel
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/processing/properties/stage_runs/items -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | yes |  |
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
 | `outcome` | enum: `"executed"`, `"skipped"`, `"escalated"` | yes |  |
 | `reason_code` | string | no | pattern "^[A-Z][A-Z0-9-]*$" |
+| `component` | string | no | minLength 1; maxLength 128 |
 | `scope` | array of integer | no | items minimum 1 |
-| `duration_ms` | integer | no | minimum 0 |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
 In the sequential layout every stage has `outcome: executed`. `skipped` and `escalated` are reserved for
-gated and routed layouts.
+gated and routed layouts. `component` is allowed but not written: `components` already names it.
 
-<!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/processing/properties/warnings/items -->
+`errors` is reserved; a run that
+has an error does not produce `result.json`.
+
+<!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/processing/properties/errors/items -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
 | `code` | string | yes | pattern "^[A-Z][A-Z0-9-]*$" |
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | no |  |
-| `message` | `message` | yes |  |
-| `element_refs` | array of `element_id` | no |  |
+| `message` | string | yes | minLength 1; maxLength 500 |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
-The only warning code emitted at this version is `THRESHOLD-DEFAULT`, added once for each threshold
-section missing from `config/thresholds.yaml` (see
-[confidence-and-provenance.md](confidence-and-provenance.md#thresholds)). `errors` has the same item
-shape and is reserved; a run that has an error does not produce `result.json`.
-
 ## document_type
 
-The result of classification (stage `classification`).
+The result of classification (stage `S2`, `classification`).
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/properties/document_type -->
 | Field | Type | Required | Constraints and notes |
@@ -193,7 +217,6 @@ The result of classification (stage `classification`).
 | `confidence` | `confidence` | yes |  |
 | `status` | `status` | yes |  |
 | `alternatives` | array of object | no | maxItems 3 |
-| `pages` | array of integer | no | items minimum 1 |
 | `standard_mapping` | `standard_mapping` | no |  |
 | `provenance` | `provenance` | yes |  |
 
@@ -215,7 +238,7 @@ No other properties are allowed.
 
 ## Fields
 
-A field is a named value defined by the template of the document type (stage `fields`). A template field
+A field is a named value defined by the template of the document type (stage `S4`, `fields`). A template field
 that was searched for but not found is still present, with `value: null`.
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/field -->
@@ -226,8 +249,6 @@ that was searched for but not found is still present, with `value: null`.
 | `value_type` | enum: `"string"`, `"number"`, `"integer"`, `"boolean"`, `"date"`, `"monetary_amount"`, `"identifier"` | yes |  |
 | `value` | `field_value` | yes |  |
 | `normalized_value` | `field_value` | no |  |
-| `currency` | string | no | pattern "^[A-Z]{3}$" |
-| `required` | boolean | no |  |
 | `confidence` | `confidence` | no |  |
 | `status` | `status` | no |  |
 | `entity_refs` | array of `element_id` | no |  |
@@ -242,14 +263,14 @@ No other properties are allowed.
 - `value` is the text as read; `normalized_value` is the parsed form (ISO 8601 date, number, identifier
   without separators). If a date or amount cannot be parsed, the field keeps `value`, its
   `normalized_value` is `null`, and its confidence is set to 0.3.
-- `required` copies the template's `required` flag; rule `R-REQUIRED-FIELDS` checks it.
 - `entity_refs` lists the entities the value was taken from or matched with.
 - A field with `value: null` has no `confidence` and no `status`, and its provenance has
   `basis: searched` with whole-page regions: the pages that were searched.
 
 ## Tables and cells
 
-Tables are detected in stage `text` (Docling TableFormer) and given element IDs in stage `fields`.
+Tables are detected in stage `S1` (`text`, Docling TableFormer) and given element IDs in stage `S4`
+(`fields`).
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/table -->
 | Field | Type | Required | Constraints and notes |
@@ -275,20 +296,18 @@ No other properties are allowed.
 | `column_span` | integer | yes | minimum 1 |
 | `is_header` | boolean | yes |  |
 | `text` | string | yes |  |
-| `confidence` | `confidence` | no |  |
-| `status` | `status` | no |  |
 | `provenance` | `provenance` | yes |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
 Rows and columns count from 0. A cell ID is `t-N-cR-C` (row `R`, column `C`) for table `t-N`. At this
-version tables and cells carry no `confidence` and therefore no `status`: the table model's scores are
-not exposed (see [assumptions-and-open-questions.md](assumptions-and-open-questions.md#known-gaps)).
+version tables carry no `confidence` and therefore no `status`, and cells never do: the table model's
+scores are not exposed (see [assumptions-and-open-questions.md](assumptions-and-open-questions.md#known-gaps)).
 
 ## Entities
 
-Entities are typed spans found by rule recognisers (stage `entities`), independently of any template.
+Entities are typed spans found by rule recognisers (stage `S3`, `entities`), independently of any template.
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/entity -->
 | Field | Type | Required | Constraints and notes |
@@ -297,8 +316,7 @@ Entities are typed spans found by rule recognisers (stage `entities`), independe
 | `type` | enum: `"PERSON"`, `"ORGANIZATION"`, `"LOCATION"`, `"DATE"`, `"MONETARY_AMOUNT"`, `"DOCUMENT_NUMBER"`, `"IDENTIFIER"` | yes |  |
 | `scheme` | enum: `"AFM"`, `"AMKA"`, `"ADT"`, `"IBAN"`, `"ADA"`, `"PROTOCOL_NUMBER"`, `"GEMI"` | no |  |
 | `text` | string | yes |  |
-| `normalized_value` | `field_value` | no |  |
-| `currency` | string | no | pattern "^[A-Z]{3}$" |
+| `normalized_value` | string or number or null | no |  |
 | `confidence` | `confidence` | yes |  |
 | `status` | `status` | yes |  |
 | `standard_mapping` | `standard_mapping` | no |  |
@@ -314,7 +332,7 @@ still be reviewed.
 
 ## Personal-data marks
 
-A mark records that a span is personal data (stage `personal_data`). Marks point at regions; they never
+A mark records that a span is personal data (stage `S5`, `personal_data`). Marks point at regions; they never
 copy or redact the value.
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/personal_data_mark -->
@@ -335,18 +353,18 @@ The categories are interim (see [assumptions-and-open-questions.md](assumptions-
 
 ## Validation results
 
-One result per rule in `config/rules.yaml` that applies to the document type (stage `rules`).
+One result per rule in `config/rules.yaml` that applies to the document type (stage `S6`, `rules`).
 
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/validation_result -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
 | `rule_id` | string | yes | pattern "^[A-Z][A-Z0-9-]*$" |
-| `rule_version` | string | no |  |
-| `kind` | enum: `"validity"`, `"completeness"`, `"consistency"` | no |  |
+| `rule_version` | string | yes |  |
+| `kind` | enum: `"validity"`, `"completeness"`, `"consistency"` | yes |  |
 | `result` | enum: `"pass"`, `"fail"`, `"inconclusive"`, `"not_applicable"`, `"error"` | yes |  |
-| `severity` | enum: `"error"`, `"warning"` | yes |  |
+| `severity` | enum: `"info"`, `"warning"`, `"error"` | yes |  |
 | `element_refs` | array of `element_id` | yes |  |
-| `message` | `message` | no |  |
+| `message` | string | no | minLength 1; maxLength 500 |
 
 No other properties are allowed.
 <!-- /schema-table -->
@@ -355,12 +373,13 @@ For validity and consistency rules, `result` is `inconclusive` when an input fie
 value or is `below_threshold`: such a rule never passes or fails on a value the pipeline is not confident
 about. A completeness rule `fail`s when an input is missing and is `inconclusive` when one is below
 threshold. `not_applicable` means the rule does not apply to the document type; `error` means the check
-itself could not run. `message` (from the rule definition) is set only on `fail` and never repeats a
-value. `element_refs` lists the fields the rule read.
+itself could not run. `severity` is the rule's own: `info`, `warning` or `error`. `message` is the Greek
+message of the rule definition; it is set only on `fail` and never repeats a value. `element_refs` lists
+the fields the rule read.
 
 ## Standard mapping
 
-Fields and the document type carry a `standard_mapping` (stage `mapping`) that links them to terms in
+Fields and the document type carry a `standard_mapping` (stage `S7`, `mapping`) that links them to terms in
 public vocabularies. Each mapping points to a row of the SSSOM mapping set in `config/mapping.sssom.tsv`
 through `mapping_ref`.
 
@@ -400,7 +419,7 @@ Every document type, field, table, cell, entity and personal-data mark has a `pr
 <!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/provenance -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | yes |  |
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
 | `component` | string | yes | minLength 1; maxLength 128 |
 | `regions` | array of `region` | yes | minItems 1 |
 | `derived_from` | array of `element_id` | no |  |
@@ -487,7 +506,7 @@ The provenance rule that enforces all of this is described in
 No other properties are allowed.
 <!-- /schema-table -->
 
-<!-- schema-table: schemas/ai4evidence-output.schema.0.2.0.json#/$defs/message -->
+<!-- schema-table: schemas/ai4evidence-problem.schema.0.1.0.json#/$defs/message -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
 | `el` | string | yes | minLength 1; maxLength 500 |
@@ -496,7 +515,8 @@ No other properties are allowed.
 No other properties are allowed.
 <!-- /schema-table -->
 
-Every message is bilingual (Greek `el` and English `en`) and never contains document text.
+`message` is used by the problem report. Every such message is bilingual (Greek `el` and
+English `en`). No message ever contains document text.
 
 ## Conditional rules
 
@@ -504,9 +524,9 @@ The schema also has rules that a field table cannot show:
 
 | Where | Rule |
 |---|---|
-| `field`, `table`, `cell`, `personal_data_mark` | `dependentRequired`: if `confidence` is present, `status` must be present |
+| `field`, `table`, `personal_data_mark` | `dependentRequired`: if `confidence` is present, `status` must be present |
 | `entity` | If `type` is `DOCUMENT_NUMBER` or `IDENTIFIER`, `scheme` is required |
-| `standard_mapping` | If `status` is `mapped`, `mappings` is required with at least one item; otherwise `reason` is required |
+| `standard_mapping` | If `status` is `mapped`, `mappings` is required with at least one item; otherwise `reason` is required and `mappings` is empty or absent |
 | Problem report | If `outcome` is `rejected`: `violations` is required, `status` is 422, `failure` is not allowed. If `outcome` is `failed`: `failure` is required and `violations` is not allowed |
 
 One rule is enforced in code rather than in the schema: every region's box must have a positive width
@@ -520,25 +540,26 @@ return it unchanged as `application/problem+json`. It never carries document tex
 <!-- schema-table: schemas/ai4evidence-problem.schema.0.1.0.json# -->
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
-| `type` | string | yes | pattern "^urn:ai4evidence:problem:[a-z0-9-]+$" |
+| `type` | string | yes | pattern "^urn:ai4evidence:problem:[a-z0-9-]+$"; format "uri" |
 | `title` | string | yes | minLength 1; maxLength 200 |
-| `title_el` | string | no | minLength 1; maxLength 200 |
 | `status` | enum: `422`, `500` | yes |  |
 | `detail` | string | no | maxLength 500 |
-| `instance` | string | no | pattern "^urn:uuid:" |
-| `schema_version` | const `"0.1.0"` | no |  |
+| `instance` | string | no | minLength 1; format "uri-reference" |
 | `document_id` | `uuid` | yes |  |
 | `job_id` | `uuid` | yes |  |
 | `client_reference` | string | no | maxLength 128 |
-| `document_digest` | `digest` | no |  |
+| `digest` | `digest` | no |  |
 | `outcome` | enum: `"rejected"`, `"failed"` | yes |  |
 | `pipeline_version` | string | no |  |
-| `occurred_at` | string | no | format "date-time" |
+| `config_digest` | string | no | pattern "^sha256:[0-9a-f]{64}$"; digest of the whole configuration used by the run |
 | `violations` | array of object | no | minItems 1 |
 | `failure` | object | no |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
+
+`title` and `detail` are in Greek. `digest` is the digest of the received file and `config_digest` that of
+the configuration.
 
 There are two outcomes:
 
@@ -553,11 +574,9 @@ There are two outcomes:
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
 | `rule_id` | string | yes | pattern "^[A-Z][A-Z0-9-]*$" |
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | yes |  |
-| `component` | string | yes | minLength 1 |
-| `component_version` | string | yes | minLength 1 |
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
+| `component` | string | yes | minLength 1; name and version |
 | `element_type` | enum: `"document_type"`, `"field"`, `"table"`, `"cell"`, `"entity"`, `"personal_data"` | yes |  |
-| `element_id` | `element_id` | no |  |
 | `element_label` | `message` | yes |  |
 | `element_path` | string | yes | pattern "^(/([^/~]\|~[01])*)+$"; JSON Pointer |
 | `page` | integer or null | yes | minimum 1 |
@@ -570,19 +589,22 @@ No other properties are allowed.
 | Field | Type | Required | Constraints and notes |
 |---|---|---|---|
 | `reason_code` | enum: `"FILE-CORRUPT"`, `"FILE-ENCRYPTED"`, `"FILE-UNSUPPORTED-TYPE"`, `"FILE-TOO-LARGE"`, `"FILE-PAGE-LIMIT"`, `"STAGE-ERROR"` | yes |  |
-| `stage` | enum: `"intake"`, `"text"`, `"classification"`, `"entities"`, `"fields"`, `"personal_data"`, `"rules"`, `"mapping"`, `"assembly"` | yes |  |
+| `stage` | enum: `"S0"`, `"S1"`, `"S2"`, `"S3"`, `"S4"`, `"S5"`, `"S6"`, `"S7"`, `"S8"` | yes |  |
 | `message` | `message` | yes |  |
 
 No other properties are allowed.
 <!-- /schema-table -->
 
+A violation's `component` is the component's name and version, for example `template 0.2.0`; when the
+element names a different component from its stage's, the name alone.
+
 | `reason_code` | Stage | Cause |
 |---|---|---|
-| `FILE-CORRUPT` | `intake` | The file cannot be parsed as a PDF or image |
-| `FILE-ENCRYPTED` | `intake` | The PDF is encrypted |
-| `FILE-UNSUPPORTED-TYPE` | `intake` | The file is not a PDF, JPEG, PNG or TIFF |
-| `FILE-TOO-LARGE` | `intake` | The file is larger than 50 MiB |
-| `FILE-PAGE-LIMIT` | `intake` | The document has more than 100 pages |
+| `FILE-CORRUPT` | `S0` | The file cannot be parsed as a PDF or image |
+| `FILE-ENCRYPTED` | `S0` | The PDF is encrypted |
+| `FILE-UNSUPPORTED-TYPE` | `S0` | The file is not a PDF, JPEG, PNG or TIFF |
+| `FILE-TOO-LARGE` | `S0` | The file is larger than 50 MiB |
+| `FILE-PAGE-LIMIT` | `S0` | The document has more than 100 pages |
 | `STAGE-ERROR` | any | A stage exited with an error, timed out or wrote an invalid layer |
 
 ## Worked example
@@ -602,23 +624,26 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
     "media_type": "application/pdf",
     "input_media_type": "application/pdf",
     "page_count": 1,
-    "pages": [{ "page": 1, "width": 595.28, "height": 841.89, "text_source": "ocr" }],
+    "pages": [{ "number": 1, "width": 595.28, "height": 841.89, "text_source": "ocr", "language": "el",
+                "quality": { "greek_share": 0.7402, "ocr_mean_word_confidence": 0.9092, "…": "…" } }],
     "languages": ["el"],
     "client_reference": "TENDER-2026-001"
   },
   "processing": {
     "pipeline_version": "0.2.0",
-    "arrangement": "sequential",
+    "arrangement": "D1",
+    "config_digest": "sha256:cccc…cccc",
     "reference_date": "2026-12-17",
     "status": "complete",
     "components": [
       "…",
-      { "stage": "text", "component": "pdfium+tesseract", "version": "0.2.0+tesseract-5.5.0",
+      { "stage": "S1", "component": "pdfium+tesseract", "version": "0.2.0+tesseract-5.5.0",
         "artifact_digest": "unknown",
-        "model_revisions": { "docling_layout_heron": "8f39ad3c…", "docling_tableformer": "fc0f2d45…",
-                             "tessdata_best": "e12c65a9…" } },
-      { "stage": "classification", "component": "tfidf-logreg", "version": "0.2.0", "artifact_digest": "unknown",
-        "model_revisions": { "doc-type-classifier": "sha256:72908432…" } },
+        "model_revisions": [{ "model": "docling_layout_heron", "revision": "8f39ad3c…" },
+                            { "model": "docling_tableformer", "revision": "fc0f2d45…" },
+                            { "model": "tessdata_best", "revision": "e12c65a9…" }] },
+      { "stage": "S2", "component": "tfidf-logreg", "version": "0.2.0", "artifact_digest": "unknown",
+        "model_revisions": [{ "model": "doc-type-classifier", "revision": "sha256:72908432…" }] },
       "…"
     ],
     "stage_runs": ["…nine entries, all executed…"]
@@ -631,8 +656,7 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
       { "code": "social_security_clearance_certificate", "confidence": 0.0055 },
       { "code": "gemi_general_certificate", "confidence": 0.003 }
     ],
-    "pages": [1],
-    "provenance": { "stage": "classification", "component": "tfidf-logreg",
+    "provenance": { "stage": "S2", "component": "tfidf-logreg",
                     "regions": [{ "page": 1, "bbox": [0.0, 0.0, 595.28, 791.89] }] },
     "standard_mapping": { "status": "pending",
                           "reason": "OOTS evidence types are not fixed yet; the document type is mapped when they are." }
@@ -644,12 +668,11 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
       "value_type": "identifier",
       "value": "998877666",
       "normalized_value": "998877666",
-      "required": true,
       "confidence": 0.9604,
       "status": "accepted",
       "entity_refs": ["e-5"],
       "provenance": {
-        "stage": "fields",
+        "stage": "S4",
         "component": "template",
         "regions": [{ "page": 1, "bbox": [232.32, 202.08, 288.48, 210.0], "text_span": { "start": 183, "end": 192 } }],
         "basis": "derived",
@@ -673,12 +696,11 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
       "value_type": "date",
       "value": "0702/2027",
       "normalized_value": "2027-02-07",
-      "required": true,
       "confidence": 0.7592,
       "status": "below_threshold",
       "entity_refs": ["e-8"],
       "provenance": {
-        "stage": "fields",
+        "stage": "S4",
         "component": "template",
         "regions": [{ "page": 1, "bbox": [231.84, 320.4, 293.28, 327.84], "text_span": { "start": 409, "end": 418 } }],
         "basis": "derived",
@@ -699,7 +721,7 @@ certificate whose expiry date is smudged, run with `--reference-date 2026-12-17`
       "normalized_value": "2027-02-07",
       "confidence": 0.549,
       "status": "below_threshold",
-      "provenance": { "stage": "entities", "component": "rules",
+      "provenance": { "stage": "S3", "component": "rules",
                       "regions": [{ "page": 1, "bbox": [231.84, 320.4, 293.28, 327.84], "text_span": { "start": 409, "end": 418 } }],
                       "basis": "extracted" },
       "standard_mapping": { "status": "not_applicable", "reason": "A date is a value type, not a concept to map." }
@@ -747,8 +769,7 @@ clearance certificate without the expiry date, built by `make fixtures`) gives t
   "name": "valid_until",
   "value_type": "date",
   "value": null,
-  "required": true,
-  "provenance": { "stage": "fields", "component": "template",
+  "provenance": { "stage": "S4", "component": "template",
                   "regions": [{ "page": 1, "bbox": [0.0, 0.0, 595.28, 841.89] }], "basis": "searched" },
   "standard_mapping": { "status": "no_match",
                         "reason": "Core Business has no property for the validity end of a certificate about the business." }
@@ -757,7 +778,7 @@ clearance certificate without the expiry date, built by `make fixtures`) gives t
 
 It has no confidence and no status, and its region is the whole page that was searched. In that run
 `R-CERT-VALID-ON-REFDATE` is `inconclusive` and the completeness rule `R-REQUIRED-FIELDS` is `fail`,
-with its message: `{"el": "Λείπουν υποχρεωτικά πεδία.", "en": "Required fields are missing."}`.
+with its message: `"Λείπουν υποχρεωτικά πεδία."`.
 
 ### Problem reports
 
@@ -767,8 +788,8 @@ The fields stage's layer fails its schema, the orchestrator applies PROV-001 to 
 rejected with one violation at `/fields/4`.
 [`schemas/examples/problem-failed.json`](../../schemas/examples/problem-failed.json) is reference case D:
 case A truncated to 600 bytes, which fails at intake with `FILE-CORRUPT`. Both use the same placeholders
-for volatile values as the output example. Neither carries `instance` or `occurred_at`: the schema
-allows them, but the pipeline does not set them at this version.
+for volatile values as the output example. Neither carries `instance`: the schema allows it, but the
+pipeline does not set it at this version.
 
 The reference cases (`make cases`, expectations in `fixtures/reference/expected/`) regenerate all three
 situations.
@@ -790,19 +811,31 @@ drafts need the changes below.
 
 ### 0.2.0-draft → 0.2.0
 
-| Area | Change |
-|---|---|
-| `document` | Added `input_media_type`. `media_type` is now always `application/pdf`. `pages[]` changed from `{number, text_source, language, quality}` to `{page, width, height, text_source}`: the page size is needed to interpret boxes; language and quality moved to the working document |
-| Digests | `document.digest` and `processing.config_digest` are objects `{algorithm, value}` with `algorithm` limited to `sha256` |
-| `document_type` | Added `pages` |
-| `provenance` | Added `basis` (`extracted`, `derived`, `searched`); `stage` is an enum of the nine stage names |
-| `field` | Added `currency` and `required` |
-| `entity` | Added `currency`; `scheme` is an enum, required for `DOCUMENT_NUMBER` and `IDENTIFIER` |
-| `personal_data_mark` | `category` is an enum |
-| `processing` | `arrangement` values changed from `D1`/`D2`/`D3` to `sequential`/`gated`/`routed`. `model_revisions` changed from an array of `{model, revision}` to an object keyed by model. Added `job_id`, `reference_date` and `warnings`. Error and warning messages are bilingual objects and can carry `element_refs`. `stage_runs` items dropped `component` and added `duration_ms` |
-| `mapping` | `mapping_ref` is required |
-| `cell` | `row_span`, `column_span` and `is_header` are required; cells can carry `confidence` and `status` |
-| `validation_result` | `element_refs` is required; `kind` and `rule_version` are optional; `message` is a bilingual object; `severity` changed from `info`/`warning`/`error` to `error`/`warning` |
+Names and types are those of the draft. A document that follows the draft is valid here once its
+`schema_version` is `0.2.0`, within the narrower values below. The output differs from the draft only by
+the version and the optional additions. The decision is recorded in
+[ADR-0020](../adr/0020-output-aligned-with-reference-schemas.md).
 
-The problem report (`0.1.0`) is new in this version; the drafts had no separate schema for rejections
-and failures.
+| Area | Added, always optional |
+|---|---|
+| `document` | `input_media_type` |
+| `processing` | `job_id`, `reference_date` |
+| `provenance` | `basis` (`extracted`, `derived`, `searched`) |
+
+Fields that earlier builds of 0.2.0 wrote and this one does not: `document_type.pages`,
+`processing.warnings`, `fields[].required`, and `currency` in fields and entities.
+
+| Area | Narrower or wider than the draft |
+|---|---|
+| `document.pages[]` | `width` and `height` are optional (required in the draft); the pipeline always writes them |
+| Digests | `document.digest.algorithm` is `sha256`; `config_digest` is `sha256:` and 64 hexadecimal digits |
+| `document` | `media_type` is `application/pdf`; identifiers are UUIDs |
+| `entity`, `personal_data_mark` | `scheme` and `category` are enums |
+| `mapping` | `mapping_ref` is required |
+| `cell` | `row_span`, `column_span` and `is_header` are required |
+| `validation_result` | `element_refs` is required |
+| Text values | Patterns and maximum lengths as shown in the tables above; at most three `alternatives` |
+
+The problem report (`0.1.0`) has exactly the properties of the reference problem schema. It is narrower in
+three values: `type` is a `urn:ai4evidence:problem:` URN, `status` is 422 or 500, and `page` is always
+present in a violation (`null` when unknown).

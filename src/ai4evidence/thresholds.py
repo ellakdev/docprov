@@ -6,6 +6,8 @@ from typing import Any
 
 from ai4evidence.textview import load_yaml
 
+SECTIONS = ("document_type", "entities", "fields", "tables", "personal_data")
+
 
 class Thresholds:
     def __init__(self, data: dict[str, Any]):
@@ -15,6 +17,10 @@ class Thresholds:
     def load(cls, config_dir: Path) -> Thresholds:
         p = config_dir / "thresholds.yaml"
         return cls(load_yaml(p) if p.exists() else {})
+
+    def missing(self) -> list[str]:
+        """Kinds of element without a section in the file; the code defaults apply to them."""
+        return [s for s in SECTIONS if s not in self.data]
 
     def document_type(self, code: str) -> float:
         d = self.data.get("document_type", {}) or {}

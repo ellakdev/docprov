@@ -5,8 +5,8 @@ import datetime as dt
 from typing import Any
 
 from ai4evidence import __version__
+from ai4evidence.stagekit import STAGE_CODES
 
-SCHEMA_VERSION = "0.1.0"
 FAILURE_MESSAGES = {
     "FILE-CORRUPT": ("Το αρχείο είναι κατεστραμμένο ή δεν διαβάζεται.", "The file is corrupt or unreadable."),
     "FILE-ENCRYPTED": ("Το αρχείο είναι κρυπτογραφημένο.", "The file is encrypted."),
@@ -23,14 +23,16 @@ def now() -> str:
 
 def _base(ids: dict[str, Any]) -> dict[str, Any]:
     p: dict[str, Any] = {
-        "schema_version": SCHEMA_VERSION,
         "document_id": ids["document_id"],
         "job_id": ids["job_id"],
     }
     if ids.get("client_reference"):
         p["client_reference"] = ids["client_reference"]
     if ids.get("digest"):
-        p["document_digest"] = ids["digest"]
+        p["digest"] = ids["digest"]
+    p["pipeline_version"] = __version__
+    if ids.get("config_digest"):
+        p["config_digest"] = ids["config_digest"]
     return p
 
 
@@ -38,13 +40,11 @@ def rejected(ids: dict[str, Any], violations: list[dict[str, Any]]) -> dict[str,
     n = len(violations)
     return {
         "type": "urn:ai4evidence:problem:provenance-missing",
-        "title": "Output rejected: elements without provenance",
-        "title_el": "Η έξοδος απορρίφθηκε: στοιχεία χωρίς προέλευση",
+        "title": "Η έξοδος απορρίφθηκε: στοιχεία χωρίς προέλευση",
         "status": 422,
-        "detail": f"{n} element{'s' if n != 1 else ''} without a page region.",
+        "detail": f"{n} {'στοιχεία' if n != 1 else 'στοιχείο'} χωρίς περιοχή σελίδας. Η έξοδος δεν παραδόθηκε.",
         **_base(ids),
         "outcome": "rejected",
-        "pipeline_version": __version__,
         "violations": violations,
     }
 
@@ -54,11 +54,9 @@ def failed(ids: dict[str, Any], stage: str, reason_code: str) -> dict[str, Any]:
     el, en = FAILURE_MESSAGES[code]
     return {
         "type": "urn:ai4evidence:problem:" + code.lower(),
-        "title": "Document processing failed",
-        "title_el": "Η επεξεργασία του εγγράφου απέτυχε",
+        "title": "Η επεξεργασία του εγγράφου απέτυχε",
         "status": 422 if code.startswith("FILE-") else 500,
         **_base(ids),
         "outcome": "failed",
-        "pipeline_version": __version__,
-        "failure": {"reason_code": code, "stage": stage, "message": {"el": el, "en": en}},
+        "failure": {"reason_code": code, "stage": STAGE_CODES[stage], "message": {"el": el, "en": en}},
     }

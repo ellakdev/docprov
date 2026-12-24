@@ -173,13 +173,13 @@ apart from stage names, and the document-type classifier was the same model. Res
   are entities or template fields.
 - **Tables and cells carry no confidence or status**: the table model's scores are not passed through
   (`src/ai4evidence/text/tables.py`, `build_tables` in `src/ai4evidence/stages/fields.py`).
-- **Only the sequential arrangement.** `gated` and `routed`, and the `skipped`/`escalated` stage-run
+- **Only the sequential arrangement (`D1`).** `D2` (gated) and `D3` (routed), and the `skipped`/`escalated` stage-run
   outcomes, are reserved in the schema but not implemented (`config/pipeline.yaml`).
 - **No human-review interface.** Review is signalled by `below_threshold`, `inconclusive` and
   `value: null` only.
 - **Vocabulary mapping covers two fields** (`tax_id`, `legal_name`); Core Person and Core Location
   versions are unverified and OOTS is not fixed (`config/mapping.yaml`, `config/vocabularies.yaml`).
-- **`processing.errors` and `stage_runs[].duration_ms`** are in the schema but not filled: durations
+- **`processing.errors` and `stage_runs[].component`** are in the schema but not filled. Stage durations
   are logged only, to keep outputs identical between runs.
 
 ### Build and operation
