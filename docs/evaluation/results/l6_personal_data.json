@@ -1,0 +1,5297 @@
+{
+ "capability": "L6",
+ "title": "Λ6 Personal-data detection and marking",
+ "unit": "labelled personal value (recall); mark (precision)",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   },
+   "model:gliner_multi_pii-v1": {
+    "revision": "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d",
+    "source": "huggingface.co/urchade/gliner_multi_pii-v1"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "candidates": [
+  {
+   "id": "presidio-own",
+   "name": "Presidio analyzer with own pattern recognisers, Σ3 entities and Σ4 person context (shipped)",
+   "role": "shipped",
+   "component": "presidio-analyzer",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "MIT AND EUPL-1.2",
+    "weights": "none"
+   },
+   "coverage": "Greek and English; categories from config; no NC models (Presidio's default Greek models are excluded, Β.9); marks stay when below threshold.",
+   "selected": true
+  },
+  {
+   "id": "gliner-pii",
+   "name": "GLiNER multi PII v1 zero-shot",
+   "role": "alternative",
+   "component": "gliner 0.2.30",
+   "version": "",
+   "revision": "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Declared languages en, fr, de, es, pt, it (not Greek); spans mapped to word boxes; separate Python 3.14 environment.",
+   "selected": false
+  },
+  {
+   "id": "union",
+   "name": "Shipped marks ∪ GLiNER PII marks",
+   "role": "alternative",
+   "component": "presidio-analyzer + gliner",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "MIT AND EUPL-1.2 AND Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "As both; a value is marked if either marks it.",
+   "selected": false
+  }
+ ],
+ "metrics": [
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8406,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8406,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9567,
+   "n": 462,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 84,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8337,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8337,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9651,
+   "n": 373,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 72,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8723,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8723,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9213,
+   "n": 89,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 12,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8406,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8406,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9567,
+   "n": 462,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 84,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.1897,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.1897,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.4,
+   "n": 25,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 47,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9291,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9291,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9892,
+   "n": 278,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 21,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8584,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8584,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9798,
+   "n": 99,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 16,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9117,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9117,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9625,
+   "n": 267,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 25,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.7424,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.7424,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9444,
+   "n": 180,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 59,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8224,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8224,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9615,
+   "n": 182,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 38,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8276,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8276,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9662,
+   "n": 148,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 30,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9412,
+   "n": 34,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 8,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.7647,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.7647,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9873,
+   "n": 79,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 24,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.7619,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.7619,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9846,
+   "n": 65,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 20,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.7778,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.7778,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 14,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 4,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8378,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8378,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9394,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 12,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8065,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8065,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9434,
+   "n": 53,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 12,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.9231,
+   "n": 13,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8824,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 4,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8571,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8571,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 24,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 4,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9722,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9722,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.814,
+   "n": 43,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 1,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9667,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9667,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 1,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 0.6,
+   "n": 10,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 4,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.8519,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.8519,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 23,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 4,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 31,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 1,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 0.9615,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 0.9615,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 25,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 1,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "presidio-own",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7324,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6983,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4889,
+   "n": 767,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 141,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.6975,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6559,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4974,
+   "n": 585,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 131,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.8936,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.8936,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4615,
+   "n": 182,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 10,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7324,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6983,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4889,
+   "n": 767,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 141,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7586,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.7241,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5,
+   "n": 72,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 14,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7669,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.7331,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5,
+   "n": 448,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 69,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.6195,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.5929,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4375,
+   "n": 160,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 43,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.75,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.7,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5172,
+   "n": 87,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 15,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7279,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.7032,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4846,
+   "n": 423,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 77,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.8,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.7333,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4138,
+   "n": 29,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 3,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7336,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.69,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5016,
+   "n": 315,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 61,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.6869,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6869,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5569,
+   "n": 255,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 67,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.6724,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6724,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5957,
+   "n": 188,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 57,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.75,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.75,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4478,
+   "n": 67,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 10,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.7157,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.6373,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.3244,
+   "n": 225,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 29,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.6548,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.5595,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.3143,
+   "n": 175,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 29,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.36,
+   "n": 50,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.9054,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.9054,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.3975,
+   "n": 161,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 7,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.8871,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.8871,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.4062,
+   "n": 128,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 7,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.3636,
+   "n": 33,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.9706,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.9706,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.6346,
+   "n": 52,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 1,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.9643,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.9643,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.6279,
+   "n": 43,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 1,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.6667,
+   "n": 9,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.9722,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.9722,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.7955,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 1,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.9667,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.9667,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 1,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.5455,
+   "n": 11,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.4848,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.3939,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 14,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 17,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.3704,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.2593,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 8,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 17,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.4062,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.1875,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.8571,
+   "n": 14,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 19,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 0.2692,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 0.0,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 0.75,
+   "n": 8,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 19,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "gliner-pii",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9412,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9317,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6648,
+   "n": 1229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 31,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9284,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9169,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6795,
+   "n": 958,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 31,
+   "n": 433,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6125,
+   "n": 271,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 94,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9412,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9317,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6648,
+   "n": 1229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 31,
+   "n": 527,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "d1-sequential"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.8103,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.7759,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.4742,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 11,
+   "n": 58,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9764,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9662,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6873,
+   "n": 726,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 7,
+   "n": 296,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.885,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.885,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6448,
+   "n": 259,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 13,
+   "n": 113,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.7143,
+   "n": 147,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 60,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9647,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9647,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6696,
+   "n": 690,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 10,
+   "n": 283,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6136,
+   "n": 44,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9083,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.8865,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6626,
+   "n": 495,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 21,
+   "n": 229,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9533,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9533,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.7254,
+   "n": 437,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 10,
+   "n": 214,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9425,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9425,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.7589,
+   "n": 336,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 10,
+   "n": 174,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.6139,
+   "n": 101,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 40,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "name"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.8922,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.8627,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.4967,
+   "n": 304,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 11,
+   "n": 102,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.869,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.8333,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.4958,
+   "n": 240,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 11,
+   "n": 84,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.5,
+   "n": 64,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 18,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "tax_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9189,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9189,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.5551,
+   "n": 227,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 6,
+   "n": 74,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9032,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9032,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.5635,
+   "n": 181,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 6,
+   "n": 62,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.5217,
+   "n": 46,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "address"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9706,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9706,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.7683,
+   "n": 82,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 1,
+   "n": 34,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9643,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9643,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.7612,
+   "n": 67,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 1,
+   "n": 28,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.8,
+   "n": 15,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "date_of_birth"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.8046,
+   "n": 87,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 36,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.8788,
+   "n": 66,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 30,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.5714,
+   "n": 21,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "contact"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9394,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.8788,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 43,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 2,
+   "n": 33,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9259,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.8519,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 31,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 2,
+   "n": 27,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "national_identifier"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9688,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.9556,
+   "n": 45,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 1,
+   "n": 32,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 0.9615,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 0.9615,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 0.9394,
+   "n": 33,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 1,
+   "n": 26,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 12,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 6,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "social_security_number"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 4,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "recall_same_category",
+   "value": 1.0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "precision",
+   "value": 1.0,
+   "n": 4,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  },
+  {
+   "candidate": "union",
+   "metric": "missed",
+   "value": 0,
+   "n": 2,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   },
+   "category": "financial_account"
+  }
+ ],
+ "selection": {
+  "selected": "presidio-own",
+  "justification": "The shipped recognisers reach recall 84.1% at precision 95.7%. GLiNER PII reaches recall 73.2% at precision 48.9%, and does not declare Greek among its languages; the union raises recall to 94.1% but lowers precision to 66.5%. The shipped recognisers are kept: their marks link to the elements they cover, and every missed category is listed above for targeted recognisers in Π3, rather than adding a second runtime whose false marks would each need review."
+ }
+}

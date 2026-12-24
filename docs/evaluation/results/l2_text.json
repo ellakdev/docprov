@@ -1,0 +1,3898 @@
+{
+ "capability": "L2",
+ "title": "Λ2 Text extraction",
+ "unit": "document (pages concatenated)",
+ "excluded_unreadable": 2,
+ "reference": "Text layer of the digital twin (pypdfium2), exact by construction. On digital pages the reference is that same text layer, so candidates that read it (glossAPI, embedded) score near zero there by construction; the scanned stratum is the comparison that matters. Documents without a twin (images) are timed but not scored.",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   },
+   "candidate-env": {
+    "version": "python 3.14, tools/evalcmp/requirements-candidates.txt"
+   },
+   "model:rapidocr-el-PP-OCRv5": {
+    "revision": "v3.10.0",
+    "source": "ModelScope RapidAI/RapidOCR"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "candidates": [
+  {
+   "id": "glossapi-safe",
+   "name": "glossAPI as-is (extract, safe PyPDFium backend)",
+   "role": "baseline",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "EUPL-1.2 AND MIT AND (Apache-2.0 OR BSD-3-Clause)",
+    "weights": "none"
+   },
+   "coverage": "Digital PDFs only: no OCR in the default install (its OCR plug-in is the excluded vision-language route); no word coordinates; images not accepted.",
+   "selected": false,
+   "errors": {
+    "input format not accepted (images)": 6
+   }
+  },
+  {
+   "id": "embedded",
+   "name": "Embedded text layer (pypdfium2)",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0 OR BSD-3-Clause",
+    "weights": "none"
+   },
+   "coverage": "Digital PDFs only; word coordinates.",
+   "selected": false
+  },
+  {
+   "id": "tesseract-best",
+   "name": "Tesseract 5 with tessdata_best ell+eng (every page OCR)",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Any page image; word coordinates and confidences.",
+   "selected": false
+  },
+  {
+   "id": "tesseract-fast",
+   "name": "Tesseract 5 with the distribution's fast ell+eng models",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Any page image; word coordinates and confidences.",
+   "selected": false
+  },
+  {
+   "id": "hybrid-s1",
+   "name": "Shipped Σ1: text layer when its quality passes, else Tesseract best",
+   "role": "shipped",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "EUPL-1.2 AND Apache-2.0 AND (Apache-2.0 OR BSD-3-Clause)",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Digital, scanned and image input; word coordinates; per-page quality signals (glossAPI score).",
+   "selected": true
+  },
+  {
+   "id": "docling-rapidocr",
+   "name": "Docling 2.159 with RapidOCR (PP-OCRv5 Greek, ONNX Runtime)",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "MIT AND Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Digital and scanned PDFs; text items with boxes (not words); Greek recogniser only (one language per run).",
+   "selected": false
+  },
+  {
+   "id": "docling-tesseract",
+   "name": "Docling 2.159 with Tesseract CLI (tessdata_best ell+eng)",
+   "role": "alternative",
+   "component": "",
+   "version": "",
+   "revision": "",
+   "status": "measured",
+   "licences": {
+    "code": "MIT AND Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "coverage": "Digital and scanned PDFs; text items with boxes (not words); needs a workaround for empty OSD output.",
+   "selected": false
+  }
+ ],
+ "metrics": [
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.3621,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.3652,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.6331,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.065,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.3299,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.3301,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.6697,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.065,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.4891,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.4895,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.5172,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.065,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.076,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.5,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.5,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.5,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.073,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.4887,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.4888,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.5155,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.067,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.0,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.0,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.9524,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.059,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 1.0,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.071,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 0.0,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 0.0,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.9888,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.068,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.0,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "cer",
+   "value": 1.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "wer",
+   "value": 1.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "glossapi-safe",
+   "metric": "seconds_per_page",
+   "value": 0.068,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.368,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.3839,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.632,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.026,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.3359,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.3496,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.6689,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.028,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.4942,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.5055,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.5153,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.021,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.004,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.5309,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.5348,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.4976,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.042,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.4919,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.5033,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.5145,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.021,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.0061,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.0268,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.9512,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.027,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.0057,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.024,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.9993,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.045,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 0.0092,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 0.0295,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.9871,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.04,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.034,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "cer",
+   "value": 1.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "wer",
+   "value": 1.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "embedded",
+   "metric": "seconds_per_page",
+   "value": 0.006,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.0607,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.1454,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.922,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 5.938,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.064,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.1548,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.9219,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 5.948,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.0475,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.112,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.9541,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 6.07,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 0.745,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.093,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.1641,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.9382,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 8.829,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.0654,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.1588,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.9277,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 5.51,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.0331,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.0949,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.8936,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 6.109,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.0498,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.1188,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.919,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 6.794,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.035,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.0915,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.9338,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 5.345,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 4.565,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "cer",
+   "value": 0.106,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "wer",
+   "value": 0.239,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "word_f1",
+   "value": 0.901,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-best",
+   "metric": "seconds_per_page",
+   "value": 6.89,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0657,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1579,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9078,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 2.186,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.069,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1667,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.908,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 2.192,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0528,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1266,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9382,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 2.212,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 0.656,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0956,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1717,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9242,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 3.819,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0701,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1705,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9126,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 2.397,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0438,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1139,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.8782,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 1.686,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.0505,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1301,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9119,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 1.699,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.042,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.1053,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.9204,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 1.55,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 2.271,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "cer",
+   "value": 0.1075,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "wer",
+   "value": 0.2492,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "word_f1",
+   "value": 0.8854,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "tesseract-fast",
+   "metric": "seconds_per_page",
+   "value": 3.065,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0442,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.106,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9561,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 23.814,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0457,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.1085,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9621,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 24.444,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0385,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.097,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9668,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 21.199,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 15.271,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.086,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.1326,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9645,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 25.924,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0548,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.1335,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.95,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 23.809,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0061,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.0268,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9512,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 23.026,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0057,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.024,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9993,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 24.82,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.0092,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.0295,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.9871,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 21.375,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 27.225,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "cer",
+   "value": 0.106,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "wer",
+   "value": 0.239,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "word_f1",
+   "value": 0.901,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "hybrid-s1",
+   "metric": "seconds_per_page",
+   "value": 26.904,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.205,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2454,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.8862,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 6.225,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.2108,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2556,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.8874,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 6.444,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.1824,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2093,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.9123,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 5.347,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 2.309,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.1523,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2043,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.9285,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 10.148,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.2251,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2655,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.887,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 5.904,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.1731,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.2079,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.8574,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 7.151,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.1593,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.1952,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.9046,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 4.707,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.1606,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.1938,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.8983,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 3.041,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 17.922,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "cer",
+   "value": 0.2834,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "wer",
+   "value": 0.3352,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "word_f1",
+   "value": 0.8648,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-rapidocr",
+   "metric": "seconds_per_page",
+   "value": 9.601,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.218,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.2767,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8792,
+   "n": 139,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 14.414,
+   "n": 164,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.2205,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.2853,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8815,
+   "n": 109,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 15.06,
+   "n": 134,
+   "stratum": {
+    "language": "el",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.208,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.2463,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.901,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 11.841,
+   "n": 29,
+   "stratum": {
+    "language": "en",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": null,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.0,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 2.428,
+   "n": 1,
+   "stratum": {
+    "language": "unknown",
+    "level": "all",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.1642,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.225,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.9239,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 17.876,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "realism",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.2432,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.3096,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8773,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 13.55,
+   "n": 97,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-core",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.1731,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.2079,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8574,
+   "n": 21,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 20.605,
+   "n": 41,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-edge",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.1593,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.1952,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.9046,
+   "n": 15,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 4.87,
+   "n": 20,
+   "stratum": {
+    "language": "all",
+    "level": "synthetic-reference",
+    "text_source": "all",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.1606,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.1938,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8983,
+   "n": 89,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 5.574,
+   "n": 92,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "digital",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": null,
+   "n": 0,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 69.32,
+   "n": 6,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "image",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "cer",
+   "value": 0.3191,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "wer",
+   "value": 0.4208,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "word_f1",
+   "value": 0.8453,
+   "n": 50,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  },
+  {
+   "candidate": "docling-tesseract",
+   "metric": "seconds_per_page",
+   "value": 21.744,
+   "n": 66,
+   "stratum": {
+    "language": "all",
+    "level": "all",
+    "text_source": "scanned",
+    "layout": "all"
+   }
+  }
+ ],
+ "strata_not_applicable": {
+  "layout": "Σ1 runs first in every layout (Π1 §3.8); its output does not depend on the layout."
+ },
+ "not_measured_metrics": [
+  {
+   "metric": "seconds_per_page_gpu",
+   "reason": "No GPU in the evaluation environment (CPU only, ADR-0002); GPU timings were not measured."
+  }
+ ],
+ "selection": {
+  "selected": "hybrid-s1",
+  "justification": "On scanned pages, the stratum that separates the candidates, the shipped hybrid has CER 10.6% (Tesseract 5 tessdata_best 10.6%, fast models 10.8%, Docling with RapidOCR 28.3%, Docling with Tesseract 31.9%; lowest: `hybrid-s1`), while glossAPI as-is returns no text for scans (CER 100.0%) and does not accept images. On digital pages it keeps the exact text layer. It is the only candidate that returns word coordinates and confidences for every page, which Λ7 and the field confidences need; Docling returns item-level boxes. Its time per page (23.8 s against 5.9 s for Tesseract alone) includes table detection, which the other candidates do not run; it is the cost to reduce in Π3."
+ }
+}

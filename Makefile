@@ -16,8 +16,15 @@ IMAGE ?= ai4evidence:local
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml 2>/dev/null)
 SYFT_EXCLUDES := --exclude './fixtures/generated/**' --exclude './build/**' --exclude './reports/**' --exclude './.venv/**'
 PYTEST_ARGS ?=
+# Comparative evaluation (tools/evalcmp): candidate-only environment and model store, outside the product.
+EVAL_HOME ?= $(HOME)/.cache/ai4evidence
+EVAL_VENV ?= $(EVAL_HOME)/eval-venv
+EVAL_MODELS ?= $(EVAL_HOME)/eval-models
+EVALCMP_OUT ?= reports/eval-compare
+EVALCMP_ARGS ?=
+EVALCMP_PDF ?= reports/eval-compare/interim-report.pdf
 
-.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom verify-host train-classifier eval cases
+.PHONY: models help sync lint format typecheck test licences commits check fixtures fixtures-lock no-real-data demo build sbom verify-host train-classifier eval cases eval-env eval-compare eval-report eval-report-pdf
 
 help:
 	@echo "targets: sync lint format typecheck test licences commits check fixtures demo build sbom verify-host"
@@ -74,6 +81,25 @@ eval: ## classification accuracy and per-field exact match on the test split (re
 
 cases: ## run the four reference cases and the synthetic test split end to end (reports/cases-summary.json)
 	$(PY) tools/run_cases.py --set $(FIXTURES_ABS) --out reports/cases-summary.json
+
+eval-env: ## candidate-only Python 3.14 environment and pinned candidate models for the comparative evaluation
+	UV_PYTHON_DOWNLOADS=automatic uv venv --python 3.14 $(EVAL_VENV)
+	VIRTUAL_ENV=$(EVAL_VENV) uv pip install --index-strategy unsafe-best-match \
+		--extra-index-url https://download.pytorch.org/whl/cpu -r tools/evalcmp/requirements-candidates.txt
+	$(EVAL_VENV)/bin/python tools/evalcmp/fetch_candidates.py $(EVAL_MODELS) $(EVAL_HOME)/models \
+		$$(dirname $$(find /usr/share/tesseract-ocr -name osd.traineddata | head -1))
+
+eval-compare: ## comparative evaluation on the frozen test split (thresholds: dev split) -> EVALCMP_OUT/*.json
+	AI4E_EVAL_PY=$(EVAL_VENV)/bin/python AI4E_EVAL_MODELS=$(EVAL_MODELS) \
+		$(PY) -m tools.evalcmp run --out $(EVALCMP_OUT) $(EVALCMP_ARGS)
+
+eval-report: ## freeze EVALCMP_OUT/*.json in docs/evaluation/results/ and render docs/evaluation/interim-report.md
+	@mkdir -p docs/evaluation/results
+	cp $(EVALCMP_OUT)/*.json docs/evaluation/results/
+	$(PY) -m tools.evalcmp render --results docs/evaluation/results --out docs/evaluation/interim-report.md
+
+eval-report-pdf: ## export the rendered report to PDF (EVALCMP_PDF)
+	$(PY) -m tools.evalcmp pdf --md docs/evaluation/interim-report.md --out $(EVALCMP_PDF)
 
 no-real-data: ## search tracked files for forbidden real identifiers (hashes only)
 	$(PY) tools/check_no_real_data.py

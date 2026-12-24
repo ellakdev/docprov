@@ -1,0 +1,307 @@
+{
+ "capability": "real_set",
+ "title": "real_set",
+ "meta": {
+  "dataset": {
+   "set": "private-real",
+   "files": 35,
+   "split": "none",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "level": "real",
+ "status": "run",
+ "documents": 35,
+ "per_type": {
+  "gemi_general_certificate": {
+   "completed": 4,
+   "elements_without_region": 0,
+   "entities": 95,
+   "fields_accepted": 23,
+   "fields_returned": 26,
+   "files": 4,
+   "pages": 12,
+   "pages_embedded": 8,
+   "pages_ocr": 4,
+   "personal_data_marks": 11,
+   "required_missing": 4,
+   "seconds_total": 244.79999999999998
+  },
+  "other": {
+   "completed": 8,
+   "elements_without_region": 0,
+   "entities": 333,
+   "fields_accepted": 0,
+   "fields_returned": 0,
+   "files": 8,
+   "pages": 23,
+   "pages_embedded": 23,
+   "pages_ocr": 0,
+   "personal_data_marks": 15,
+   "required_missing": 0,
+   "seconds_total": 645.6
+  },
+  "representation_certificate": {
+   "completed": 4,
+   "elements_without_region": 0,
+   "entities": 51,
+   "fields_accepted": 0,
+   "fields_returned": 6,
+   "files": 4,
+   "pages": 7,
+   "pages_embedded": 4,
+   "pages_ocr": 3,
+   "personal_data_marks": 12,
+   "required_missing": 0,
+   "seconds_total": 374.2
+  },
+  "social_security_clearance_certificate": {
+   "completed": 3,
+   "elements_without_region": 0,
+   "entities": 16,
+   "fields_accepted": 3,
+   "fields_returned": 3,
+   "files": 3,
+   "pages": 3,
+   "pages_embedded": 3,
+   "pages_ocr": 0,
+   "personal_data_marks": 0,
+   "required_missing": 9,
+   "seconds_total": 214.20000000000002
+  },
+  "solemn_declaration": {
+   "completed": 10,
+   "elements_without_region": 0,
+   "entities": 75,
+   "fields_accepted": 60,
+   "fields_returned": 60,
+   "files": 10,
+   "pages": 10,
+   "pages_embedded": 10,
+   "pages_ocr": 0,
+   "personal_data_marks": 80,
+   "required_missing": 20,
+   "seconds_total": 711.3
+  },
+  "tax_clearance_certificate": {
+   "completed": 6,
+   "elements_without_region": 0,
+   "entities": 57,
+   "fields_accepted": 25,
+   "fields_returned": 26,
+   "files": 6,
+   "pages": 6,
+   "pages_embedded": 5,
+   "pages_ocr": 1,
+   "personal_data_marks": 10,
+   "required_missing": 13,
+   "seconds_total": 517.3
+  }
+ },
+ "classification": {
+  "e5small-embed-logreg": {
+   "gemi_general_certificate": {
+    "n": 4,
+    "correct": 2,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 2
+   },
+   "other": {
+    "n": 8,
+    "correct": 7,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 7
+   },
+   "representation_certificate": {
+    "n": 4,
+    "correct": 0,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 2
+   },
+   "social_security_clearance_certificate": {
+    "n": 3,
+    "correct": 3,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 0
+   },
+   "solemn_declaration": {
+    "n": 10,
+    "correct": 10,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 0
+   },
+   "tax_clearance_certificate": {
+    "n": 6,
+    "correct": 5,
+    "accepted": 4,
+    "accepted_correct": 4,
+    "unknown": 1
+   }
+  },
+  "e5small-finetune": {
+   "gemi_general_certificate": {
+    "n": 4,
+    "correct": 4,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 0
+   },
+   "other": {
+    "n": 8,
+    "correct": 8,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 8
+   },
+   "representation_certificate": {
+    "n": 4,
+    "correct": 0,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 1
+   },
+   "social_security_clearance_certificate": {
+    "n": 3,
+    "correct": 3,
+    "accepted": 3,
+    "accepted_correct": 3,
+    "unknown": 0
+   },
+   "solemn_declaration": {
+    "n": 10,
+    "correct": 10,
+    "accepted": 6,
+    "accepted_correct": 6,
+    "unknown": 0
+   },
+   "tax_clearance_certificate": {
+    "n": 6,
+    "correct": 6,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 0
+   }
+  },
+  "tfidf-logreg": {
+   "gemi_general_certificate": {
+    "n": 4,
+    "correct": 4,
+    "accepted": 4,
+    "accepted_correct": 4,
+    "unknown": 0
+   },
+   "other": {
+    "n": 8,
+    "correct": 8,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 8
+   },
+   "representation_certificate": {
+    "n": 4,
+    "correct": 1,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "unknown": 3
+   },
+   "social_security_clearance_certificate": {
+    "n": 3,
+    "correct": 3,
+    "accepted": 3,
+    "accepted_correct": 3,
+    "unknown": 0
+   },
+   "solemn_declaration": {
+    "n": 10,
+    "correct": 10,
+    "accepted": 10,
+    "accepted_correct": 10,
+    "unknown": 0
+   },
+   "tax_clearance_certificate": {
+    "n": 6,
+    "correct": 6,
+    "accepted": 5,
+    "accepted_correct": 5,
+    "unknown": 0
+   }
+  }
+ },
+ "problems": {},
+ "validation": {
+  "r-afm-checkdigit": {
+   "inconclusive": 4,
+   "not_applicable": 21,
+   "pass": 10
+  },
+  "r-cert-valid-on-refdate": {
+   "inconclusive": 9,
+   "not_applicable": 26
+  },
+  "r-required-fields": {
+   "fail": 21,
+   "inconclusive": 2,
+   "not_applicable": 11,
+   "pass": 1
+  }
+ }
+}

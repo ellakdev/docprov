@@ -1,0 +1,432 @@
+{
+ "capability": "licences",
+ "title": "Licences",
+ "meta": {
+  "dataset": {
+   "set": "generated",
+   "manifest_lock_sha256": "e9b45d752a2fc49df5dae77165c14988648208eba9641da23dd41f25b8c36755",
+   "split": "test",
+   "reference_date": "2026-12-17",
+   "quick": false
+  },
+  "config_digest": "bee342306f83f517244e446cacce1f6062b5610fef81fb4f674f554a7358ff85",
+  "modules": {
+   "ai4evidence": {
+    "version": "0.2.0"
+   },
+   "docling": {
+    "version": "2.159.1"
+   },
+   "glossapi": {
+    "version": "0.2.0"
+   },
+   "pypdfium2": {
+    "version": "4.30.0"
+   },
+   "pytesseract": {
+    "version": "0.3.13"
+   },
+   "presidio-analyzer": {
+    "version": "2.2.366"
+   },
+   "scikit-learn": {
+    "version": "1.10.0"
+   },
+   "torch": {
+    "version": "2.16.0+cpu"
+   },
+   "tesseract": {
+    "version": "5.5.0"
+   },
+   "model:tessdata_best": {
+    "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "source": "https://github.com/tesseract-ocr/tessdata_best"
+   },
+   "model:docling_layout_heron": {
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "source": "https://huggingface.co/docling-project/docling-layout-heron"
+   },
+   "model:docling_tableformer": {
+    "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "source": "https://huggingface.co/docling-project/docling-models"
+   },
+   "model:doc-type-classifier": {
+    "revision": "72908432e4a42bc1f85e5676d44bb159eb04ce9aa0c817297a50d6c77bed0eae",
+    "version": "tfidf-logreg"
+   }
+  },
+  "hardware": {
+   "cpu": "Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz",
+   "cores": 4,
+   "ram_gb": 15.6,
+   "gpu": "none (CPU only)",
+   "os": "Linux 6.10.14-linuxkit x86_64",
+   "python": "3.15.2"
+  }
+ },
+ "components": [
+  {
+   "id": "glossapi",
+   "component": "glossAPI",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "EUPL-1.2",
+    "weights": "none"
+   },
+   "observed": "EUPL-1.2",
+   "source": "package metadata"
+  },
+  {
+   "id": "docling",
+   "component": "Docling and docling-core",
+   "capabilities": [
+    "L2",
+    "L3"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "none"
+   },
+   "observed": "MIT",
+   "source": "package metadata"
+  },
+  {
+   "id": "docling-layout-heron",
+   "component": "Docling layout (heron) weights",
+   "capabilities": [
+    "L2",
+    "L3"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "model card, docling-project/docling-layout-heron"
+  },
+  {
+   "id": "docling-tableformer",
+   "component": "Docling TableFormer weights",
+   "capabilities": [
+    "L3"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "CDLA-Permissive-2.0"
+   },
+   "observed": null,
+   "source": "model card, ds4sd/docling-models"
+  },
+  {
+   "id": "pypdfium2",
+   "component": "pypdfium2 (PDFium)",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "Apache-2.0 OR BSD-3-Clause",
+    "weights": "none"
+   },
+   "observed": "(Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty",
+   "source": "package metadata"
+  },
+  {
+   "id": "tesseract",
+   "component": "Tesseract 5 and pytesseract",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "none"
+   },
+   "observed": "Apache License 2.0",
+   "source": "upstream LICENSE"
+  },
+  {
+   "id": "tessdata-best",
+   "component": "tessdata_best ell, eng",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "tesseract-ocr/tessdata_best"
+  },
+  {
+   "id": "tessdata-fast",
+   "component": "tessdata_fast ell, eng (distribution packages)",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "tesseract-ocr/tessdata_fast"
+  },
+  {
+   "id": "rapidocr",
+   "component": "RapidOCR with ONNX Runtime",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "observed": "Apache-2.0",
+   "source": "package metadata; PP-OCR models Apache-2.0 (PaddleOCR)"
+  },
+  {
+   "id": "onnxruntime",
+   "component": "ONNX Runtime",
+   "capabilities": [
+    "L2"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "upstream LICENSE"
+  },
+  {
+   "id": "scikit-learn",
+   "component": "scikit-learn (TF-IDF, logistic regression)",
+   "capabilities": [
+    "L1"
+   ],
+   "licences": {
+    "code": "BSD-3-Clause",
+    "weights": "none"
+   },
+   "observed": "BSD-3-Clause",
+   "source": "package metadata"
+  },
+  {
+   "id": "multilingual-e5-small",
+   "component": "intfloat/multilingual-e5-small",
+   "capabilities": [
+    "L1"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "MIT"
+   },
+   "observed": null,
+   "source": "model card; code via transformers"
+  },
+  {
+   "id": "xlm-roberta-base",
+   "component": "FacebookAI/xlm-roberta-base",
+   "capabilities": [
+    "L1"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "MIT"
+   },
+   "observed": null,
+   "source": "model card"
+  },
+  {
+   "id": "transformers",
+   "component": "Hugging Face transformers",
+   "capabilities": [
+    "L1",
+    "L3",
+    "L4",
+    "L6"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "none"
+   },
+   "observed": "Apache 2.0 License",
+   "source": "package metadata"
+  },
+  {
+   "id": "torch",
+   "component": "PyTorch (CPU)",
+   "capabilities": [
+    "L1",
+    "L3",
+    "L4",
+    "L6"
+   ],
+   "licences": {
+    "code": "BSD-3-Clause",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "upstream LICENSE"
+  },
+  {
+   "id": "gliner",
+   "component": "GLiNER library",
+   "capabilities": [
+    "L3",
+    "L4",
+    "L6"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "upstream LICENSE"
+  },
+  {
+   "id": "gliner-multi-v2.1",
+   "component": "urchade/gliner_multi-v2.1",
+   "capabilities": [
+    "L3",
+    "L4"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "model card"
+  },
+  {
+   "id": "gliner-multi-pii-v1",
+   "component": "urchade/gliner_multi_pii-v1",
+   "capabilities": [
+    "L6"
+   ],
+   "licences": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "observed": null,
+   "source": "model card"
+  },
+  {
+   "id": "python-stdnum",
+   "component": "python-stdnum (check digits)",
+   "capabilities": [
+    "L4",
+    "L5"
+   ],
+   "licences": {
+    "code": "LGPL-2.1-or-later",
+    "weights": "none"
+   },
+   "observed": "LGPL",
+   "source": "package metadata"
+  },
+  {
+   "id": "presidio",
+   "component": "Presidio analyzer (own recognisers only)",
+   "capabilities": [
+    "L6"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "none"
+   },
+   "observed": "MIT",
+   "source": "package metadata"
+  },
+  {
+   "id": "jsonschema",
+   "component": "jsonschema",
+   "capabilities": [
+    "L5",
+    "L7"
+   ],
+   "licences": {
+    "code": "MIT",
+    "weights": "none"
+   },
+   "observed": "MIT",
+   "source": "package metadata"
+  },
+  {
+   "id": "ai4evidence",
+   "component": "AI4Evidence stages, rules, templates",
+   "capabilities": [
+    "L1-L8"
+   ],
+   "licences": {
+    "code": "EUPL-1.2",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "this repository"
+  },
+  {
+   "id": "semic-core-business",
+   "component": "SEMIC Core Business Vocabulary 2.2.0",
+   "capabilities": [
+    "L8"
+   ],
+   "licences": {
+    "code": "CC-BY-4.0",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "vocabulary files"
+  },
+  {
+   "id": "mapping-table",
+   "component": "Project mapping table (SSSOM)",
+   "capabilities": [
+    "L8"
+   ],
+   "licences": {
+    "code": "CC-BY-4.0",
+    "weights": "none"
+   },
+   "observed": null,
+   "source": "config/mapping.sssom.tsv"
+  }
+ ],
+ "excluded": [
+  {
+   "component": "Greek language-processing models under CC BY-NC-SA (incl. the framework's default Greek models)",
+   "licence": "CC-BY-NC-SA-3.0",
+   "reason": "Non-commercial: not usable by public administration (Β.9)."
+  },
+  {
+   "component": "Extraction model weights under CC BY-NC-SA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "reason": "Non-commercial (Β.9)."
+  },
+  {
+   "component": "Greek legal named-entity dataset",
+   "licence": "CC-BY-NC-SA-4.0",
+   "reason": "Non-commercial: cannot train shipped models on it (Β.9)."
+  },
+  {
+   "component": "Greek pre-trained language model without a declared licence",
+   "licence": "NOASSERTION",
+   "reason": "No declared licence; pending clarification (Β.9)."
+  },
+  {
+   "component": "PDF reading library under network copyleft",
+   "licence": "AGPL-3.0-only",
+   "reason": "Network copyleft where a permissively licensed equivalent (pypdfium2) exists (Β.9)."
+  },
+  {
+   "component": "Vision-language OCR models (glossAPI's VLM path)",
+   "licence": "NOASSERTION",
+   "reason": "Block-level coordinates only, cannot support Λ7; the existing path adds a network-copyleft component (Β.1)."
+  }
+ ],
+ "rules": [
+  "No non-commercial (NC) licence for code, weights or training data.",
+  "No network copyleft (AGPL) where a permissive equivalent exists.",
+  "No component without a declared licence.",
+  "Weak copyleft (LGPL) used only as an unmodified dependency."
+ ]
+}
